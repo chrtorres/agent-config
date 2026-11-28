@@ -110,7 +110,7 @@ The new style is compared with every learned style first. When one matches at 95
 5. Stabilise and add the style's shake, while keeping fast deliberate moves such as whip pans. If the video already shakes in a similar way, its own camera motion is kept and the shake only rescaled.
 6. Match loudness and tonal balance, then encode with the style's bitrate, keyframe interval and B-frame setting.
 
-The result is measured like any upload and scored against the style, with a per-group breakdown, and can be downloaded as MP4. It is a new encode, not a lossless edit.
+The result is measured like any upload and scored against the style, with a per-group breakdown, and can be downloaded as MP4. It is a new encode, not a lossless edit. From the command line, `recording_style.py apply --keep-colors` keeps the footage's colours and applies only the camera's vignette, texture, motion and encoding, for footage whose colours are already right.
 
 Matching describes recording style, but colour statistics also depend on what was filmed. In the synthetic benchmark (`tests/style_benchmark.py`, clips from `tests/make_style_clips.py`):
 
@@ -119,6 +119,62 @@ Matching describes recording style, but colour statistics also depend on what wa
 - Different cameras match at about 30%.
 - Re-rendering a clip in another camera's style measures 84–95% like that style. Steadying a handheld clip is the weakest part (camera-motion scores 47–90).
 - Re-rendering a video in its own style measures 99% and looks unchanged.
+
+## Shots
+
+Style learning, pose tracking and the motion tools assume one continuous camera. For an edited video (a promo, a highlight reel), split it into shots first with `tools/shots.py`:
+
+```sh
+.venv/bin/python -B tools/shots.py detect <video.mp4> <shots.json>
+.venv/bin/python -B tools/shots.py sheet <video.mp4> <shots.json> <sheet.jpg>
+.venv/bin/python -B tools/shots.py extract <video.mp4> <start-seconds> <end-seconds> <shot.mp4>
+```
+
+`detect` lists every shot with its first and last frame, start and end time, the strength of the cut that opens it, and how busy it is inside. `sheet` draws one numbered frame per shot so you can pick one by eye. `extract` re-encodes one span (CRF 12, timing kept, AAC audio when the source has it) to an MP4 the editor accepts, ready for **Upload and prepare** or for `recording_style.py learn`.
+
+A frame counts as a cut only when it differs from every one of the previous eight frames, comparing hue/saturation histograms and the reduced picture after removing brightness offset and gain. A strobe, an LED wall or a camera flash returns to an earlier look and is not taken for a cut; a whip pan raises the difference for many frames in a row and is not either. Cuts closer than `--min-seconds` (default 0.1) are merged unless both are unmistakable, so a rapid-fire montage keeps its short shots. Shots of one or two frames inside a very fast montage can still be merged into a neighbour. `tests/test_shots.py` checks exact cut frames on a synthetic clip with a panning shot, a strobing shot and a whip pan.
+
+## Recreate a shot
+
+`tools/recreate.py` watches a shot and writes a **recipe**, then renders the recipe again from code with Blender. It can also write a recipe from scratch. A recipe ([tools/recipe.py](tools/recipe.py)) holds variables only: frame format, camera (lens, field of view, height, pitch, distance), performer (height, clothing and skin colours, a per-frame body track), slow-motion factor, sun, sky and ground colours, simple scenery blocks and an optional recorded look. It has no fields for a source file, title, time code or frame, and `validate` refuses them at any depth, so a recipe cannot point back at the footage it came from.
+
+```sh
+# See a shot (the clip is read once, in memory; only the recipe is written)
+.venv/bin/python -B tools/recreate.py measure <clip.mp4> <recipe.json> --model <pose.task> \
+    --height <performer-metres> --camera-height <metres> [--horizon-y <px>] [--fov 120 --lens fisheye_equidistant] [--look --style-model <style.onnx>]
+# Or create one from scratch
+.venv/bin/python -B tools/recreate.py new <recipe.json> --move backflip --rise 0.7 --slow-motion 4 --camera-height 0.5 --pitch 8 --distance 3
+# Render it (Cycles; GPU when available, --cpu otherwise), then score it against a reference
+.venv/bin/python -B tools/recreate.py render <recipe.json> <out.mp4> --scale 0.5 --samples 24
+.venv/bin/python -B tools/recreate.py score <reference.mp4> <out.mp4> --model <pose.task> [--style-model <style.onnx>]
+```
+
+**What `measure` reads.** Pose for every frame (the editor's MediaPipe model, with the turned-frame rescue below), clothing, skin, hair, sky and ground colours from small patches at body landmarks and frame edges, the camera, and the slow-motion factor: the hips of a body in the air fall like any thrown object, so the curvature of their path against gravity gives real time. With `--look` it also learns the recorded look.
+
+**Camera.** One view cannot separate camera height from pitch well at a few metres: they trade off. Pin one of them for a reliable result. `--camera-height` is a tape measure away when you film yourself; `--horizon-y` is the image row of the true horizon at the frame centre. Two independent estimates are made and averaged: a fit of the standing body to average adult proportions, and a placement of the pose model's own 3D body where it was seen. Their errors come from different places; on rendered tests their mean stayed within about 5 % where either alone missed by up to 11 %. The report gives both, their disagreement and a 1-sigma uncertainty. Without a pin the method is reported as ROUGH. Recording protocol: stand straight and still for about a second at the start on the spot you will move from, and note the camera height. A clip that opens mid-move is handled from ground contact and body placement (`--no-standing` forces this).
+
+**Rendering.** A Nishita or measured sky with a matching sun, a paved ground, optional box blocks, and a mannequin of rounded segments keyed to the body track every frame, with motion blur. Fisheye lenses use Cycles' lens polynomial so the field of view across the frame is exact and the image circle reaches past the corners as an action camera's does; rendered points land within half a pixel of `recreate.project`. A recipe with measured colours renders without a filmic curve, takes exposure and white balance from the measured ground (the sky is pre-compensated), and gets the recorded look with `--keep-colors` semantics: the camera's vignette, texture, motion and encoding, without re-mapping colours that are already right. Re-rendering a recipe gives the same frames to within one level (of 255) on under 1 % of pixels; Cycles' denoiser and GPU arithmetic are not bit-reproducible.
+
+**Checks.** `tests/test_recreate.py` covers recipe validation, projection, the backflip generator's physics, slow-motion recovery and the camera solve on synthetic data. `tests/recreate_roundtrip.py` (Blender and the pose model) creates a shot from scratch, renders it, measures it back and checks repeatability, tracking, both pins, a clip that opens mid-move and the slow-motion factor:
+
+```sh
+.venv/bin/python -B tests/recreate_roundtrip.py --model <pose.task> [--blender blender]
+```
+
+Limits: the performer is a mannequin, not a person; scenery is the sky, the ground and any blocks you add; the sun direction is a variable, not yet measured from shadows; the recorded-look colour score compares whole frames, so it stays low while the recreation lacks the reference's scenery.
+
+**Pose rescue.** When the video tracker finds nobody in a frame, preparation (and `measure`) searches the frame turned 90, 180 and 270 degrees and keeps the answer that moves like the previous body ([tools/orientation.py](tools/orientation.py), `tests/test_orientation.py`). Clips the upright detector already tracks are unchanged.
+
+## Extend a real shot (hybrid edit)
+
+`tools/hybrid_edit.py` extends a real shot whose move is cut off, at the source's resolution and frame rate. Real frames stay real; the performer is removed from every frame by flow-guided fill, the handheld camera is match-moved from floor features, the performer's flight and the sun are measured from the footage, a CG performer finishes the move (and with `--repeat` the real takeoff is replayed at the landing spot and finished again), and everything is composited back.
+
+```sh
+.venv/bin/python -B tools/hybrid_edit.py run <shot.mp4> <tmpfs-work-dir> <out.mp4> --model <pose.task> \
+    --height <m> --fov <deg> --lens fisheye_equidistant --horizon-y <px> --repeat
+```
+
+Each stage (`measure masks plate clean matchmove track segments render composite`) caches its output and prints its seconds; `--from <stage>` resumes. `--config` takes `floor_top`, `floor_window`, `yaw_deg`, `takeoff_frame`, `samples`, `land_seconds`, `settle_seconds`, `stand_seconds`. The work directory needs several GB and holds performer-derived data. The CG performer is a mannequin, so the switch from the real person is visible. `tests/test_hybrid_edit.py` checks the match-move on a synthetic moving camera.
 
 ## Face Swap
 

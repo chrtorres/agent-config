@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 16519,
-      "sha256": "28bb1991595d3be898ed6b5c6df97a2fb07e6d802e6089f3c7613920ea67e48c",
+      "bytes": 17437,
+      "sha256": "9fc7e6025294267dd284505ec997ecfbeefd481a1f29fcde299f68b86afe3b1c",
       "executable": false
     },
     "assets": {
@@ -139,8 +139,8 @@
     },
     "assets/footage-editor/README.md": {
       "type": "file",
-      "bytes": 21453,
-      "sha256": "cc3450573ba3d920da11970ae803f3d00bc59b4ce9a06677cda2ad74a1feecb4",
+      "bytes": 29280,
+      "sha256": "77afcb618f14685306eb339458b1c3624d983a0e95185da4d563968df7ef62a0",
       "executable": false
     },
     "assets/footage-editor/app": {
@@ -425,6 +425,12 @@
       "sha256": "291143d717d5e892504a12d783e8b2a1379bbc30f5e5fd79b1f3c69a43770a8c",
       "executable": false
     },
+    "assets/footage-editor/tests/recreate_roundtrip.py": {
+      "type": "file",
+      "bytes": 5995,
+      "sha256": "3361ecc73020372aa6d865c8975570813a738c5a2325336538a562de15b03b7e",
+      "executable": false
+    },
     "assets/footage-editor/tests/secondary-kernel.mjs": {
       "type": "file",
       "bytes": 1710,
@@ -527,10 +533,22 @@
       "sha256": "b78479798190014be34d119aa406a6ac440e11a09fd8c4f0824f9a66eae831dc",
       "executable": false
     },
+    "assets/footage-editor/tests/test_hybrid_edit.py": {
+      "type": "file",
+      "bytes": 3458,
+      "sha256": "af59983f72496d8988d58b60de0f7f823fbfc8a36bc9425ef840b9cb11281e1e",
+      "executable": false
+    },
     "assets/footage-editor/tests/test_media_clock.py": {
       "type": "file",
       "bytes": 5110,
       "sha256": "89b02444a3787d9d7e1a56674a8029579e85ea790cd391e50bcbbe06e5f68380",
+      "executable": false
+    },
+    "assets/footage-editor/tests/test_orientation.py": {
+      "type": "file",
+      "bytes": 5189,
+      "sha256": "2f53b9629c049a0601bc9caa4d5057a760ca5f0874101f70970a48bee7162e53",
       "executable": false
     },
     "assets/footage-editor/tests/test_recording_style.py": {
@@ -539,10 +557,22 @@
       "sha256": "6ef536fce2aba0fea0803422de93a24227538a921b426eb2dd319c030fb7e20c",
       "executable": false
     },
+    "assets/footage-editor/tests/test_recreate.py": {
+      "type": "file",
+      "bytes": 9515,
+      "sha256": "999e90aad05c25d965d17e18425de2f2b10c57c110b4fb7f46ee9b6375a3d0fa",
+      "executable": false
+    },
     "assets/footage-editor/tests/test_session.py": {
       "type": "file",
       "bytes": 1737,
       "sha256": "66348387124de6fe70c753ba4a50db7c387549b0cb878c4c64a97dcfa8f73421",
+      "executable": false
+    },
+    "assets/footage-editor/tests/test_shots.py": {
+      "type": "file",
+      "bytes": 3731,
+      "sha256": "5080ef149bfd379cb7561a44f9eba0c0cc48f1a60f5f9cb97f968ceb07b4fb3d",
       "executable": false
     },
     "assets/footage-editor/tests/test_soft_body.py": {
@@ -582,6 +612,12 @@
       "type": "file",
       "bytes": 19048,
       "sha256": "cc56c4abf3e5b587cd735d5e3cc72969bd7ccb5db9e9ac99c3ba7418b3c967ae",
+      "executable": false
+    },
+    "assets/footage-editor/tools/blender_scene.py": {
+      "type": "file",
+      "bytes": 15945,
+      "sha256": "723041020b7b437a8b46b3b7430bf946269b9f12235352ef19defaa1783a8742",
       "executable": false
     },
     "assets/footage-editor/tools/build_splats.py": {
@@ -680,6 +716,12 @@
       "sha256": "96c5a8ba8abef7e2c2ab6c2fd32a9468da9a785f7eb54e59a25cb5dd024c5849",
       "executable": false
     },
+    "assets/footage-editor/tools/hybrid_edit.py": {
+      "type": "file",
+      "bytes": 31243,
+      "sha256": "44680e6a898900b63ef1ebd21aee8d425418327ef90fcd69fc621464d7fdf631",
+      "executable": false
+    },
     "assets/footage-editor/tools/measure_motion.py": {
       "type": "file",
       "bytes": 20905,
@@ -692,6 +734,12 @@
       "sha256": "521df8133a2dc987fd2f453b8742c7cab162961616a2df369661a3c7843e4ab1",
       "executable": false
     },
+    "assets/footage-editor/tools/orientation.py": {
+      "type": "file",
+      "bytes": 7197,
+      "sha256": "1239d2e2468d4d7fff5cec4cfc345a9a0f601df85b1f84e0a520a90e4fc4b06d",
+      "executable": false
+    },
     "assets/footage-editor/tools/point_regions.py": {
       "type": "file",
       "bytes": 1386,
@@ -700,8 +748,8 @@
     },
     "assets/footage-editor/tools/prepare.py": {
       "type": "file",
-      "bytes": 7027,
-      "sha256": "96da47d489883947d77a00eac359085214e7f40e148b359870081085fe3b3d51",
+      "bytes": 10045,
+      "sha256": "c7f29d52a73dbbec2afbbd71e6f0c5252483c923fe52b23b11d9dca5225ce735",
       "executable": false
     },
     "assets/footage-editor/tools/progress.py": {
@@ -710,10 +758,28 @@
       "sha256": "2101bd084ad7a5b6c5ed90d0535ab8dfce364759b7bf0ef98cf46ecaa15fe778",
       "executable": false
     },
+    "assets/footage-editor/tools/recipe.py": {
+      "type": "file",
+      "bytes": 5975,
+      "sha256": "4d72f418faebdb3ea72a95928555615478b442d2bcf44dd82055b8b3dbcf0939",
+      "executable": false
+    },
     "assets/footage-editor/tools/recording_style.py": {
       "type": "file",
-      "bytes": 64263,
-      "sha256": "753851535f3829916c26c70d43e9658b5fe1027148634a8161b8b21f726fbc34",
+      "bytes": 65097,
+      "sha256": "e671c64ce07558bf51db5914e64b480d52cc639a3faca28a2c872b8a38690678",
+      "executable": false
+    },
+    "assets/footage-editor/tools/recreate.py": {
+      "type": "file",
+      "bytes": 46086,
+      "sha256": "8127368491eaf4036bafe4b002323e72dbb0ab64f558da8673516053e8bf7d0f",
+      "executable": false
+    },
+    "assets/footage-editor/tools/shots.py": {
+      "type": "file",
+      "bytes": 13296,
+      "sha256": "59609faf3345a7d7e0ab722ca41434d02275601de33c9e7157c8a6bd70cbafb7",
       "executable": false
     },
     "assets/footage-editor/tools/skin.py": {
@@ -1459,14 +1525,14 @@
     },
     "references/source-only-footage-capture.md": {
       "type": "file",
-      "bytes": 2984,
-      "sha256": "cbcfe4a48d5d38b84af6e4c4a8bda61b52bbdc273d03343287f6c5057019cd87",
+      "bytes": 3902,
+      "sha256": "c8ba50d639a63697faf152a60c48bac87a6661e7fc5af62300c911a69a4c4afc",
       "executable": false
     },
     "references/source-only-footage-editor.md": {
       "type": "file",
-      "bytes": 4551,
-      "sha256": "88cf1f92f7542016af5d67059a0806f4f7271f12df700b79d3fe1cfb8984f9c2",
+      "bytes": 7171,
+      "sha256": "e0d9349818702acd7cd58f27aeb99060545d8352c977406e5e243cd93fa11350",
       "executable": false
     },
     "references/storage-and-jit.md": {

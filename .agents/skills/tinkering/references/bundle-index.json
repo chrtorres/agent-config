@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 15557,
-      "sha256": "13d294e8c5fc0d0b1c13a32145fc85ca84c1c8db6ecddb28ca2648538821e57f",
+      "bytes": 16909,
+      "sha256": "a8469ed763aa270a5de56fa14a43e822fcf6ecdce38ff0bcaa946d75c491c8cd",
       "executable": false
     },
     "assets": {
@@ -36,6 +36,12 @@
       "type": "file",
       "bytes": 2656,
       "sha256": "e366dbd39656051df7ae7431681dd53c1ec22209912394a6fe008aaee0f566b8",
+      "executable": false
+    },
+    "references/filming-rig-and-render-hardware.md": {
+      "type": "file",
+      "bytes": 4021,
+      "sha256": "8710b54be55665ea2bc273b08295fd99e8922a20891021bfaccbebd161ec8996",
       "executable": false
     },
     "references/first-layer-adhesion-provenance.md": {

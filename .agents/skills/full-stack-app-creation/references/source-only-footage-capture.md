@@ -21,3 +21,14 @@ Feedback paraphrases and implementation responses:
 - Rebuild the editor from only a supplied recording without retaining personal material → use independent detector passes and a temporary memory-backed session, and keep only sanitized source and tests. Host swap policies and explicit browser downloads remain host-level concerns.
 
 Generalized or excluded names, paths, media identities, session addresses, asset measurements, and user-specific configuration. No previous subject-specific outputs are required to run.
+
+## Later addition: shots, pose rescue and shot recreation
+
+Added at the user's explicit direction to update this skill, 3d-modeling and tinkering (routing scores and the full record are in the 3d-modeling [recreate capture record](../../3d-modeling/references/recreate-from-clip-provenance.md)).
+
+| Resource | Disposition |
+| --- | --- |
+| `tools/shots.py`, `tools/orientation.py`, `tools/recipe.py`, `tools/recreate.py`, `tools/blender_scene.py` | Bundled source. |
+| `tools/prepare.py` rescue and `tools/recording_style.py` `color` option | Bundled; existing behaviour unchanged by default. |
+| `tests/test_shots.py`, `tests/test_orientation.py`, `tests/test_recreate.py`, `tests/recreate_roundtrip.py` | Bundled; synthetic inputs only. The round trip needs Blender and the pose model. |
+| Third-party test footage and everything derived from it | Excluded; processed in tmpfs, outcomes recorded as numbers only. |

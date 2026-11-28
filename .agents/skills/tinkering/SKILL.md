@@ -156,6 +156,10 @@ files means the wrong file was printed. Old files left on the SD card are a comm
 first layers of each reprint against the expected shape. For assembly instructions, use the 3d-modeling
 [assembly install guide](../3d-modeling/references/assembly-install-guide.md).
 
+### 7. Filming rig and render hardware for code-made video
+
+When the user films themself so a shot can be measured and recreated from code (3d-modeling's [recreate procedure](../3d-modeling/references/recreate-from-clip.md)), help set up and record the physical values the camera solve needs: tape-measured lens height, performer height, lens type and field of view, an optional horizon row, and a straight, still second at the start. Check render hardware read-only: Cycles device probe, GPU memory, tmpfs space and swap pressure, then a timed 20-frame test before a full render. See [filming-rig-and-render-hardware.md](references/filming-rig-and-render-hardware.md). For long footage pipelines, check tmpfs space and memory first and keep the per-stage timings as the speed baseline. Record the measured values in the project HANDOFF.
+
 ## Reproduction resources
 
 - [audio-diagnosis-reference.md](references/audio-diagnosis-reference.md) — extended ALSA/PulseAudio command cheat sheet
@@ -170,6 +174,7 @@ first layers of each reprint against the expected shape. For assembly instructio
 - `scripts/printer_serial.py` — one-off G-code / inspection / PID-tune-then-save / SD list / cooldown
 - `scripts/printer_stream.py` — stream a G-code file with live `M290` babystep injection; aborts cold
 - `scripts/adhesion_patch.py` — generate a slow concentric single-layer squish-finder patch
+- [filming-rig-and-render-hardware.md](references/filming-rig-and-render-hardware.md) — what to measure while filming for a shot recreation (camera height, lens/FOV, horizon, standing start) and read-only render-hardware checks (Cycles device probe, GPU memory, tmpfs, timing baseline)
 
 ## Validation and delivery
 
@@ -179,7 +184,8 @@ This skill produces **documentation + decisions**, not compiled artifacts. Valid
 3. The spec sheet fields are populated from real `getprop`/`/proc` reads, not inferred from the box.
 4. Hardware recommendation cites concrete evidence (actual MemTotal, confirmed mic/speaker features, confirmed SoC).
 5. For a 3D printer: `M115`/`M503` return real firmware + EEPROM; after any heat/stop, `M105` shows targets at 0; the sliced G-code's parsed X/Y extents sit inside the clip-safe box before sending; the first printed layer is confirmed clean by the user.
+6. For a filming rig: the lens height, performer height and lens/FOV are recorded in the project notes before the clip is measured; the Cycles probe lists the device actually used for rendering.
 
 Evidence (adb output, `lsusb` dumps, `amixer` state, printer serial logs, sliced G-code) stays in the project's local notes, not in this shared skill directory. The printer scripts import `pyserial` (`python3 -c "import serial"`) and talk to real hardware, so they are syntax/parameter-validated here; the end-to-end print is validated on the user's machine.
 
-**Generalized value categories:** sink names, card numbers, device serial numbers, USB VID:PIDs, project names, hostnames, file paths, Android package names, Ollama model names, backend IP/port values, **serial port/baud, bed dimensions and center, nozzle/bed temperatures, Z offsets, and SD-card paths** are all placeholders or parameters in this skill — discover them at run time.
+**Generalized value categories:** sink names, card numbers, device serial numbers, USB VID:PIDs, project names, hostnames, file paths, Android package names, Ollama model names, backend IP/port values, **serial port/baud, bed dimensions and center, nozzle/bed temperatures, Z offsets, SD-card paths, camera/lens values and GPU names** are all placeholders or parameters in this skill — discover them at run time.

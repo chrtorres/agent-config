@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 27116,
-      "sha256": "2e6b5e7729111b022b0da31aeb9114d9942a9cf9e2b56aa4b07f206e5e0eb968",
+      "bytes": 29653,
+      "sha256": "73c4a3fe4ab800b8c4d50b8e6d024915f24dc2eecb2cdc65594948881d05199f",
       "executable": false
     },
     "assets": {
@@ -416,6 +416,18 @@
       "sha256": "a8fd5084a76f1acaa89030a4943368e77fb91c34f8f18d655d920608b4f925db",
       "executable": false
     },
+    "references/hybrid-footage-extension-provenance.md": {
+      "type": "file",
+      "bytes": 3370,
+      "sha256": "8a73bdf1c2ea8b2e4a202e24250f4865001a6889165cbf9bcce0ba551436dcf6",
+      "executable": false
+    },
+    "references/hybrid-footage-extension.md": {
+      "type": "file",
+      "bytes": 6394,
+      "sha256": "24dffe6459a8cc570a9c60857e144d3160988b2746ba220e8b72beb541ca1ed3",
+      "executable": false
+    },
     "references/interactive-smoke-testing.md": {
       "type": "file",
       "bytes": 2675,
@@ -450,6 +462,18 @@
       "type": "file",
       "bytes": 4669,
       "sha256": "f33701f31a256f78e1afffe0587de2f87d83bf2735217bddfe664cae664ea4ac",
+      "executable": false
+    },
+    "references/recreate-from-clip-provenance.md": {
+      "type": "file",
+      "bytes": 5305,
+      "sha256": "2290f02217891ad5e9873c715215a80b0d978d9bd4d442e19de382a96a585e8e",
+      "executable": false
+    },
+    "references/recreate-from-clip.md": {
+      "type": "file",
+      "bytes": 8639,
+      "sha256": "5f5058a7908184da45de62d96df7129f6969bf82b8a1c829b8341cfc5c03995f",
       "executable": false
     },
     "references/registered-assembly-provenance.md": {

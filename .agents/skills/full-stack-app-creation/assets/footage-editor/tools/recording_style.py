@@ -842,8 +842,12 @@ class Look:
     sees exactly the values it will be applied to.
     """
 
-    def __init__(self, samples, target, size, source_vignette=None):
+    def __init__(self, samples, target, size, source_vignette=None, color_transfer=True):
         width, height = size
+        # color_transfer=False keeps the footage's own colours and applies only the camera's character
+        # (vignette here; sharpness, grain, motion and encoding elsewhere). Use it when the colours are
+        # already right, e.g. a render whose materials and sky were measured from the reference.
+        self.color_transfer = color_transfer
         measured = [lab(frame) for frame in samples]
         radii = [radius_squared(*image.shape[:2]) for image in measured]
         chroma = np.concatenate([image[..., 1:].reshape(-1, 2) for image in measured]).astype(np.float64)
@@ -892,6 +896,9 @@ class Look:
         vignette = self.vignette if self.vignette.shape == image.shape[:2] else \
             self.vignette_change(radius_squared(*image.shape[:2]))
         L = image[..., 0]+vignette
+        if not self.color_transfer:
+            image[..., 0] = np.clip(L, 0, 100)
+            return np.clip(cv2.cvtColor(image, cv2.COLOR_LAB2RGB)*255, 0, 255)
         index = np.clip(L*10, 0, 1000)
         low = index.astype(np.int32)
         frac = index-low
@@ -1114,7 +1121,7 @@ def source_motion(path):
     return steps
 
 
-def apply(source, target, output, report_path=None, progress=None, style_model=None):
+def apply(source, target, output, report_path=None, progress=None, style_model=None, color=True):
     """Render source in the target style, then measure the result against the style."""
     progress = progress or Progress()
     progress.update(0, 1000, label="Measuring the input footage", force=True)
@@ -1148,7 +1155,8 @@ def apply(source, target, output, report_path=None, progress=None, style_model=N
                                                   borderMode=cv2.BORDER_REFLECT)
         reduce = lambda rgb: cv2.resize(rgb, (min(size[0], 640), max(2, round(size[1]*min(size[0], 640)/size[0]))),
                                          interpolation=cv2.INTER_AREA)
-        look = Look([reduce(warp(frame, geometry)) for frame in spread], target, size, own["vignette"]["model"])
+        look = Look([reduce(warp(frame, geometry)) for frame in spread], target, size, own["vignette"]["model"],
+                    color_transfer=color)
         progress.update(260, 1000, label="Calibrating texture on an encoded sample", force=True)
         calibrate(look, [warp(s, geometry) for s in samples], target, size, fps, work)
         progress.update(300, 1000, label="Measuring camera motion", force=True)
@@ -1235,6 +1243,8 @@ def main():
     render.add_argument("profile", type=Path)
     render.add_argument("output", type=Path)
     render.add_argument("--report", type=Path)
+    render.add_argument("--keep-colors", action="store_true",
+                        help="keep the footage's colours; apply only the camera's vignette, texture, motion and encoding")
     for command in (learn, render):
         command.add_argument("--style-model", type=Path, help="SqueezeNet 1.1 ONNX file for the deep look statistics")
     compare = commands.add_parser("compare")
@@ -1250,7 +1260,8 @@ def main():
             profile = json.loads(args.profile.read_text())
             if not valid_profile(profile):
                 raise ValueError("The style profile is damaged or from another version.")
-            print(json.dumps(apply(args.video, profile, args.output, args.report, style_model=args.style_model)))
+            print(json.dumps(apply(args.video, profile, args.output, args.report, style_model=args.style_model,
+                                   color=not args.keep_colors)))
         else:
             first, second = (json.loads(path.read_text()) for path in (args.first, args.second))
             match, groups = similarity(first, second)

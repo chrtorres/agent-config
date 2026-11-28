@@ -1,6 +1,6 @@
 ---
 name: 3d-modeling
-description: Create and revise parametric Blender models with versioned browser review. Use for photo-based reconstruction, breed- or standard-correct anatomy with an individual's coat markings, multipart inspection, material variants, runtime GLB assets with named pivots, code-generated video, and approved print exports.
+description: Create and revise parametric Blender models with versioned browser review. Use for photo-based reconstruction, breed- or standard-correct anatomy with an individual's coat markings, multipart inspection, material variants, runtime GLB assets with named pivots, code-generated video (including recreating a filmed shot from a measured recipe), and approved print exports.
 ---
 
 # Iterative 3D modeling and print preparation
@@ -37,6 +37,10 @@ Use [animated figure review](references/animated-figure-review.md) for a figure 
 ## Code-generated video
 
 Use [code-generated video](references/code-video.md) for Python or Blender animation delivered as MP4. Generate frames and audio on a declared timeline, encode and verify the actual artifact, and use the included synthetic smoke runner. For authorized recorded-media preservation, verify encoded samples, decoded content and timing, then compare container bytes when required. See the [capture decision](references/code-video-provenance.md). For video from the actual playable renderer, use [deterministic browser gameplay reels](references/browser-gameplay-reel.md).
+
+To recreate a filmed shot from code, or to create one from variables, use [recreate a shot from a clip or from scratch](references/recreate-from-clip.md). A clip is measured once into a variables-only recipe (camera, lens, performer track and colours, slow-motion factor, light), then Blender renders it with the clip's recorded look and the result is scored against the reference. Pin the camera with a measured lens height or the horizon; without a pin the camera is reported as rough. Keep recipes and renders only for the user's own footage; process third-party clips transiently and keep outcome numbers only. Run `tests/recreate_roundtrip.py` in the [bundled editor](../full-stack-app-creation/assets/footage-editor/) after changing the measure or render path. See the [capture record](references/recreate-from-clip-provenance.md).
+
+To extend a real shot whose move is cut off (finish it, or repeat it) at the source's resolution and quality, use the [hybrid edit](references/hybrid-footage-extension.md): remove the performer from every frame by flow-guided fill, match-move the real camera from floor features, measure the performer's 3D flight and the sun from the real footage, render a CG continuation as a shadow-catching layer through the tracked camera, and composite it into the real frames (`tools/hybrid_edit.py` in the bundled editor). State the missing-pixel limit and the alternatives first; editing a real person into a stunt is manipulated footage.
 
 ## Interactive footage motion
 
@@ -165,3 +169,7 @@ For reusable smoke testing and learning, use [references/interactive-smoke-testi
 - [assembly-install-guide.md](references/assembly-install-guide.md) — PDF install guide for printed parts that bolt together: views, hole orientation, flips, steps, checklist; and identifying physical pieces from photos + G-code footprints
 - `scripts/render_install_views.py` — Blender helpers for labeled orthographic install views (import STL, flip, ortho camera, lighting, render)
 - `scripts/build_install_pdf.py` — reportlab layout helpers for the install-guide PDF (headers, steps, images, warning boxes)
+- [recreate-from-clip.md](references/recreate-from-clip.md) — clip → variables-only recipe → Blender render with the recorded look → score; from-scratch shots; camera pins, fisheye lens polynomial, measured colours and white balance, render speed settings, observed pitfalls; engine and tests live in the bundled footage editor
+- [hybrid-footage-extension.md](references/hybrid-footage-extension.md) — extend real footage with a CG continuation: flow-guided performer removal, ground-plane match-move, depth-aware flight track, sun from shadow, shadow-catcher layer with a per-frame camera, compositing and seam checks
+- [hybrid-footage-extension-provenance.md](references/hybrid-footage-extension-provenance.md) — capture record: routing, feedback, historical stage timings
+- [recreate-from-clip-provenance.md](references/recreate-from-clip-provenance.md) — capture record: routing under explicit user direction, resource disposition, feedback, historical round-trip and test-shot outcomes

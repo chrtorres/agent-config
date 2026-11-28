@@ -85,6 +85,8 @@ For real resizing (not a magnifier effect), soft-tissue physics in playback, hai
 
 Use the [media intake and export workflow](references/media-intake-and-export.md) for browser-compatible conversion, staged preparation, on-demand 4K recovery, and edited downloads during a session.
 
+For edited footage with cuts, split it first with the editor's `tools/shots.py` (detect, contact sheet, extract); it ignores strobes and LED walls and keeps short montage shots. When the pose tracker loses a body that turns sideways or upside down, preparation retries the frame turned 90, 180 and 270 degrees (`tools/orientation.py`). To recreate a shot from code or build one from variables, the editor's `tools/recreate.py` measures a clip into a variables-only recipe and renders it with Blender; follow the shared [recreate procedure](../3d-modeling/references/recreate-from-clip.md). Details are in the [source-only editor](references/source-only-footage-editor.md#shots-pose-rescue-and-shot-recreation). To extend real footage with a CG continuation at the source's quality, use the editor's `tools/hybrid_edit.py` and the shared [hybrid edit procedure](../3d-modeling/references/hybrid-footage-extension.md).
+
 ## Localized still-photo edits
 
 Use the [localized photo face-swap workflow](references/photo-face-swap.md) for a local Python CLI that takes two portraits, produces a lossless composite and mask, and verifies that decoded pixels outside the mask match the target. Validate the exact comparison image in the browser and open a visible window for desktop review.
