@@ -1,0 +1,13 @@
+# Bake a surface texture in the slicer
+
+Use this workflow for a small comparison coupon when a tactile pattern, logo or texture should be built into a print. Start with a smooth control for the same geometry and material. A round sleeve with alternating textured and untextured bands makes it easy to detect stretched mapping, lost wall thickness and defects at the wrap seam.
+
+1. Check that the installed slicer offers geometry-baking texture displacement. For example, OrcaSlicer's **Texture Displacement** tool supports painting a texture layer and baking the result into the mesh. Open a copy and verify millimetres. [OrcaSlicer texture displacement](https://github.com/OrcaSlicer/OrcaSlicer/wiki/prepare_texture_displacement)
+2. Select the part, add a built-in pattern or a height map you can reuse, and paint only the target face or band. Use cylindrical mapping on a round part where available. Leave the bore, rim bands and fits smooth. Adjust tile size, depth, offset and edge fade in physical units. Record the pattern source and any mapping seam.
+3. Inspect the full geometry preview from the side and into the opening. Choose a mesh resolution that resolves the raised features without exhausting the triangle budget. Bake, save the editable slicer project and export the baked comparison. Compare measurements of the original and baked mesh, especially the bore, min wall, rim and fitting surfaces.
+4. Slice the smooth control and the relief with the same printer, nozzle, filament and layer settings. Compare a few adjacent toolpath layers at the texture boundary and at the wrap seam. Check that exterior perimeters capture the pattern while inner walls remain continuous. Record triangle count and changes in slice time, print time and material use. Increase pattern scale or reduce relief if the toolpath cannot resolve it.
+5. If a physical trial is authorized, print the small control and sample before committing to the full part and compare fit, seam, legibility and handling. Keep the physical observation separate from the geometry and slicer checks.
+
+## Synthetic practice piece
+
+The shared [surface-detail fixture](../../3d-modeling/references/batch-modeling-and-relief.md#reproduce-with-synthetic-models) includes a clean sleeve STL and a second sleeve STL with pre-baked geometry. Import the smooth STL and retain the original file while applying the slicer bake. The supplied raised comparator comes from Blender geometry and can be used without a slicer that offers the paint-and-bake tool. Generate it from source so the synthetic dimensions and relief depth are known before comparing. [Capture provenance](../../3d-modeling/references/blender-learning-provenance.md)

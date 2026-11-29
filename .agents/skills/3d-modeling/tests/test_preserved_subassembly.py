@@ -36,14 +36,14 @@ class PreservedSubassemblyTest(unittest.TestCase):
 
     def create_scene(self, script, output, changed):
         result = subprocess.run(
-            [self.blender, "--background", "--python", str(script), "--", str(output), changed],
+            [self.blender, "--background", "--python-exit-code", "1", "--python", str(script), "--", str(output), changed],
             capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def run_check(self, source, candidate):
         return subprocess.run(
-            [self.blender, "--background", "--python", str(CHECKER), "--",
+            [self.blender, "--background", "--python-exit-code", "1", "--python", str(CHECKER), "--",
              str(source), str(candidate), "--prefix", "Approved part",
              "--candidate-property", "source=approved"],
             capture_output=True, text=True, check=False,

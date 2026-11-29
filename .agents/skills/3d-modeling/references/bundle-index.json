@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 29653,
-      "sha256": "73c4a3fe4ab800b8c4d50b8e6d024915f24dc2eecb2cdc65594948881d05199f",
+      "bytes": 31521,
+      "sha256": "9287e1e13f3904dc8f3e4d4c3d7b33db871db8280d000f9ee146ea5312a073a2",
       "executable": false
     },
     "assets": {
@@ -305,6 +305,21 @@
       "sha256": "4074f3737caef68998dbbee642b15fcb7851f314351ca7660e07bb61742f0ef1",
       "executable": false
     },
+    "assets/video-mocap-example": {
+      "type": "directory"
+    },
+    "assets/video-mocap-example/clips.json": {
+      "type": "file",
+      "bytes": 1925,
+      "sha256": "0dd4906dfc062c10c2bf7f0e3d69292648a3ae7986ecc72211018ace08718e3f",
+      "executable": false
+    },
+    "assets/video-mocap-example/sources.json": {
+      "type": "file",
+      "bytes": 1843,
+      "sha256": "3954b1d18d4560a5f82304053b3346a54fb89864941780ef38daf17cb566ed9d",
+      "executable": false
+    },
     "references": {
       "type": "directory"
     },
@@ -336,6 +351,18 @@
       "type": "file",
       "bytes": 4922,
       "sha256": "97c52a3c726240271acae9c6c74f709903bcea082a447192d5e602793ce08dc8",
+      "executable": false
+    },
+    "references/batch-modeling-and-relief.md": {
+      "type": "file",
+      "bytes": 4013,
+      "sha256": "5c1f2f394d1326920bff57fb09d668841c826ec2e03dd2675ee0da11f8bb2372",
+      "executable": false
+    },
+    "references/blender-learning-provenance.md": {
+      "type": "file",
+      "bytes": 3574,
+      "sha256": "bffab110af5764a7979c82161b2a5b648dff0ae01774615580eee703cb82cf6d",
       "executable": false
     },
     "references/browser-gameplay-reel.md": {
@@ -566,6 +593,18 @@
       "sha256": "c8b1b0af717108c80c10479493c3f13940ddc71dedf5a6838f6c6bdb8c52cc11",
       "executable": false
     },
+    "references/video-mocap-retarget-provenance.md": {
+      "type": "file",
+      "bytes": 2967,
+      "sha256": "18ef3b09d3f2630ec234b2a304b1774bf2f106a0fc0b4d5a346d6f0e552b3245",
+      "executable": false
+    },
+    "references/video-mocap-retarget.md": {
+      "type": "file",
+      "bytes": 9421,
+      "sha256": "9f6575b339b663fd42b96e9edb2f6f98d5d3191866cef092e6d4bccb362652e2",
+      "executable": false
+    },
     "scripts": {
       "type": "directory"
     },
@@ -689,6 +728,12 @@
       "sha256": "f72393a9b9bff89bce1a3e773269f70973591e430e39f98caf8fa60c126517fa",
       "executable": false
     },
+    "scripts/create_surface_detail_fixture.py": {
+      "type": "file",
+      "bytes": 6269,
+      "sha256": "42c767842f7e502d700b2440bb76902a0f0113e4d87e75dce248e46d84b65d95",
+      "executable": false
+    },
     "scripts/launch_interactive_viewer.py": {
       "type": "file",
       "bytes": 946,
@@ -697,8 +742,8 @@
     },
     "scripts/measure_body_profile.py": {
       "type": "file",
-      "bytes": 2869,
-      "sha256": "aac021e3ebedd6ad28e7fa5594740cb260e02ff7d9766fa63e9da54dd892b770",
+      "bytes": 3141,
+      "sha256": "750d195f9fa8db13c01e3666d735a24708bfd0c4fafd1fecd7d3de42b00cd547",
       "executable": false
     },
     "scripts/merge_glb_animations.py": {
@@ -785,6 +830,63 @@
       "sha256": "e3b719a8f0326d6ce591fee82ace1ab48f2ec51b3ed14fdf9306e4f5d5ebb7df",
       "executable": false
     },
+    "scripts/video_mocap": {
+      "type": "directory"
+    },
+    "scripts/video_mocap/build.py": {
+      "type": "file",
+      "bytes": 4379,
+      "sha256": "84ad32a6f461f208d040dc1fcb91a225dec6b952b3647c21c07302051df4cfe3",
+      "executable": false
+    },
+    "scripts/video_mocap/capture.py": {
+      "type": "file",
+      "bytes": 7702,
+      "sha256": "6c5bfec659d5ac7435b91b4166f19125eec0086326a940d7873661603e6ea32c",
+      "executable": false
+    },
+    "scripts/video_mocap/check_mocap_clips.mjs": {
+      "type": "file",
+      "bytes": 8409,
+      "sha256": "6aa67976c45e86845aa54f95961aa22b28b6ef133ebbeb6d781d94edc55ba916",
+      "executable": false
+    },
+    "scripts/video_mocap/inject.py": {
+      "type": "file",
+      "bytes": 4390,
+      "sha256": "4290b7bdfd5129185a8fbaaf86d707594d7f8f02558450c32288db51c0afb9ea",
+      "executable": false
+    },
+    "scripts/video_mocap/inspect_footage.py": {
+      "type": "file",
+      "bytes": 3583,
+      "sha256": "2aba594e043e49b0147e15c3becfebc84939b996d53fe1f2d3d0a3045b80e31d",
+      "executable": false
+    },
+    "scripts/video_mocap/overlay_dots.py": {
+      "type": "file",
+      "bytes": 3117,
+      "sha256": "4bce13a5e3803d9f1e5459b08eecf31f465763afc57212f1e4c190733ca6c2b2",
+      "executable": false
+    },
+    "scripts/video_mocap/plot_retarget.py": {
+      "type": "file",
+      "bytes": 3333,
+      "sha256": "83db46699480e6de196f656ca845aaac81370a9970eb82f8964f4d84c9e54986",
+      "executable": false
+    },
+    "scripts/video_mocap/retarget.py": {
+      "type": "file",
+      "bytes": 34877,
+      "sha256": "63b9e3643b1b2e878bdcf430150663d13ce5df26aba03d951dc6918b4613c40d",
+      "executable": false
+    },
+    "scripts/video_mocap/rig.py": {
+      "type": "file",
+      "bytes": 8843,
+      "sha256": "c99a2fc78bdbe6a7a4e72a47a34a4bb33d5b9f343a5fe1472d45daecf1c9095f",
+      "executable": false
+    },
     "tests": {
       "type": "directory"
     },
@@ -816,6 +918,12 @@
       "type": "file",
       "bytes": 7312,
       "sha256": "a1a5bd01bd3f895de0766e0a35600e68aa1a685eebb6b45e0c5b15c543db8e7c",
+      "executable": false
+    },
+    "tests/check_surface_detail_fixture.py": {
+      "type": "file",
+      "bytes": 2005,
+      "sha256": "6e80aa5740abb96f9ddbf74a1b61d3bc4db0123d845dccb43b5031a5be6cbd3d",
       "executable": false
     },
     "tests/fixtures": {
@@ -892,8 +1000,8 @@
     },
     "tests/test_preserved_subassembly.py": {
       "type": "file",
-      "bytes": 2521,
-      "sha256": "a625f6f389e7496ceec5bb60b271fff32514dfffdc2c195de4c4ed272c58d294",
+      "bytes": 2575,
+      "sha256": "b80b3fdfd489e3f97872e429b287d42ab0ee8e8207e6cb930b06d21eada7dcb0",
       "executable": false
     },
     "tests/test_robot_description_tools.py": {
@@ -918,6 +1026,12 @@
       "type": "file",
       "bytes": 2900,
       "sha256": "55fbf2827efdd56b01a16547cbc44c94ac31c9ecbe3118561442d33cf2837b99",
+      "executable": false
+    },
+    "tests/test_video_mocap.py": {
+      "type": "file",
+      "bytes": 8045,
+      "sha256": "0810620dfbf581150882e09f93e01ee23aa9a56b9d961c52321a28ea8a074a63",
       "executable": false
     }
   }

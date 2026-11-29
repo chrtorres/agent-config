@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 17437,
-      "sha256": "9fc7e6025294267dd284505ec997ecfbeefd481a1f29fcde299f68b86afe3b1c",
+      "bytes": 17739,
+      "sha256": "b31ffbcc9392f7b841f39c285a5cd0b0d47805f88f640e41a9924c5f7bdf6e20",
       "executable": false
     },
     "assets": {
@@ -1479,6 +1479,12 @@
       "type": "file",
       "bytes": 3065,
       "sha256": "3211fa2d8f865972e6a840ed410ce4cb7fc5d99612236e03f4a007966a3d2a14",
+      "executable": false
+    },
+    "references/model-detail-review.md": {
+      "type": "file",
+      "bytes": 1953,
+      "sha256": "2e1645f041725827b44d6a4d231c98827cbac556baacf77c21c243d09815c582",
       "executable": false
     },
     "references/multiview-review.md": {

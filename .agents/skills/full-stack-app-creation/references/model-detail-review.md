@@ -1,0 +1,9 @@
+# Review authored 3D detail in the browser
+
+For a scene builder or 3D preview where a user changes repeated features, treats a surface, or adds a detail pass to a model, keep a neutral comparison from the same camera. Deliver the original and revised states with their physical units, stage labels and asset hashes. Place comparisons in versions or related model views with stable camera settings.
+
+- Use the [Blender blockout and batch-detail procedure](../../3d-modeling/references/batch-modeling-and-relief.md) to carry geometry edits from a reproducible generator into the review app. Keep a plain control for any visible surface treatment. Record whether it is actual mesh relief or a shader, letting a customer see the difference in wireframe and at grazing angles.
+- When the user's edit generates actual geometry, persist the parameters and tie the downloaded file to the last successful generation. Show the preview after its matching model has loaded. Include a failed or cancelled generation in browser testing and verify the prior usable comparison is still available.
+- Match framing, lighting and scale across states. Confirm orbit, zoom and wireframe reveal the detail, then use one orthogonal or grazing view to verify the silhouette. When the scene moves, include a scrubbed or paused halfway state to inspect objects that are obscured at the endpoints.
+
+The [synthetic rim and sleeve fixtures](../../3d-modeling/references/batch-modeling-and-relief.md#reproduce-with-synthetic-models) and the shared [interactive review package](../../3d-modeling/references/interactive-viewer.md) provide two small browser inputs. The rim model tests each repeated cap. The smooth and relieved sleeves share bore and rim dimensions. Compare the uploaded/downloaded GLB with the authored export by hash and inspect a settled view of both samples. For user-facing generation controls, use [versioned 3D review applications](versioned-3d-review-app.md).

@@ -45,15 +45,22 @@ def kept(obj):
 
 
 points = []
+depsgraph = bpy.context.evaluated_depsgraph_get()
 for obj in bpy.data.objects:
     if obj.type != 'MESH' or not kept(obj):
         continue
-    world = [obj.matrix_world @ v.co for v in obj.data.vertices]
-    points += world
-    for edge in obj.data.edges:
-        a, b = world[edge.vertices[0]], world[edge.vertices[1]]
-        if abs(a.z - b.z) > args.step * .4:
-            points += [a.lerp(b, t / 12) for t in range(1, 12)]
+    # Reimported skin coordinates may still be in armature space before evaluation.
+    posed = obj.evaluated_get(depsgraph)
+    mesh = posed.to_mesh()
+    try:
+        world = [posed.matrix_world @ v.co for v in mesh.vertices]
+        points += world
+        for edge in mesh.edges:
+            a, b = world[edge.vertices[0]], world[edge.vertices[1]]
+            if abs(a.z - b.z) > args.step * .4:
+                points += [a.lerp(b, t / 12) for t in range(1, 12)]
+    finally:
+        posed.to_mesh_clear()
 
 if not points:
     sys.exit('No mesh vertices remain after exclusions')

@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 16909,
-      "sha256": "a8469ed763aa270a5de56fa14a43e822fcf6ecdce38ff0bcaa946d75c491c8cd",
+      "bytes": 17259,
+      "sha256": "28931cfe0f4b90aee2272079968369502306e46398e16bb7f661bc85e4d98ee1",
       "executable": false
     },
     "assets": {
@@ -60,6 +60,12 @@
       "type": "file",
       "bytes": 3121,
       "sha256": "cdb5061e21fb10d8d4bcab5347d178563c6537125c174d88222923be55e24ee7",
+      "executable": false
+    },
+    "references/slicer-texture-displacement.md": {
+      "type": "file",
+      "bytes": 2698,
+      "sha256": "0a686f9a95182b69847f7700d17957fa32a56d04edf0edf99c50be0d5279b28a",
       "executable": false
     },
     "scripts": {

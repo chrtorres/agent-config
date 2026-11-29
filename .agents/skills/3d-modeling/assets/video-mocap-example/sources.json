@@ -1,0 +1,11 @@
+{
+ "note": "Openly licensed reference footage. Downloads go to a caller-chosen work directory and are never shipped. Attribution for the derived motion is in ../README.md.",
+ "sources": {
+  "vault": {"kind": "youtube", "id": "hhhy-RPV9_A", "title": "Vault Animation Reference | Athletic Male | Grid Overlay", "author": "Endless Reference", "license": "CC BY (YouTube Creative Commons Attribution)", "file": "vault.mp4"},
+  "walk": {"kind": "youtube", "id": "F-Xy3_ln_BY", "title": "Casual Walk Animation Reference | Male | Realtime 60fps", "author": "Endless Reference", "license": "CC BY (YouTube Creative Commons Attribution)", "file": "walk.mp4"},
+  "forward_jump": {"kind": "youtube", "id": "R6-1Ls82hmQ", "title": "Forward Jump Animation Reference | Athletic Male | Realtime 30fps", "author": "Endless Reference", "license": "CC BY (YouTube Creative Commons Attribution)", "file": "forward_jump.mp4"},
+  "jogging": {"kind": "commons", "title": "File:Jogging - near arakawa river - tokyo japan - 2022 may 3.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Jogging_-_near_arakawa_river_-_tokyo_japan_-_2022_may_3.webm", "author": "Nesnad", "license": "CC BY 4.0", "file": "jogging.webm"},
+  "long_jump": {"kind": "commons", "title": "File:Saut en longueur par Sweeney (champion americain) à la station physiologique (1900).webm", "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Saut_en_longueur_par_Sweeney_%28champion_americain%29_%C3%A0_la_station_physiologique_%281900%29.webm", "author": "Étienne-Jules Marey", "license": "Public domain", "file": "long_jump.webm"},
+  "ground_flip": {"kind": "commons", "title": "File:Ground flip.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Ground_flip.webm", "author": "PoseidonSports", "license": "CC BY-SA 4.0", "file": "ground_flip.webm"}
+ }
+}

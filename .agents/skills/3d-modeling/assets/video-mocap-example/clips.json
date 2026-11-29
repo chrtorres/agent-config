@@ -1,0 +1,135 @@
+{
+ "note": "Capture (crop, time range, options) and retarget settings per clip. Times are seconds in the downloaded file; --segment is relative to dots_t[0].",
+ "clips": [
+  {
+   "name": "idle",
+   "source": "vault",
+   "crop": "0,0,905,600",
+   "dots_t": [
+    0,
+    13.5
+   ],
+   "retarget": [
+    "--cutoff",
+    "3",
+    "--segment",
+    "9.6,12.4",
+    "--loop",
+    "--loop-window",
+    "2.0"
+   ]
+  },
+  {
+   "name": "walk",
+   "source": "walk",
+   "crop": "30,680,1380,370",
+   "dots_t": [
+    0,
+    8
+   ],
+   "retarget": [
+    "--cutoff",
+    "6",
+    "--segment",
+    "1.5,5.5",
+    "--loop",
+    "--loop-cycles",
+    "1",
+    "--rate",
+    "120"
+   ]
+  },
+  {
+   "name": "run",
+   "source": "jogging",
+   "crop": "0,300,1920,700",
+   "dots_t": [
+    7.3,
+    10.3
+   ],
+   "retarget": [
+    "--cutoff",
+    "8",
+    "--loop",
+    "--loop-cycles",
+    "1",
+    "--segment",
+    "1.2,2.95",
+    "--rate",
+    "120"
+   ],
+   "stabilize": true
+  },
+  {
+   "name": "standing_jump",
+   "source": "forward_jump",
+   "crop": "0,0,1290,1080",
+   "dots_t": [
+    0,
+    4.2
+   ],
+   "retarget": [
+    "--cutoff",
+    "6",
+    "--segment",
+    "0.4,2.3",
+    "--rate",
+    "120"
+   ]
+  },
+  {
+   "name": "landing",
+   "source": "forward_jump",
+   "crop": "0,0,1290,1080",
+   "dots_t": [
+    0,
+    4.2
+   ],
+   "retarget": [
+    "--cutoff",
+    "6",
+    "--segment",
+    "1.95,3.8",
+    "--rate",
+    "120"
+   ]
+  },
+  {
+   "name": "running_jump",
+   "source": "long_jump",
+   "crop": "60,40,1768,950",
+   "dots_t": [
+    1.28,
+    2.5
+   ],
+   "retarget": [
+    "--cutoff",
+    "3",
+    "--segment",
+    "0.19,1.16",
+    "--rate",
+    "120",
+    "--time-scale",
+    "0.87"
+   ]
+  },
+  {
+   "name": "backflip",
+   "source": "ground_flip",
+   "crop": null,
+   "dots_t": [
+    0,
+    2.8
+   ],
+   "turns": true,
+   "retarget": [
+    "--cutoff",
+    "6",
+    "--segment",
+    "0.45,2.7",
+    "--rate",
+    "240"
+   ]
+  }
+ ]
+}

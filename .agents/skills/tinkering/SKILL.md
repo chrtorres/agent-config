@@ -103,6 +103,10 @@ When the user asks "would this work?" or "should I use X or Y?", evaluate each o
 | Tablet disappears from `lsusb` during session | Charge-only cable or flaky hub | Swap to a known-data cable on a rear motherboard port |
 | `adb shell` returns empty on all getprops | Shell connected mid-reboot | Wait and retry individual commands |
 
+### Slicer surface texture and test coupons
+
+Use [slicer texture displacement](references/slicer-texture-displacement.md) for raised or engraved geometry on selected surfaces. Compare a smooth control with the baked trial using measured walls, protected fits and the actual toolpath. The shared example reproduces a printable-scale practice sleeve.
+
 ### 6. 3D printer control via USB serial (Marlin / Creality-class)
 
 Driving an FDM printer (Ender-3-class, 8-bit Marlin, no probe) over its USB serial port

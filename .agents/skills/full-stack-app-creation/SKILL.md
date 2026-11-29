@@ -59,6 +59,10 @@ When an interface explains real structures or factual relationships, use [eviden
 
 For a local planner that discovers complete model revisions, remembers a valid selection and opens the exact GLB in integrated and standalone review, use [versioned 3D review applications](references/versioned-3d-review-app.md). Preserve pending engineering states in the UI and give retained preview processes an explicit cleanup lifecycle.
 
+## Model detail and surface review
+
+Use [model-detail review](references/model-detail-review.md) for same-camera browser comparisons of blockout and polished geometry, repeated edits, or visual materials and baked surface detail. Validate the exact generated GLB and the editable parameters together.
+
 ## Animated 3D review
 
 Use [animated playback review](references/animated-playback-review.md) when a browser app needs clip selection, scrubbing, transport controls, camera tracking, or animated poses alongside static inspection. Validate rendered geometry and state transitions against the same GLB delivered to the user.
