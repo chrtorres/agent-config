@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 6735,
-      "sha256": "91009277edcc3a0bdb7b3339d93ba5b67fe68358476c2cfa7123886ac2acc293",
+      "bytes": 7352,
+      "sha256": "78a0def7bd29728885cb1df159c8400f7625a2d00245c6a92f8481285021d60b",
       "executable": false
     },
     "assets": {
@@ -19,8 +19,8 @@
     },
     "assets/review-template.md": {
       "type": "file",
-      "bytes": 468,
-      "sha256": "84e7a1ded1e6cab8d4e93f78ac785b10ed5ba90353b9773982ac6199cad03fc2",
+      "bytes": 1169,
+      "sha256": "db20b7c9dd294d4ca01fde7156d98b45f7fb36bd1d56ebd2a63560bddbfc64f7",
       "executable": false
     },
     "assets/synthetic-result.json": {
@@ -32,10 +32,16 @@
     "references": {
       "type": "directory"
     },
+    "references/batch-verification.md": {
+      "type": "file",
+      "bytes": 9224,
+      "sha256": "8c060976b951f89a995d08d91866c7983d42ff6c7aa116922c90d7915bfcd10c",
+      "executable": false
+    },
     "references/capture-provenance.md": {
       "type": "file",
-      "bytes": 4862,
-      "sha256": "1eb76993e8536435e6732190484090e57817aa4f22907e33849a28f5ba2c95bb",
+      "bytes": 9449,
+      "sha256": "518b04ec20091af9c73798b27d9d25654786b50144d1705675cc8a1bcd6254f8",
       "executable": false
     },
     "references/gpu-kernel-module-verification.md": {
@@ -52,8 +58,8 @@
     },
     "references/reproduction.md": {
       "type": "file",
-      "bytes": 1576,
-      "sha256": "6d9c070c92f480d5be0d1eeec87e16a6f914169053ff428cacb3ff2703704e4d",
+      "bytes": 3004,
+      "sha256": "7f978a9e45892bffa46cd39f5619eb10b421d020b032921e0df87b20085661c7",
       "executable": false
     },
     "scripts": {
@@ -65,6 +71,12 @@
       "sha256": "9a81743adf96e8fe0e78b0e43c409fa35e99c6bef1324b9e28ab6708634096b6",
       "executable": false
     },
+    "scripts/run_check.py": {
+      "type": "file",
+      "bytes": 4687,
+      "sha256": "a97968a146d0b9aa0e36467572a86f0e18d22ad0cc77412f23d3caa298faffc7",
+      "executable": false
+    },
     "tests": {
       "type": "directory"
     },
@@ -72,6 +84,12 @@
       "type": "file",
       "bytes": 1330,
       "sha256": "cc957cd6c5afb54b687e0e18973c75c0aa1a4e3c0c02258dbcfc54f8fa3ff4a2",
+      "executable": false
+    },
+    "tests/test_run_check.py": {
+      "type": "file",
+      "bytes": 5328,
+      "sha256": "1dead690a0cad670db0786ea103a4e2111f68947e61a01911d63bc1ab0e9761a",
       "executable": false
     }
   }

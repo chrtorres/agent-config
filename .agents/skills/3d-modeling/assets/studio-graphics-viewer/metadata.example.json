@@ -1,0 +1,16 @@
+{
+  "title": "Example character",
+  "status": "Version 002 · surface cleanup · unapproved",
+  "skinMaterial": "Skin",
+  "facts": {
+    "Surface": "Procedural skin and baked muscle normal map, 4096 px",
+    "Lighting": "Studio image-based light, soft shadows",
+    "Motion": "Two clips"
+  },
+  "note": "Switch Surface to Grey clay and turn the light angle to judge surface lines. Normal detail off shows the form without baked lines.",
+  "links": [
+    {"label": "Path-traced still", "href": "../three-quarter.png", "newTab": true},
+    {"label": "Before and after", "href": "../comparison.jpg", "newTab": true},
+    {"label": "Baseline 001", "href": "../../version-001/review/"}
+  ]
+}

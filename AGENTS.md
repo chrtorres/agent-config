@@ -15,3 +15,6 @@ When a task produces a repeatable workflow, ask the assistant to capture the sol
 - **Hardcoded values need user approval.** Do not put environment-specific values in a skill, whether in the procedure, examples, or commands, without the user's explicit approval. This covers provider-, platform-, account-, organization-, and environment-specific identifiers and names, such as account, organization, project, workspace, resource, object, group, service, network, repository, branch, run, address, and role or permission-assignment identifiers. Use placeholders such as `<account-id>`, `<project-id>`, `<resource-id>`, `<service-name>`, or `<role-id>`, and tell the user which values you generalized. If a concrete value would help—for example, in a worked example—list the values and ask before including them. Never include secrets or tokens.
 4. Review the skill against the completed task and check that its frontmatter `name` exactly matches the directory name.
 5. Link the new skill directory from each calling model's skill-discovery location. The skill can then be invoked by its discovered name for similar work.
+
+# Repository tool installations
+Install approved repository tools under the workspace’s `agent-tools/` directory after approval for use.

@@ -1,0 +1,21 @@
+:root { color-scheme: dark; --bg: #14161a; --card: #1d2026; --line: #2f343d; --text: #e7e9ee; --muted: #9aa1ad; --accent: #7fb4ff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; padding: 16px; min-height: 100vh; }
+.stage { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#viewer { position: relative; flex: 1; min-height: 60vh; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0d0f12; }
+#viewer canvas { display: block; width: 100%; height: 100%; }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+button, select { background: #262a32; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+aside { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; align-self: start; }
+aside h1 { font-size: 18px; margin: 0 0 4px; }
+#status { color: var(--accent); margin: 0 0 12px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
+dt { color: var(--muted); } dd { margin: 0; }
+#note { color: var(--muted); }
+aside a { display: block; color: var(--accent); margin-top: 6px; }
+@media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+#links { display: contents; }

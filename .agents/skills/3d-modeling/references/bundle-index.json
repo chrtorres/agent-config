@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 31521,
-      "sha256": "9287e1e13f3904dc8f3e4d4c3d7b33db871db8280d000f9ee146ea5312a073a2",
+      "bytes": 34818,
+      "sha256": "1415ffa1c375c8506b0215f3aaf463accd67169b828422e1833579ad3c9d02f9",
       "executable": false
     },
     "assets": {
@@ -81,6 +81,27 @@
       "type": "file",
       "bytes": 7020,
       "sha256": "fed38f1f2f04489990abb8148d6d914bf4d80ff6a57b3e62eca50ad66b7f2138",
+      "executable": false
+    },
+    "assets/fold-study": {
+      "type": "directory"
+    },
+    "assets/fold-study/PROMPT.md": {
+      "type": "file",
+      "bytes": 680,
+      "sha256": "49af27bc4b9d1e446355dc41a7f2321a8282ef6fb097f3e16f2fc18a40340dfd",
+      "executable": false
+    },
+    "assets/fold-study/build.py": {
+      "type": "file",
+      "bytes": 4481,
+      "sha256": "96ec12db0b8503d7dcc23c8a1a7b028698f02987686e5592c9ed00a4308ef95e",
+      "executable": false
+    },
+    "assets/fold-study/reproduce.json": {
+      "type": "file",
+      "bytes": 1354,
+      "sha256": "ce6e27cbd6b7d5ed0fd723d9d771aadbe0063f93a41002cb3053b9d9d1da8b5a",
       "executable": false
     },
     "assets/footage-motion": {
@@ -305,6 +326,96 @@
       "sha256": "4074f3737caef68998dbbee642b15fcb7851f314351ca7660e07bb61742f0ef1",
       "executable": false
     },
+    "assets/studio-graphics-viewer": {
+      "type": "directory"
+    },
+    "assets/studio-graphics-viewer/index.html": {
+      "type": "file",
+      "bytes": 2401,
+      "sha256": "3b53fcb2a9c93476691881fb6685bc43c81b2557d3ee44f8fe5b81ef4ad0548f",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/metadata.example.json": {
+      "type": "file",
+      "bytes": 687,
+      "sha256": "0205dbce6ec80345bf3150138a2e7b6f680a22a4bcb38ba63a17bd94f0cd8883",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/styles.css": {
+      "type": "file",
+      "bytes": 1816,
+      "sha256": "36421e0974c9863797c40231951628bef05796ba6f0736b46ae7c5312e2003a2",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/vendor": {
+      "type": "directory"
+    },
+    "assets/studio-graphics-viewer/vendor/LICENSE": {
+      "type": "file",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/vendor/build": {
+      "type": "directory"
+    },
+    "assets/studio-graphics-viewer/vendor/build/three.core.js": {
+      "type": "file",
+      "bytes": 1474799,
+      "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/vendor/build/three.module.js": {
+      "type": "file",
+      "bytes": 658900,
+      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/vendor/examples": {
+      "type": "directory"
+    },
+    "assets/studio-graphics-viewer/vendor/examples/jsm": {
+      "type": "directory"
+    },
+    "assets/studio-graphics-viewer/vendor/examples/jsm/controls": {
+      "type": "directory"
+    },
+    "assets/studio-graphics-viewer/vendor/examples/jsm/controls/OrbitControls.js": {
+      "type": "file",
+      "bytes": 40918,
+      "sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/vendor/examples/jsm/loaders": {
+      "type": "directory"
+    },
+    "assets/studio-graphics-viewer/vendor/examples/jsm/loaders/GLTFLoader.js": {
+      "type": "file",
+      "bytes": 119861,
+      "sha256": "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/vendor/examples/jsm/utils": {
+      "type": "directory"
+    },
+    "assets/studio-graphics-viewer/vendor/examples/jsm/utils/BufferGeometryUtils.js": {
+      "type": "file",
+      "bytes": 39153,
+      "sha256": "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/vendor/examples/jsm/utils/SkeletonUtils.js": {
+      "type": "file",
+      "bytes": 11535,
+      "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+      "executable": false
+    },
+    "assets/studio-graphics-viewer/viewer.js": {
+      "type": "file",
+      "bytes": 11040,
+      "sha256": "863e91d722b69072e6227584aba943760506e2a04045472ea1a526743021cd63",
+      "executable": false
+    },
     "assets/video-mocap-example": {
       "type": "directory"
     },
@@ -357,6 +468,12 @@
       "type": "file",
       "bytes": 4013,
       "sha256": "5c1f2f394d1326920bff57fb09d668841c826ec2e03dd2675ee0da11f8bb2372",
+      "executable": false
+    },
+    "references/blender-gpu-and-memory.md": {
+      "type": "file",
+      "bytes": 4615,
+      "sha256": "35dfacce51562b60b7aa4200733eab2bd8662369c2f429b03d68b98e24acd5a3",
       "executable": false
     },
     "references/blender-learning-provenance.md": {
@@ -491,6 +608,18 @@
       "sha256": "f33701f31a256f78e1afffe0587de2f87d83bf2735217bddfe664cae664ea4ac",
       "executable": false
     },
+    "references/prompt-project-capture.md": {
+      "type": "file",
+      "bytes": 4796,
+      "sha256": "f821caf17a8ff906811095897153438d97273e26d96b3f5599393ee815a274ff",
+      "executable": false
+    },
+    "references/prompt-project-replay.md": {
+      "type": "file",
+      "bytes": 4612,
+      "sha256": "a828cc5806c92a5d184b19c4a57a3e25be741152392dc71d26f4ad5832933d0e",
+      "executable": false
+    },
     "references/recreate-from-clip-provenance.md": {
       "type": "file",
       "bytes": 5305,
@@ -517,8 +646,8 @@
     },
     "references/reproducible-project-build.md": {
       "type": "file",
-      "bytes": 6360,
-      "sha256": "29ac810e18a410d8988044104b24930ef980cf1d3c401cc9e58744606b0197b2",
+      "bytes": 6553,
+      "sha256": "f057e2ec957c1529591e39c6e32d29e2e009cdc7c7be26bd8d9c56182678f318",
       "executable": false
     },
     "references/research-driven-refinement-provenance.md": {
@@ -575,6 +704,12 @@
       "sha256": "3b759498e2264b66afeae65d8bac6b18b8a26f111183e84f75042cbfae95f17f",
       "executable": false
     },
+    "references/soft-surface-fit.md": {
+      "type": "file",
+      "bytes": 4890,
+      "sha256": "60dfdc6aea8804882f1923436f747ade57f19922ea13cd68f1e5af7704bebb7a",
+      "executable": false
+    },
     "references/standard-anatomy-and-coat-provenance.md": {
       "type": "file",
       "bytes": 3788,
@@ -585,6 +720,24 @@
       "type": "file",
       "bytes": 7223,
       "sha256": "2f5016ba34050c82cd6a0ab68d7af0f366956ab84bb952083895758a6cb7d879",
+      "executable": false
+    },
+    "references/surface-cleanup-and-muscle-definition.md": {
+      "type": "file",
+      "bytes": 7405,
+      "sha256": "c20e303fa471d569259a2e21097cac94962807c31a4d1d82ae2eda145af719d3",
+      "executable": false
+    },
+    "references/surface-cleanup-provenance.md": {
+      "type": "file",
+      "bytes": 5465,
+      "sha256": "b52b863ef075416a0f5f567e315801c8ddb6bd8be88e6f7d4a96cf2b67f6cc66",
+      "executable": false
+    },
+    "references/two-view-section-fit.md": {
+      "type": "file",
+      "bytes": 6403,
+      "sha256": "4da0c9559a97977672c7bb521df90d35e74497a723631ad230bcdc7ab62e6744",
       "executable": false
     },
     "references/versioned-concept-handoff.md": {
@@ -654,6 +807,18 @@
       "type": "file",
       "bytes": 3524,
       "sha256": "9193f0b4c4e684120ce23b93aa28c2dd8bafe0e55f5daa43b0ea240ca9209ea5",
+      "executable": false
+    },
+    "scripts/check_studio_viewer.mjs": {
+      "type": "file",
+      "bytes": 7220,
+      "sha256": "578c8a6621e026586eef71cb6a085ae43211437a63903c137c69d7b427743b28",
+      "executable": false
+    },
+    "scripts/check_surface_poses.py": {
+      "type": "file",
+      "bytes": 3558,
+      "sha256": "fe261afe33f18c82e8361cd9dffc356492f4ccc6742e96a3dda9a7fc44f32786",
       "executable": false
     },
     "scripts/check_urdf.py": {
@@ -728,10 +893,22 @@
       "sha256": "f72393a9b9bff89bce1a3e773269f70973591e430e39f98caf8fa60c126517fa",
       "executable": false
     },
+    "scripts/create_studio_review_fixture.py": {
+      "type": "file",
+      "bytes": 5295,
+      "sha256": "e3c2711a6384eb92475234af6f9ffbf4776251effac650b5df539efd567487a1",
+      "executable": false
+    },
     "scripts/create_surface_detail_fixture.py": {
       "type": "file",
       "bytes": 6269,
       "sha256": "42c767842f7e502d700b2440bb76902a0f0113e4d87e75dce248e46d84b65d95",
+      "executable": false
+    },
+    "scripts/fit_surface_sections.py": {
+      "type": "file",
+      "bytes": 2575,
+      "sha256": "dd707bd5dd3bfd9f91143c54c3e46c8ffeb5ae0cd02f16b4f8afa0d7c99dc299",
       "executable": false
     },
     "scripts/launch_interactive_viewer.py": {
@@ -744,6 +921,12 @@
       "type": "file",
       "bytes": 3141,
       "sha256": "750d195f9fa8db13c01e3666d735a24708bfd0c4fafd1fecd7d3de42b00cd547",
+      "executable": false
+    },
+    "scripts/measure_sections.py": {
+      "type": "file",
+      "bytes": 2441,
+      "sha256": "fb7d195a7f15b62f8fa9c80bbef7f6d2a068e37138b2fc3b0c2b1fde3f4222fc",
       "executable": false
     },
     "scripts/merge_glb_animations.py": {
@@ -776,6 +959,12 @@
       "sha256": "99df15b06911a29f286c554c509f806e172d4d9bb92ab6028e9898d72b53288d",
       "executable": false
     },
+    "scripts/render_clay_views.py": {
+      "type": "file",
+      "bytes": 3045,
+      "sha256": "3ae42366254ddf63f77fdcb4dc222b75743f503ff044998e2584e0e6afacb726",
+      "executable": false
+    },
     "scripts/render_install_views.py": {
       "type": "file",
       "bytes": 7323,
@@ -793,6 +982,12 @@
       "bytes": 4796,
       "sha256": "12760a22777484e4dce9d6f158309766257cb8d7960dd257be499bad9d2e7c94",
       "executable": false
+    },
+    "scripts/run_capped.py": {
+      "type": "file",
+      "bytes": 3045,
+      "sha256": "71e47a56b72e864313ddac666eae90c15392fdd0cebe8c55753b6996bfb45ec7",
+      "executable": true
     },
     "scripts/run_interactive_review_smoke.py": {
       "type": "file",
@@ -818,6 +1013,18 @@
       "sha256": "062b87d83850e8a7c3a9eaad1df7d9cbabce93268b8ea5508391bf53f421992a",
       "executable": false
     },
+    "scripts/surface_cleanup_demo.py": {
+      "type": "file",
+      "bytes": 7349,
+      "sha256": "78dce6e39ffb254e1b91bc7067bc31d9e18475ab6aab8c5325d48f6eedfe442d",
+      "executable": false
+    },
+    "scripts/surface_ops.py": {
+      "type": "file",
+      "bytes": 16545,
+      "sha256": "52649dbe5265b3da9774e5c0b0709c7b61f8e6abeb13a264dc15184257a3778f",
+      "executable": false
+    },
     "scripts/sweep_params.py": {
       "type": "file",
       "bytes": 4113,
@@ -826,8 +1033,8 @@
     },
     "scripts/verify_reproduction.py": {
       "type": "file",
-      "bytes": 6012,
-      "sha256": "e3b719a8f0326d6ce591fee82ace1ab48f2ec51b3ed14fdf9306e4f5d5ebb7df",
+      "bytes": 8978,
+      "sha256": "d29180cac3da9fcf530dc567ce47601ac5d691de17e991b8387c3c437a6b2486",
       "executable": false
     },
     "scripts/video_mocap": {
@@ -968,10 +1175,22 @@
       "sha256": "35aaab7b941791d2c86a738508d9ff458bb00555a3b589f0cfc58d889f4d561c",
       "executable": false
     },
+    "tests/fixtures/synthetic-sections.json": {
+      "type": "file",
+      "bytes": 2811,
+      "sha256": "7961e4a1d9569e7d39675de84f3ae3e5b9903d0ebf12c8c908c8823315882a28",
+      "executable": false
+    },
     "tests/test_box_frame_workflow.py": {
       "type": "file",
       "bytes": 1986,
       "sha256": "161304e37b4495e2ed20a7bf82726183c663d28a11f2b4f082db9e440e168b4a",
+      "executable": false
+    },
+    "tests/test_fit_surface_sections.py": {
+      "type": "file",
+      "bytes": 1855,
+      "sha256": "3d8935c28c7efbe63705b0e443f782de8250549cfa9b77d546f34b128d4ff954",
       "executable": false
     },
     "tests/test_interactive_smoke_runner.py": {
@@ -1004,6 +1223,12 @@
       "sha256": "b80b3fdfd489e3f97872e429b287d42ab0ee8e8207e6cb930b06d21eada7dcb0",
       "executable": false
     },
+    "tests/test_prompt_replay.py": {
+      "type": "file",
+      "bytes": 4719,
+      "sha256": "96091b58bff57cfda543ad8864bd516805250f0eebfe8e0d49835b1263ff7a40",
+      "executable": false
+    },
     "tests/test_robot_description_tools.py": {
       "type": "file",
       "bytes": 5857,
@@ -1020,6 +1245,12 @@
       "type": "file",
       "bytes": 6203,
       "sha256": "d0de9585f2390f4b3e7f1b755ada9613e59f4473c843e7984459a707987c5bdd",
+      "executable": false
+    },
+    "tests/test_surface_cleanup_tools.py": {
+      "type": "file",
+      "bytes": 4799,
+      "sha256": "622cda0b3c52adbe473908cab2512641b92bea8742e3095c2757830c0853c94a",
       "executable": false
     },
     "tests/test_verify_reproduction.py": {

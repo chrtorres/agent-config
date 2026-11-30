@@ -41,3 +41,31 @@ Compatibility: compatible. The extension preserves verification-only authorizati
 Feedback and response: the user's “2070 super ... don't trust it yet” request was generalized into a rule to trust live device identity and exact device IDs over labels, then compare those IDs with tested hardware and every implementation/payload layer. Observed result: the inspected host identified as RTX 2070/TU106 while the repository documented TU102 testing; the source built successfully but runtime execution was correctly left not tested.
 
 Generalized values: usernames, absolute paths, repository names, PCI addresses, device UUIDs, timestamps, driver versions, kernel versions, and other host-specific identifiers remain task evidence only. No secrets, caches, Git metadata, downloaded firmware, or generated module objects were added to the skill.
+
+## Batch verification extension
+
+User direction (paraphrase): download the sources with passing review ratings and update the existing verification skill with relevant procedures. The explicit named target governs this compatible extension. Download authorization is recorded separately from installation/activation; conditional passing scopes accompany the selected revisions.
+
+Factors follow the established outcome/input/procedure/resource/validation weights. These are coverage judgments against the pre-update skills, not measured text similarity.
+
+| Inspected candidate | Factors | Score | Evidence and decision |
+|---|---|---:|---|
+| verify-repository | 1, 1, 0.75, 0.5, 1 | 83.75% | Same review deliverable, repository inputs, exact-revision/claim/test/evidence procedure and outcome classifications; existing artifact checker/tests only partially support bounded command capture and no batch-specific prerequisite guidance. Extend. |
+| git-github-workflow | 0.25, 0.75, 0.25, 0, 0.25 | 28.75% | Source acquisition/revision/clean-state handoff overlaps, but it does not supply claim probes, benchmark interpretation or executable review fixtures. Keep Git authorization and publishing rules there. |
+| smoke-test | 0.25, 0.25, 0.25, 0.25, 0.5 | 27.5% | Isolated synthetic artifacts and observable checks overlap; its actual procedure/resources target interactive 3D viewers, not heterogeneous repository verification. Preserve separately. |
+
+Compatibility: existing verification-only callers and GPU guidance are preserved. Source handoff is conditional on a later explicit request, and does not grant tool activation, paid inference, account access or remote writes. Existing discovery links point to the canonical directory.
+
+| Resource | Disposition, provenance and dependency closure |
+|---|---|
+| Command launchers and execution manifests | Generalized into authored `scripts/run_check.py`: Python 3.9+ standard library, explicit cwd/argv/evidence/timeout/environment/artifact inputs; separate logs and serializable result. No task-local imports or fixed runtime paths. |
+| Meaningful runner checks | Authored `tests/test_run_check.py` uses temporary directories and synthetic Python children for stream capture, nonzero/missing-output/timeout outcomes, missing executables, environment isolation, retained attempts and stale-artifact rejection. Existing evidence-checker tests retained. |
+| Batch decision and prerequisite lessons | Bundled in `references/batch-verification.md`; supported by observed runtime-floor, child PATH, metadata, shallow-history, missing-font, validator and numerical-boundary failures. Historical lessons are not new live passes. |
+| Report and reproduction formats | Existing review template and reproduction instructions extended. JSON runtime results are generated from synthetic commands; no redundant static data object required. |
+| Repository/model/browser-specific probes | Deliberately external task evidence; their behavior depends on separately supplied source revisions and runtime versions. Generic probe criteria captured, no claim of exact external reproduction by the synthetic fixture. |
+| Third-party code, Git databases, weights, fonts, media, dependency trees and binaries | Excluded from shared bundle. Not needed for generic reproduction. Real evaluations acquire/identify licensed target inputs in scratch storage; do not redistribute project trees or caches into the skill. |
+| Original source list, verdicts, downloaded checkouts, screenshots, hashes and logs | Retained as task-local evidence; no repository/account/host identifiers copied into the portable additions. The download manifest connects selected revisions to limited passing scopes. |
+
+Feedback → response → verification: request to retain passing sources → clean downloads pinned to reviewed commits with conditional scopes → Git identity/clean-state and recorded tracked-file hashes checked in task evidence; source acquisition is distinct from end-to-end suitability. Request to capture procedures → compatible skill extension plus executable bounded runner → isolated unittest and fresh CLI fixture evidence; live host/service/game workflows remain separate prerequisites.
+
+Generalized categories: repository/project/account names, URLs, commit IDs, paths, host/device/browser identities, runtime selection paths, output names and environment-specific settings. Only clearly synthetic fixture values remain literal. Scripts record future run-specific values in external evidence. No new third-party assets or dependency caches are bundled.

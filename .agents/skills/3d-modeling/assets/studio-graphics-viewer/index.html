@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphics review</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.js"}}</script>
+</head>
+<body>
+<main>
+  <section class="stage">
+    <div id="viewer" role="application" aria-label="Rotatable 3D model viewer"><div id="loading" role="status">Loading model…</div></div>
+    <div class="bar" aria-label="Viewer controls">
+      <button data-view="front">Front</button>
+      <button data-view="quarter">Three-quarter</button>
+      <button data-view="side">Side</button>
+      <button data-view="rear">Rear</button>
+      <button data-view="portrait">Portrait</button>
+      <button id="reset">Reset view</button>
+      <button id="rotate" aria-pressed="false">Auto-rotate</button>
+      <button id="wire" aria-pressed="false">Wireframe</button>
+    </div>
+    <div class="bar" aria-label="Look controls">
+      <label>Surface <select id="surface"><option value="skin">Skin</option><option value="clay">Grey clay</option></select></label>
+      <label><input id="detail" type="checkbox" checked> Normal detail</label>
+      <label><input id="shadows" type="checkbox" checked> Shadows</label>
+      <label>Exposure <input id="exposure" type="range" min=".5" max="1.8" step=".05" value="1"></label>
+      <label>Light angle <input id="light" type="range" min="-180" max="180" step="5" value="35"></label>
+    </div>
+    <div class="bar" aria-label="Motion controls">
+      <label>Clip <select id="clip"></select></label>
+      <button id="play" aria-pressed="false">Play</button>
+      <label><input id="loop" type="checkbox" checked> Loop</label>
+      <label>Speed <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></label>
+      <label id="morph-label" hidden><span id="morph-name">Morph</span> <input id="morph" type="range" min="0" max="1" step=".01" value="1"></label>
+    </div>
+  </section>
+  <aside>
+    <h1 id="title">Graphics review</h1>
+    <p id="status"></p>
+    <dl id="facts"></dl>
+    <p id="note"></p>
+    <a href="model.glb" download>Download GLB</a>
+    <nav id="links" aria-label="Related files"></nav>
+  </aside>
+</main>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

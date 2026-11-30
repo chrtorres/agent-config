@@ -1,0 +1,24 @@
+# Fit a rounded attachment from front, side and underside views
+
+1. Choose the model version and pose that supply the required identity. Inventory protected mesh arrays, materials, UVs, morphs, joint indices and clip channels. For a character, the geometry and material of the requested hair are independently checkable. For an anatomical attachment, use an anatomical source to locate the supported fold and the reference images to choose the subject's form. A lower contour can sit below the point where the skin meets the support. [Anatomical study of the inframammary fold](https://pubmed.ncbi.nlm.nih.gov/34998682/)
+2. Register a front span and the spacing of paired landmarks in units of a stable reference width. In the side view, record camera yaw/elevation, vertical registration, waist or support landmark and a set of silhouette rows. Compare signed offsets by row, including the worst row. Save an additional low-angle view that reveals where the surface turns. Camera, pose and lighting should be identical for the baseline and revised renders.
+3. In cross-section, mark the attachment, the foremost point and the lowest point ahead of the attachment. Fit a smooth arc through the lower surface that rises back toward the support. Blend the outer portion into the neighboring surface over a finite width. Sculpt around established relief and check the front span again after changing curvature. Increasing projection alone can give a good front outline and a poor side profile.
+4. For a continuous skin surface split across UV charts, join corresponding positions for sculpting and map the displacement back to the original vertices. Confirm both sides of the seam coincide across the fullness range. Transfer normal changes for both shape endpoints. Local area-weighted smoothing can ease a change of angle. Inspect the highlights for shoulders or ridges and compare the dihedral angles on the same edges before and after.
+5. Measure **return height** at several fixed cross-sections as attachment height minus the lowest surface height ahead of it. Positive values indicate overhang. Test **visible coverage** by casting orthographic rays from midpoints of the same attachment segments toward each camera. Offset the ray origin slightly to skip the source face and weight the fractions by the baseline segment lengths. Declare the sampled arc, ray offset, selected obstructing surface and angles. Use the [synthetic surface generator and reimport measurements](../assets/fold-study/build.py) for a runnable example.
+6. Preview rest, maximal displacement, first rebound and settle at several morph strengths. If rebound pinches a side junction, inspect the exported joint slots on adjacent vertices. An influence dropped by the runtime weight limit can introduce a step. Taper the existing spring influence toward the anchored skin, redistribute removed weight across existing supporting influences, and verify normalized weights. Compare enabled and locked springs at the same frame for displacement inside and outside the intended region. Preserve other clips and attached detail.
+7. Reimport the delivered GLB. Check triangle winding across the morph range and evaluate non-neighbor self-intersections on the selected moving patch at actual subframes. Check both rest and deformation after welding UV seams. Compare the same export in the client with reference-facing, profile and underside controls. Record model and camera assumptions, observed clipping, displacement and any remaining mismatch. Complete the handoff after inspecting the rebuilt views and motion.
+
+## Pose sweep
+
+Run the [Blender surface checker](../scripts/check_surface_poses.py) on the scene reimported from the delivery asset. Supply a JSON recipe with `object` and a nonempty list of absolute Blender `frames`. Optional `shape_key` and `weights` sweep a morph. Optional `action` selects an armature action and `slot` chooses its action slot. Use `bounds` as two world-space XYZ corners to select triangles by centre at `selection_frame` and `selection_weight`. Enable `weld_seams` only for a continuous surface whose duplicate positions correspond to neighboring UV charts. Fix the topology during this check.
+
+```sh
+blender -b "<reimported-scene.blend>" --python-exit-code 1 \
+  --python "<skill-dir>/scripts/check_surface_poses.py" -- "<poses.json>" "<report.json>"
+```
+
+The report counts intersections between triangles within the selected region that share no vertex. Frames between samples and collisions with other objects require separate coverage. The [fault-injection test](../tests/test_prompt_replay.py) creates a crossing at just one morph endpoint and checks the failing report.
+
+## Recover one view while preserving another
+
+Use the [section-fitting recipe](two-view-section-fit.md) when a later edit improves one silhouette and introduces a crease or width change from another angle.

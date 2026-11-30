@@ -29,6 +29,8 @@ Heavy rebuilds run as a durable detached job (see
 [appearance-fidelity-scoring.md](appearance-fidelity-scoring.md#long-or-repeated-score-builds)); the
 manifest's entrypoint can be that same runner.
 
+For a prompt-led replay, record the resolved brief, input hashes, baseline and current review state. The [clean replay procedure](prompt-project-replay.md) also applies to a review candidate.
+
 ## Verifying a reproduction
 
 [verify_reproduction.py](../scripts/verify_reproduction.py) (standard library only) reads the manifest,

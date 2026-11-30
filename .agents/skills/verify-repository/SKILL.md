@@ -15,6 +15,8 @@ If the user requests verification before implementation, preserve the existing s
 
 Discover paths, revisions, releases, hardware, software versions, and checksums at execution time. Keep environment-specific values in task evidence rather than embedding them in this reusable procedure.
 
+For source lists, agent/plugin collections, model prototypes, rendering toolkits, or a later request to download accepted sources, read [references/batch-verification.md](references/batch-verification.md). It covers per-claim outcomes, test-prerequisite corrections, representative probes, and preserving reviewed revisions during handoff.
+
 ## Inspect claims and implementation
 
 1. Record the repository URL and exact commit. Read relevant instructions, documentation, release notes, build definitions, dependencies, tests, and implementation paths. Verify changing release and compatibility information against current primary sources.
@@ -34,7 +36,7 @@ Inspect executable setup and test launchers for configuration changes, external 
 
 ## Execute and interpret
 
-- Retain commands, working directories, stdout, stderr, exit codes, settings, and expected outputs. Run sustained tests asynchronously and communicate progress.
+- Retain commands, working directories, stdout, stderr, exit codes, settings, and expected outputs. Run sustained tests asynchronously and communicate progress. For an inspected command, [scripts/run_check.py](scripts/run_check.py) provides bounded execution and separate logs; use a new evidence directory for each attempt and supply only nonsecret arguments/overrides. It does not perform semantic validation or provide an OS sandbox.
 - Verify individual outcomes and actual output files. A zero wrapper exit code or completion message is insufficient when child processes failed or reports were never generated.
 - Classify outcomes as pass, fail, blocked, or not tested. A missing prerequisite blocks the affected test; it does not establish failure of the underlying algorithm or unsupported target hardware.
 - Capture exact prerequisite errors and compare actual requirements with documented minimums. Avoid changing the host to bypass evaluation failures. A corrected package or isolated runtime can be tested within scope; otherwise report the blocker and next evidence needed.

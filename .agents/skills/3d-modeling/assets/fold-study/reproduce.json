@@ -1,0 +1,73 @@
+{
+  "project": "Synthetic oval cushion",
+  "version": "study",
+  "review_state": "synthetic example",
+  "brief": "PROMPT.md",
+  "inputs": [
+    {
+      "path": "PROMPT.md",
+      "sha256": "49af27bc4b9d1e446355dc41a7f2321a8282ef6fb097f3e16f2fc18a40340dfd"
+    },
+    {
+      "path": "build.py",
+      "sha256": "96ec12db0b8503d7dcc23c8a1a7b028698f02987686e5592c9ed00a4308ef95e"
+    }
+  ],
+  "entrypoint": {
+    "cmd": [
+      "blender",
+      "-b",
+      "-t",
+      "2",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "build.py"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "output/model.glb",
+      "min_bytes": 512
+    },
+    {
+      "path": "output/study.blend",
+      "min_bytes": 512
+    },
+    {
+      "path": "output/underside.png",
+      "min_bytes": 512
+    }
+  ],
+  "metrics": {
+    "source": "output/measurements.json",
+    "checks": [
+      {
+        "pointer": "width_mm",
+        "equals": 80,
+        "tol": 0.01
+      },
+      {
+        "pointer": "projection_mm",
+        "equals": 36,
+        "tol": 0.01
+      },
+      {
+        "pointer": "return_height_mm",
+        "min": 2
+      },
+      {
+        "pointer": "rim_travel_mm",
+        "max": 0.001
+      },
+      {
+        "pointer": "covered_front",
+        "min": 0.4
+      },
+      {
+        "pointer": "covered_below",
+        "max": 0.1
+      }
+    ]
+  }
+}

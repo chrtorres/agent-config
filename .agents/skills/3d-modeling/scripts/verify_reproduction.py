@@ -8,6 +8,10 @@ checked, not asserted. Standard library only.
 
     python3 verify_reproduction.py <project-dir-or-reproduce.json> [--dry-run] [--timeout S]
 
+Use --fresh NEW_DIRECTORY on a trusted project to stage the brief and hashed inputs,
+then build from that copy. Add "brief": "PROMPT.md" and "inputs": [{"path": "PROMPT.md",
+"sha256": "..."}] plus the remaining source inputs. Artifacts can also pin "sha256".
+
 --dry-run skips the entrypoint and checks only the artifacts and metrics already on disk (use it to
 validate a manifest, or to confirm the currently approved build without a full rebuild).
 
@@ -29,6 +33,9 @@ A metric check takes one of `min`, `max`, `equals` (with optional `tol`). A `poi
 dict keys / list indices separated by ".".
 """
 import argparse
+import hashlib
+from pathlib import Path
+import shutil
 import json
 import os
 import re
@@ -43,6 +50,49 @@ def load_manifest(arg):
         sys.exit('no reproduce.json at ' + path)
     root = os.path.dirname(os.path.abspath(path))
     return json.load(open(path)), root
+
+
+def digest(path):
+    with open(path, 'rb') as source:
+        h = hashlib.sha256()
+        for block in iter(lambda: source.read(1024 * 1024), b''):
+            h.update(block)
+        return h.hexdigest()
+
+
+def stage_project(manifest, root, destination):
+    """Copy only pinned inputs into a new workspace before executing the recipe."""
+    root = Path(root).resolve()
+    inputs = manifest.get('inputs', [])
+    names = {entry['path'] for entry in inputs}
+    if manifest.get('brief') not in names:
+        raise ValueError('fresh replay requires a brief listed among the hashed inputs')
+    outputs = {a['path'] for a in manifest.get('artifacts', [])}
+    if not outputs or not manifest.get('entrypoint', {}).get('cmd'):
+        raise ValueError('fresh replay requires generated artifacts and a build command')
+    if 'metrics' in manifest:
+        outputs.add(manifest['metrics']['source'])
+    if names & outputs:
+        raise ValueError('a generated output is also listed as an input')
+    for name in names | outputs:
+        path = Path(name)
+        if (path.is_absolute() or path.as_posix() != name or '..' in path.parts
+                or name in ('', '.', 'reproduce.json')):
+            raise ValueError(f'expected a normalized relative project path: {name}')
+    for entry in inputs:
+        source = (root / entry['path']).resolve()
+        if not source.is_relative_to(root) or not source.is_file():
+            raise ValueError(f'missing or external input: {entry["path"]}')
+        if digest(source) != entry['sha256']:
+            raise ValueError(f'input hash mismatch: {entry["path"]}')
+    dest = Path(destination).resolve()
+    dest.mkdir(parents=True, exist_ok=False)
+    for name in sorted(names):
+        target = dest / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / name, target)
+    (dest / 'reproduce.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    return str(dest)
 
 
 def resolve(d, pointer):
@@ -63,11 +113,14 @@ def run_entrypoint(ep, root, timeout):
     cwd = os.path.join(root, ep.get('cwd', '.'))
     t0 = time.time()
     try:
-        p = subprocess.run(ep['cmd'], cwd=cwd, timeout=timeout or ep.get('timeout_s', 900),
+        p = subprocess.run(ep['cmd'], cwd=cwd, env=dict(os.environ, PWD=os.path.abspath(cwd)), timeout=timeout or ep.get('timeout_s', 900),
                            capture_output=True, text=True)
     except subprocess.TimeoutExpired:
         return False, 'entrypoint timed out'
     secs = round(time.time() - t0, 1)
+    if p.returncode != 0:
+        details = (p.stderr or p.stdout)[-900:].strip()
+        return False, f'entrypoint exit {p.returncode} in {secs}s: {details}'
     if marker_abs:
         if not os.path.exists(marker_abs):
             return False, f'done marker not written ({marker}); exit {p.returncode}'
@@ -76,8 +129,6 @@ def run_entrypoint(ep, root, timeout):
         if rx and not re.search(rx, txt):
             return False, f'marker {marker!r} did not match /{rx}/: {txt.strip()!r}'
         return True, f'entrypoint ok in {secs}s; marker: {txt.strip()}'
-    if p.returncode != 0:
-        return False, f'entrypoint exit {p.returncode} in {secs}s: {p.stderr[-300:].strip()}'
     return True, f'entrypoint ok in {secs}s'
 
 
@@ -85,10 +136,13 @@ def check_artifacts(arts, root):
     out = []
     for a in arts:
         f = os.path.join(root, a['path'])
-        if not os.path.exists(f):
+        if not os.path.isfile(f):
             out.append((False, a['path'], 'missing'))
             continue
         n = os.path.getsize(f)
+        if 'sha256' in a and digest(f) != a['sha256']:
+            out.append((False, a['path'], 'artifact hash mismatch'))
+            continue
         lo = a.get('min_bytes', 1)
         out.append((n >= lo, a['path'], f'{n} bytes' + ('' if n >= lo else f' < {lo}')))
     return out
@@ -120,11 +174,20 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('manifest')
     ap.add_argument('--dry-run', action='store_true', help='skip the entrypoint; check artifacts + metrics on disk')
+    ap.add_argument('--fresh', metavar='NEW_DIRECTORY', help='copy declared, hashed inputs and rebuild in a new directory')
     ap.add_argument('--timeout', type=int, help='override the entrypoint timeout (seconds)')
     args = ap.parse_args(argv)
     man, root = load_manifest(args.manifest)
 
-    print(f"# reproduce: {man.get('project', '?')} ({man.get('approved_version', '?')})  root={root}")
+    if args.fresh:
+        if args.dry_run:
+            ap.error('--fresh executes the build and cannot be combined with --dry-run')
+        try:
+            root = stage_project(man, root, args.fresh)
+        except (OSError, ValueError, KeyError) as exc:
+            ap.exit(1, f'could not stage replay: {exc}\n')
+
+    print(f"# reproduce: {man.get('project', '?')} ({man.get('version', man.get('approved_version', '?'))})  root={root}")
     rows, ok_all = [], True
 
     if args.dry_run:

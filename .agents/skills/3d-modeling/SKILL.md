@@ -1,11 +1,15 @@
 ---
 name: 3d-modeling
-description: Create and revise parametric Blender models with versioned browser review. Use for photo-based reconstruction, breed- or standard-correct anatomy with an individual's coat markings, multipart inspection, material variants, runtime GLB assets with named pivots, code-generated video (including recreating a filmed shot from a measured recipe), and approved print exports.
+description: Create, revise and recreate Blender projects from prompts and saved recipes with versioned browser review. Use for reference-fitted soft surfaces and secondary motion, photo-based reconstruction, breed- or standard-correct anatomy with an individual's coat markings, surface cleanup with hard muscle-definition lines and memory-safe GPU bakes, multipart inspection, material variants, runtime GLB assets with named pivots, code-generated video (including recreating a filmed shot from a measured recipe), and approved print exports.
 ---
 
 # Iterative 3D modeling and print preparation
 
 Use this skill when the user asks for a new 3D model, a revision to an existing model, or preparation for 3D printing. Keep authored source, previews, and exports in a titled run directory. A model is not approved merely because Blender generated it: the user must review a rendered preview before STL/Blend delivery is treated as approved for printing.
+
+## Recreate a project from a prompt
+
+When the prompt names a previous project, locate its brief and versioned build manifest and replay the declared inputs into a fresh directory. For a new concept or a variation, translate the prompt into editable parameters and save the resolved brief alongside the generator. Use the [prompt-to-project procedure and runnable example](references/prompt-project-replay.md). Preserve the requested version’s approval state.
 
 ## Procedure
 
@@ -25,6 +29,10 @@ Use this skill when the user asks for a new 3D model, a revision to an existing 
 Use [product-refinement](../product-refinement/SKILL.md) for a revision that needs a measured baseline and coordinated visual, modeling and browser checks. Keep the modeling version and review gates in this skill.
 
 For a reference-led concept that preserves an approved subassembly while several revisions are exposed through one review app, use [versioned concept refinement and handoff](references/versioned-concept-handoff.md). It covers exact mesh and local-transform comparison, runtime-safe procedural appearance, concept-versus-fabrication labels, compact evidence and cleanup-aware handoff.
+
+For a rounded anatomical or padded form that blends into a supporting surface, follow [reference fitting, fold visibility and motion checks](references/soft-surface-fit.md). It covers underside return, shape-key and UV continuity, spring-weight falloff and comparisons at rebound. When one view regresses after another has been approved, use the [two-view section fit and synthetic replay](references/two-view-section-fit.md).
+
+For a model that must read clean under directional light (cracked seams, a leftover hair shell, a collapsed or lopsided neck, lumps), or that needs hard muscle-definition lines, follow [surface cleanup, column rebuild and hard muscle lines](references/surface-cleanup-and-muscle-definition.md). Measure with rays, preview in clay, apply each offset to every shape key, and cut V-profile grooves that are baked crisply from a subdivided copy. Before any heavy bake, subdivided detail copy or path-traced still, read [Blender GPU use, memory limits and long builds](references/blender-gpu-and-memory.md). Run those jobs under a memory cap with [run_capped.py](scripts/run_capped.py): an uncapped job can get the user's editor killed. For a skin-and-clay graphics review with image-based light, use the [studio graphics viewer](assets/studio-graphics-viewer/) and [check_studio_viewer.mjs](scripts/check_studio_viewer.mjs).
 
 ## Batch modeling and surface relief
 
@@ -138,6 +146,11 @@ For a request to turn a sphere into a patterned frame, use the sphere as the pre
 - [references/exploded-part-labels.md](references/exploded-part-labels.md) documents the generalized labeled-callout contract for multipart exploded review.
 - [scripts/check_preserved_subassembly.py](scripts/check_preserved_subassembly.py) verifies that selected mesh topology, vertex coordinates and local transforms remain exact across Blend files while allowing presentation materials to change.
 - [references/versioned-concept-handoff.md](references/versioned-concept-handoff.md) coordinates multi-revision reference matching, approved-subassembly identity, review-app integration and transfer cleanup.
+- [scripts/surface_ops.py](scripts/surface_ops.py) holds Blender mesh operators: seam weld, gap report, shell-step lowering, collapsed-column rebuild, normal-only smoothing, crease and fold tools, ray section widths, and V-profile muscle grooves. [scripts/surface_cleanup_demo.py](scripts/surface_cleanup_demo.py) is the synthetic end-to-end check.
+- [scripts/measure_sections.py](scripts/measure_sections.py) ray-measures left and right extents by height. [scripts/render_clay_views.py](scripts/render_clay_views.py) renders fast Workbench clay views of one region.
+- [scripts/run_capped.py](scripts/run_capped.py) runs a heavy job in a memory-capped `systemd-run --user` unit, with logging and absolute paths.
+- [assets/studio-graphics-viewer](assets/studio-graphics-viewer/) is a review viewer with skin and clay surfaces, image-based light and vendored three.js. [scripts/create_studio_review_fixture.py](scripts/create_studio_review_fixture.py) builds a synthetic GLB for it, and [scripts/check_studio_viewer.mjs](scripts/check_studio_viewer.mjs) runs its browser checks.
+- [tests/test_surface_cleanup_tools.py](tests/test_surface_cleanup_tools.py) covers the runner, the viewer contract and the Blender demo. [references/surface-cleanup-provenance.md](references/surface-cleanup-provenance.md) is the capture record.
 
 The examples were tested with Blender 4.5 LTS on PATH. Choose mesh repair or slicing tools to suit the requested print workflow and report the checks that actually ran. The example generators and renderers accept caller-supplied output locations.
 
