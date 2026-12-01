@@ -55,6 +55,8 @@ Capture decision: the user named this skill as a target. The incoming work score
 
 ## Reproduce the synthetic checkpoint fixture
 
+Ask the user before `npm ci` and `npx playwright install chromium`; both download packages.
+
 ```sh
 python3 -B <skill-directory>/scripts/create_app.py --example playable-3d --destination <new-app-directory>
 cd <new-app-directory>

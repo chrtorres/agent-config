@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 17739,
-      "sha256": "b31ffbcc9392f7b841f39c285a5cd0b0d47805f88f640e41a9924c5f7bdf6e20",
+      "bytes": 19104,
+      "sha256": "027cec6eec45b0e914796bdb6977da32de51a1c49a82de273e4562ba0cb32c3d",
       "executable": false
     },
     "assets": {
@@ -1465,8 +1465,8 @@
     },
     "references/live-state-and-browser-qa.md": {
       "type": "file",
-      "bytes": 5766,
-      "sha256": "261ade4ce7e3f83f89cceb292e2204c39a1770cafc5caeee9aedba1bc10329fe",
+      "bytes": 5859,
+      "sha256": "5fd60c10ecd1a260dbed6be5a5835f50953e80eff917481110d09857c6e6fb53",
       "executable": false
     },
     "references/media-intake-and-export-capture.md": {
@@ -1495,14 +1495,14 @@
     },
     "references/photo-face-swap.md": {
       "type": "file",
-      "bytes": 8741,
-      "sha256": "ff3b66b85492efac4fd910a58a5d2d1c99491ffd4a31dd5e8ae1943ea2648ea8",
+      "bytes": 8928,
+      "sha256": "1833fcb1c40c31694653d54bd625cd60af82f5c56245e4ef936ce558c6335206",
       "executable": false
     },
     "references/playable-3d.md": {
       "type": "file",
-      "bytes": 13194,
-      "sha256": "ea39b097bd98a23147ed0001a1fdd59b3b9f2a8539a00082a798fab23c715c38",
+      "bytes": 13287,
+      "sha256": "db7cdd11bde61aaf2c4852e0e3e1bdf312897dc5259cbc0df804421eb8d382a3",
       "executable": false
     },
     "references/playable-vegetation.md": {
@@ -1592,6 +1592,18 @@
       "sha256": "c26169cc912be2129e60c35fe82f9d019023d73b5846cd05a30d487901a8fb82",
       "executable": false
     },
+    "requirements-tools.txt": {
+      "type": "file",
+      "bytes": 1032,
+      "sha256": "3c73643ea64e0ccd755a2a13e31c9a69d8981003398c5d92556bfdbe85a8d849",
+      "executable": false
+    },
+    "requirements.txt": {
+      "type": "file",
+      "bytes": 504,
+      "sha256": "98d85fd571a11e91b76d9b1bf777ca08db36aa6d57bec2e7f6f86707fdf3699e",
+      "executable": false
+    },
     "scripts": {
       "type": "directory"
     },
@@ -1605,6 +1617,12 @@
       "type": "file",
       "bytes": 2391,
       "sha256": "4c54b1a23fb4ca65426d9eb097d6a5fb0a2ccaf759aa3cfd58e7db07ea326d2c",
+      "executable": false
+    },
+    "scripts/check_requirements.py": {
+      "type": "file",
+      "bytes": 8646,
+      "sha256": "a380afcacfdaa46eb60709af1d84e7b48f2607e2becdfce5124807099a15f8e4",
       "executable": false
     },
     "scripts/create_app.py": {
@@ -1626,6 +1644,12 @@
       "type": "file",
       "bytes": 3252,
       "sha256": "ec95fefd791b96892c04e4cd3c74a87ac93688ce53f396ddbe0634eec1b460ef",
+      "executable": false
+    },
+    "tests/test_requirements.py": {
+      "type": "file",
+      "bytes": 2901,
+      "sha256": "9b6cf6ff31da579ecb362ab3fbc496cf0ec64c5cb927b66c788c9537d042720e",
       "executable": false
     },
     "tests/test_storage_creation.py": {

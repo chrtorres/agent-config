@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 17259,
-      "sha256": "28931cfe0f4b90aee2272079968369502306e46398e16bb7f661bc85e4d98ee1",
+      "bytes": 18652,
+      "sha256": "5be111a850f8d90205f2e3c24e54240f1c87fa402c7e2fa6915bfcd28da6b7eb",
       "executable": false
     },
     "assets": {
@@ -28,8 +28,8 @@
     },
     "references/adb-inspection-reference.md": {
       "type": "file",
-      "bytes": 3021,
-      "sha256": "72f734e2df44d27f473518bc8a9f894e69775329caae94e63bf6544159764be1",
+      "bytes": 3140,
+      "sha256": "e5aff728a819c08081636d5d9a53755f057fd2b539074f6253a5d73eeceddebf",
       "executable": false
     },
     "references/audio-diagnosis-reference.md": {
@@ -68,6 +68,18 @@
       "sha256": "0a686f9a95182b69847f7700d17957fa32a56d04edf0edf99c50be0d5279b28a",
       "executable": false
     },
+    "requirements-tools.txt": {
+      "type": "file",
+      "bytes": 1153,
+      "sha256": "787577cfbf3f91052efad5df465451c270e1ebe61d762b5dd771c04623ed29da",
+      "executable": false
+    },
+    "requirements.txt": {
+      "type": "file",
+      "bytes": 366,
+      "sha256": "752cd327dedbdaa73e584ea2f70aa6d31c83c50b1c077defd30377d47acba614",
+      "executable": false
+    },
     "scripts": {
       "type": "directory"
     },
@@ -81,6 +93,12 @@
       "type": "file",
       "bytes": 6451,
       "sha256": "45b178684ffb6e6b509e7b9ed4151aa2446fe5fba7edf18a87fb7e5e44f28889",
+      "executable": false
+    },
+    "scripts/check_requirements.py": {
+      "type": "file",
+      "bytes": 8646,
+      "sha256": "a380afcacfdaa46eb60709af1d84e7b48f2607e2becdfce5124807099a15f8e4",
       "executable": false
     },
     "scripts/printer_serial.py": {
@@ -108,6 +126,12 @@
       "type": "file",
       "bytes": 8743,
       "sha256": "20be48af44c61d2037d1652f66e290d228e95b2106c59c60130afd24c6ce2569",
+      "executable": false
+    },
+    "tests/test_requirements.py": {
+      "type": "file",
+      "bytes": 2901,
+      "sha256": "9b6cf6ff31da579ecb362ab3fbc496cf0ec64c5cb927b66c788c9537d042720e",
       "executable": false
     }
   }

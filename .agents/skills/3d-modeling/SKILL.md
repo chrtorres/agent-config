@@ -7,6 +7,10 @@ description: Create, revise and recreate Blender projects from prompts and saved
 
 Use this skill when the user asks for a new 3D model, a revision to an existing model, or preparation for 3D printing. Keep authored source, previews, and exports in a titled run directory. A model is not approved merely because Blender generated it: the user must review a rendered preview before STL/Blend delivery is treated as approved for printing.
 
+## Check requirements before running anything
+
+The skill lists what its code needs in [requirements.txt](requirements.txt) (host-Python packages, pinned to verified versions) and [requirements-tools.txt](requirements-tools.txt) (command-line tools). Before the first script, run the checker with the interpreter you will use: `<python> scripts/check_requirements.py --for <file-or-topic>`. Blender's own Python already has `bpy` and NumPy; the lists cover the host Python that runs tests, measurement and video tools. Assets with their own `requirements.txt` are checked with `--requirements <file>`. The checker reports present, missing and version-differs items and never installs. If anything required is missing, show the user the list and the suggested command and ask before installing; put approved installs in an isolated environment (in the tool directory the workspace instructions name, if any), never into a system Python without approval. A version that differs from the pin is a note, not a blocker. When code gains a third-party import, add it to `requirements.txt`; `tests/test_requirements.py` fails until you do.
+
 ## Recreate a project from a prompt
 
 When the prompt names a previous project, locate its brief and versioned build manifest and replay the declared inputs into a fresh directory. For a new concept or a variation, translate the prompt into editable parameters and save the resolved brief alongside the generator. Use the [prompt-to-project procedure and runnable example](references/prompt-project-replay.md). Preserve the requested version’s approval state.
@@ -129,6 +133,7 @@ For a request to turn a sphere into a patterned frame, use the sphere as the pre
 
 ## Reproduction resources
 
+- [scripts/check_requirements.py](scripts/check_requirements.py) checks [requirements.txt](requirements.txt) and [requirements-tools.txt](requirements-tools.txt) without installing; [tests/test_requirements.py](tests/test_requirements.py) keeps the lists in step with the code.
 - [scripts/create_box_frame.py](scripts/create_box_frame.py) is a portable parameterized Blender example for an open cubic frame.
 - [scripts/render_preview.py](scripts/render_preview.py) renders a three-quarter inspection image from a generated `.blend`.
 - [scripts/launch_interactive_viewer.py](scripts/launch_interactive_viewer.py) serves a required versioned GLB review directory over HTTP.

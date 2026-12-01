@@ -1,0 +1,10 @@
+# Command-line tools this skill calls. Format: name | minimum version or - | for: ... | get: ... | optional
+# Checked by scripts/check_requirements.py, which never installs. Ask the user before installing any of these.
+blender | 4.5 | for: scripts/*, assets/*, tests/* | get: Blender LTS from blender.org (portable tarball, no root needed)
+node | 20 | for: scripts/*.mjs, assets/*, tests/*.mjs | get: Node.js LTS from nodejs.org or the system package manager
+npm | - | for: assets/*, tests/*.mjs | get: ships with Node.js
+# Browser checks also need the npm packages playwright and three plus Playwright's Chromium. Install them in
+# isolated, task-local storage (npm install in a scratch directory, then npx playwright install chromium)
+# only after the user approves; the shared viewers vendor their own copy of three.
+systemd-run | - | for: scripts/* | get: part of systemd; used to cap Blender memory | optional
+nvidia-smi | - | for: scripts/* | get: NVIDIA driver; only for GPU bakes | optional

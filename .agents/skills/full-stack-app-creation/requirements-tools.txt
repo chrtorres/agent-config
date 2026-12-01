@@ -1,0 +1,9 @@
+# Command-line tools this skill calls. Format: name | minimum version or - | for: ... | get: ... | optional
+# Checked by scripts/check_requirements.py, which never installs. Ask the user before installing any of these.
+node | 20 | for: scripts/*.mjs, assets/*, tests/*, browser | get: Node.js LTS from nodejs.org or the system package manager
+npm | - | for: assets/*, browser | get: ships with Node.js
+# Browser QA also needs Playwright's Chromium: run `npx playwright install chromium` in the app copy after approval.
+blender | 4.5 | for: assets/footage-editor/tools/recreate.py, assets/footage-editor/tools/blender_scene.py, video | get: Blender LTS from blender.org (portable tarball, no root needed)
+google-chrome | - | for: browser | get: only when a check names a system Chrome; Playwright's Chromium is the default | optional
+nvidia-smi | - | for: assets/footage-editor/*, assets/photo-face-swap/* | get: NVIDIA driver; face swap falls back to CPU | optional
+git | - | for: scripts/* | get: system package manager | optional

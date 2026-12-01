@@ -1,6 +1,7 @@
 # ADB Inspection — Setup and Command Reference
 
 ## Install
+Check first with `scripts/check_requirements.py --for android`. Installing needs root, so ask the user before running:
 ```bash
 sudo apt-get install android-tools-adb    # also installs fastboot
 adb version

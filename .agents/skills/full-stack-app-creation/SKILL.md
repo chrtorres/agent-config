@@ -7,6 +7,10 @@ description: Take a full-stack application from requirements through architectur
 
 Turn a user's idea into a working, inspectable application. Own the path from intent and product definition to implementation, verification, and delivery. Choose the architecture that fits the task. The bundled applications illustrate different choices.
 
+## Check requirements before running anything
+
+The skill lists what its code needs in [requirements.txt](requirements.txt) (host-Python packages, pinned to verified versions) and [requirements-tools.txt](requirements-tools.txt) (command-line tools). Before the first script, run the checker with the interpreter you will use: `<python> scripts/check_requirements.py --for <file-or-topic>`. The skill's own scripts need only the standard library; bundled assets keep their own pinned lists (check them with `--requirements assets/<asset>/requirements.txt`, and Node assets with their `package.json`). The checker reports present, missing and version-differs items and never installs. If anything required is missing, show the user the list and the suggested command and ask before installing; put approved installs in an isolated environment (in the tool directory the workspace instructions name, if any), never into a system Python without approval. A version that differs from the pin is a note, not a blocker. When code gains a third-party import, add it to `requirements.txt`; `tests/test_requirements.py` fails until you do.
+
 ## Shape the idea
 
 Read workspace instructions, existing source, and prior decisions. Identify the user, problem, primary workflow, expected outcome, constraints, and delivery environment. Distinguish essential behavior from optional polish. Resolve routine choices autonomously; ask focused questions only where missing information changes the product materially, while continuing independent work.
@@ -113,7 +117,7 @@ Assess the delivered result against the original acceptance criteria. Report inc
 
 ## Reproduction resources
 
-Read [worked-example.md](references/worked-example.md) when using the captured application. The complete example includes frontend/backend source, API/format contracts, fixtures, test harnesses, a dependency lockfile, creation and validation helpers, and curated visual evidence. These resources demonstrate one reproducible vertical slice; adapt or replace them for other domains/stacks.
+[scripts/check_requirements.py](scripts/check_requirements.py) reports missing packages and tools from [requirements.txt](requirements.txt), [requirements-tools.txt](requirements-tools.txt) or an asset's own list, and never installs. Read [worked-example.md](references/worked-example.md) when using the captured application. The complete example includes frontend/backend source, API/format contracts, fixtures, test harnesses, a dependency lockfile, creation and validation helpers, and curated visual evidence. These resources demonstrate one reproducible vertical slice; adapt or replace them for other domains/stacks.
 
 ```sh
 python3 -B <skill-directory>/scripts/create_app.py --destination <new-app-directory>

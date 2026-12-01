@@ -1,0 +1,13 @@
+# Command-line tools this skill calls. Format: name | minimum version or - | for: ... | get: ... | optional
+# Checked by scripts/check_requirements.py, which never installs. Ask the user before installing any of these;
+# system packages need root, so show the exact command and let the user run or approve it.
+adb | - | for: android | get: Debian/Ubuntu package android-tools-adb (also provides fastboot)
+fastboot | - | for: android, usb | get: Debian/Ubuntu package android-tools-fastboot or android-tools-adb
+lsusb | - | for: usb, printer, android | get: Debian/Ubuntu package usbutils
+pactl | - | for: audio | get: pulseaudio-utils (also works with PipeWire's pulse server)
+aplay | - | for: audio | get: Debian/Ubuntu package alsa-utils
+amixer | - | for: audio | get: Debian/Ubuntu package alsa-utils
+prusa-slicer | - | for: printer | get: PrusaSlicer release AppImage from its official site | optional
+orca-slicer | - | for: printer | get: OrcaSlicer release AppImage from its official GitHub releases | optional
+blender | 4.5 | for: render | get: Blender LTS from blender.org | optional
+nvidia-smi | - | for: render | get: NVIDIA driver | optional

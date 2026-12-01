@@ -13,7 +13,7 @@ Use this workflow for two still photos. The source supplies the facial features.
 
 ## Run the Python example
 
-Copy [the example directory](../assets/photo-face-swap/) to the current version directory or a fresh reproduction workspace. It uses Python 3.10 and pinned OpenCV, NumPy, Pillow and ONNX Runtime CPU dependencies. First setup needs network access and about 602 MiB of model weights. The downloader verifies file digests for both fresh and cached copies. It contacts the public model sources. Image paths are used by the local editor.
+Copy [the example directory](../assets/photo-face-swap/) to the current version directory or a fresh reproduction workspace. It uses Python 3.10 and pinned OpenCV, NumPy, Pillow and ONNX Runtime CPU dependencies. First setup needs network access and about 602 MiB of model weights. The downloader verifies file digests for both fresh and cached copies. It contacts the public model sources. Image paths are used by the local editor. Check the pinned list first with `<python> <skill-directory>/scripts/check_requirements.py --requirements requirements.txt`, and ask the user before the install and model download below.
 
 ```bash
 python3 -m venv .venv

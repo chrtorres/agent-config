@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 35711,
-      "sha256": "52e2317eae7f14039c5af79df16e06580248b8e54223d4024a88ee5e8210eec3",
+      "bytes": 37121,
+      "sha256": "bebd2a21694a1262a9fd82e72206fe1a51734931bd2b4fe22add2143e747278d",
       "executable": false
     },
     "assets": {
@@ -460,8 +460,8 @@
     },
     "references/assembly-install-guide.md": {
       "type": "file",
-      "bytes": 5830,
-      "sha256": "3bbffce18fa1cd05418f5e466fbc0649a73dbccda701330c21563eee13152f2c",
+      "bytes": 5987,
+      "sha256": "efd65cbe6781e6b3c382072659bc3b05f352d3cf8c5abc34876439a8ed59abeb",
       "executable": false
     },
     "references/assembly-refinement.md": {
@@ -502,8 +502,8 @@
     },
     "references/code-video.md": {
       "type": "file",
-      "bytes": 4259,
-      "sha256": "2b4dd6be819b18879c07ecf2619c1e78d2ee565f557f208783bed61be2688c6d",
+      "bytes": 4434,
+      "sha256": "f37ed8e9f9f41914405d2622ca0c2cc7a180866eaaa43990b8465f6d0096bb93",
       "executable": false
     },
     "references/combined-review-provenance.md": {
@@ -598,8 +598,8 @@
     },
     "references/material-variants.md": {
       "type": "file",
-      "bytes": 5982,
-      "sha256": "17c3a17ad7caec5bb423ade0eb6b81c67261b4d17051fd1cf7cf15283aed62ce",
+      "bytes": 6006,
+      "sha256": "6c79228a789c9e276b2fc41bf09840320769af73c521d989630e9ed86b7e1430",
       "executable": false
     },
     "references/multipart-preview.md": {
@@ -764,6 +764,18 @@
       "sha256": "9f6575b339b663fd42b96e9edb2f6f98d5d3191866cef092e6d4bccb362652e2",
       "executable": false
     },
+    "requirements-tools.txt": {
+      "type": "file",
+      "bytes": 999,
+      "sha256": "5c003d3cbd91774be12ed2ac9303d7ee7d88c39f3da0c19f2655e7d944ad169a",
+      "executable": false
+    },
+    "requirements.txt": {
+      "type": "file",
+      "bytes": 1519,
+      "sha256": "eca4f9a901a796fac81559eecd7da92d21e048cbea5b3cc077efafae71244711",
+      "executable": false
+    },
     "scripts": {
       "type": "directory"
     },
@@ -801,6 +813,12 @@
       "type": "file",
       "bytes": 2257,
       "sha256": "3b443ccf73aa5b38c0a13cc980152187980cdb24dbf87eb6411317e71f195cff",
+      "executable": false
+    },
+    "scripts/check_requirements.py": {
+      "type": "file",
+      "bytes": 8646,
+      "sha256": "a380afcacfdaa46eb60709af1d84e7b48f2607e2becdfce5124807099a15f8e4",
       "executable": false
     },
     "scripts/check_runtime_character.py": {
@@ -1239,6 +1257,12 @@
       "type": "file",
       "bytes": 4719,
       "sha256": "96091b58bff57cfda543ad8864bd516805250f0eebfe8e0d49835b1263ff7a40",
+      "executable": false
+    },
+    "tests/test_requirements.py": {
+      "type": "file",
+      "bytes": 2901,
+      "sha256": "9b6cf6ff31da579ecb362ab3fbc496cf0ec64c5cb927b66c788c9537d042720e",
       "executable": false
     },
     "tests/test_robot_description_tools.py": {

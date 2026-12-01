@@ -4,6 +4,8 @@ Use this example when local events should drive a rendered interface. Activity T
 
 ## Reproduce the example
 
+Ask the user before `npm ci` and `npx playwright install chromium`; both download packages.
+
 ```sh
 python3 -B <skill-directory>/scripts/create_app.py --example activity-town --destination <new-app-directory>
 cd <new-app-directory>

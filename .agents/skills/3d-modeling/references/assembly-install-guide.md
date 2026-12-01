@@ -57,7 +57,7 @@ bisecting the actual STL — it reads more clearly at documentation scale.
 
 ## PDF composition
 
-Use `reportlab` (install if needed: `pip install reportlab`). The PDF builder:
+Use `reportlab`. Check it first with `<python> scripts/check_requirements.py --for scripts/build_install_pdf.py`; if it is missing, ask the user before installing the pinned version from the skill's `requirements.txt`. The PDF builder:
 
 1. Reads the rendered PNGs and fits each into a page region preserving aspect ratio
 2. Uses `canvas.Canvas` for precise placement of images, text blocks, numbered steps,

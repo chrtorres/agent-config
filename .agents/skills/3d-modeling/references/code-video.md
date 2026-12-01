@@ -11,7 +11,7 @@ For footage captured from a real-time browser renderer, use [deterministic brows
 
 ## Run the synthetic example
 
-Use Python 3.10+ with the pinned dependencies in [requirements.txt](../assets/code-video/requirements.txt). The PyAV build needs libx264 and AAC support. Blender with Workbench and a Chromium-compatible browser with H.264 support are needed for the complete smoke test. Copy [code-video](../assets/code-video/) to an empty retained sandbox and run from the copy. Substitute runtime-discovered executable names where needed.
+Use Python 3.10+ with the pinned dependencies in [requirements.txt](../assets/code-video/requirements.txt). The PyAV build needs libx264 and AAC support. Blender with Workbench and a Chromium-compatible browser with H.264 support are needed for the complete smoke test. Copy [code-video](../assets/code-video/) to an empty retained sandbox and run from the copy. Check the dependencies with `<python> <skill-directory>/scripts/check_requirements.py --requirements requirements.txt` and ask the user before running the install line below. Substitute runtime-discovered executable names where needed.
 
 ```sh
 python3 -m pip install -r requirements.txt

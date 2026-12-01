@@ -27,7 +27,7 @@ Open the served `/review/` path. Use the same launcher with `--texture-width 102
 
 The example invokes the Blender verifier for each variant. The cross-variant checker expects the Blender export layout and hashes its tightly packed POSITION and index buffer views. If adapting it to assets with transforms, several accessors sharing a buffer view, or compressed attributes, check decoded coordinates, indices, and transforms. The generated example keeps transforms and export layout consistent.
 
-Run the browser checks with Node.js, Playwright and its matching Chromium install in isolated storage. Install Playwright and Chromium there if they are missing. Test using the module resolved from the test script or pass an absolute path to the installed Playwright module as the final argument.
+Run the browser checks with Node.js, Playwright and its matching Chromium install in isolated storage. If they are missing, ask the user before installing Playwright and Chromium there. Test using the module resolved from the test script or pass an absolute path to the installed Playwright module as the final argument.
 
 ```sh
 node <skill-directory>/tests/check_material_variants.mjs \

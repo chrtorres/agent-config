@@ -7,6 +7,10 @@ description: Resume and advance a hardware/software homelab project — continui
 
 Exploratory investigation on a homelab or personal build project: pick up where docs left off, diagnose hardware/software issues, inspect physical devices, and make evidence-based hardware decisions. Scope is **read-only diagnosis and evaluation** unless the user grants explicit authorization for each action that changes state (reboot, install, flash, write).
 
+## Check requirements before running anything
+
+The skill lists what its code needs in [requirements.txt](requirements.txt) (host-Python packages, pinned to verified versions) and [requirements-tools.txt](requirements-tools.txt) (command-line tools). Before the first script, run the checker with the interpreter you will use: `<python> scripts/check_requirements.py --for <file-or-topic>`. Topics are `printer`, `android`, `usb`, `audio` and `render`. Printer scripts use `pyserial`, which on this kind of host usually comes from the system Python. The checker reports present, missing and version-differs items and never installs. If anything required is missing, show the user the list and the suggested command and ask before installing; put approved installs in an isolated environment (in the tool directory the workspace instructions name, if any), never into a system Python without approval. A version that differs from the pin is a note, not a blocker. When code gains a third-party import, add it to `requirements.txt`; `tests/test_requirements.py` fails until you do.
+
 ## Procedure
 
 ### 1. Reorient from project docs
@@ -34,7 +38,7 @@ When a user reports no sound, work through layers in order — do not skip to co
 
 ### 3. Android device inspection via ADB
 
-**Prerequisites:** `adb` installed (`sudo apt-get install android-tools-adb`), USB debugging enabled on the device (Settings → About → tap Build Number 7× → Developer Options → USB Debugging), device unlocked on the home screen, **data-capable USB cable** (charge-only cables are the most common failure).
+**Prerequisites:** `adb` installed (check with `scripts/check_requirements.py --for android`; if missing, ask the user before running `sudo apt-get install android-tools-adb`), USB debugging enabled on the device (Settings → About → tap Build Number 7× → Developer Options → USB Debugging), device unlocked on the home screen, **data-capable USB cable** (charge-only cables are the most common failure).
 
 **Connection checklist:**
 - `lsusb` — confirm the device appears. Rockchip tablets enumerate as VID `2207:xxxx`; generic Android as `0bb4:xxxx`. If it appears as `iInterface: fastboot`, the tablet booted into the bootloader (held a key during power-on); use `fastboot reboot` to get it back into Android.
@@ -166,6 +170,7 @@ When the user films themself so a shot can be measured and recreated from code (
 
 ## Reproduction resources
 
+- [scripts/check_requirements.py](scripts/check_requirements.py) — reports missing packages and tools from [requirements.txt](requirements.txt) and [requirements-tools.txt](requirements-tools.txt); never installs
 - [audio-diagnosis-reference.md](references/audio-diagnosis-reference.md) — extended ALSA/PulseAudio command cheat sheet
 - [adb-inspection-reference.md](references/adb-inspection-reference.md) — ADB setup, common errors, full spec-pull command block
 - [hardware-evaluation-matrix.md](references/hardware-evaluation-matrix.md) — axes and scoring table for satellite hardware options
