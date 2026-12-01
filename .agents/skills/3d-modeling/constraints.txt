@@ -1,0 +1,12 @@
+# Exact versions verified together on 2026-12-01 (Python 3.12): full test suite (72 tests), the surface-cleanup,
+# profile-reshape and box-frame generators, the multipart viewer browser smoke test and an install-guide PDF build.
+# Reproduce with: <python> -m pip install -r requirements.txt -c constraints.txt
+numpy==2.5.5
+scipy==1.18.1
+scikit-image==0.26.0
+opencv-python-headless==5.1.0.95
+av==19.0.2
+matplotlib==3.11.2
+pillow==13.0.0
+reportlab==5.1.2
+websocket-client==1.2.3

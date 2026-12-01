@@ -10,12 +10,18 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 18652,
-      "sha256": "5be111a850f8d90205f2e3c24e54240f1c87fa402c7e2fa6915bfcd28da6b7eb",
+      "bytes": 19068,
+      "sha256": "d380875aca36bc535cd9df3e125e3a57d8c7dc77ff1832ed9c7d9a4dec820bbb",
       "executable": false
     },
     "assets": {
       "type": "directory"
+    },
+    "constraints.txt": {
+      "type": "file",
+      "bytes": 125,
+      "sha256": "fc37f656a79ed8a7b6acac279695ab2eea646f1587c701145aa029f8c3ffe61f",
+      "executable": false
     },
     "references": {
       "type": "directory"
@@ -76,8 +82,8 @@
     },
     "requirements.txt": {
       "type": "file",
-      "bytes": 366,
-      "sha256": "752cd327dedbdaa73e584ea2f70aa6d31c83c50b1c077defd30377d47acba614",
+      "bytes": 368,
+      "sha256": "17d9dd1dc6fda99dc3ac4223dda437523eda1d76d9c6402d22b9c4fac4d46f71",
       "executable": false
     },
     "scripts": {
@@ -97,8 +103,8 @@
     },
     "scripts/check_requirements.py": {
       "type": "file",
-      "bytes": 8646,
-      "sha256": "a380afcacfdaa46eb60709af1d84e7b48f2607e2becdfce5124807099a15f8e4",
+      "bytes": 11763,
+      "sha256": "4a2ffe553cd619c03679efa90ed94c98dffd6e8382d68effaf9371bea359f019",
       "executable": false
     },
     "scripts/printer_serial.py": {
@@ -130,8 +136,8 @@
     },
     "tests/test_requirements.py": {
       "type": "file",
-      "bytes": 2901,
-      "sha256": "9b6cf6ff31da579ecb362ab3fbc496cf0ec64c5cb927b66c788c9537d042720e",
+      "bytes": 4070,
+      "sha256": "289f0af35a91f29b3edde9120ae217955cc25a83abae895f636397a85050687a",
       "executable": false
     }
   }

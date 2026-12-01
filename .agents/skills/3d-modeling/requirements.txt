@@ -1,16 +1,17 @@
 # Host-Python packages for this skill's scripts and tests (not Blender's bundled Python).
-# Pins are the versions verified together on 2026-12-01. Check before use:
+# Minimums are the oldest versions the test suite has passed with; upper bounds only where a break is known.
+# Exact verified versions are in constraints.txt. Check before use:
 #   <python> scripts/check_requirements.py [--for <skill-relative-file>]
-# Install only after the user approves, preferably into an isolated environment.
+# Install only after the user approves, into an isolated environment:
+#   <python> -m pip install -r requirements.txt -c constraints.txt
+# Video mocap capture needs mediapipe, which needs its own environment: see requirements-mocap.txt.
 # Assets with their own requirements.txt (for example assets/code-video/) are checked separately.
-numpy==2.5.5
-scipy==1.18.1                     # for: scripts/score_appearance.py, scripts/sdf_coat_demo.py, scripts/video_mocap/*, tests/*
-scikit-image==0.26.0              # import: skimage; for: scripts/sdf_coat_demo.py, tests/test_standard_and_coat_tools.py
-opencv-python-headless==5.1.0.95  # import: cv2; for: scripts/video_mocap/*, tests/test_video_mocap.py
-av==19.0.2                        # for: scripts/video_mocap/*, tests/test_video_mocap.py
-matplotlib==3.11.2                # for: scripts/video_mocap/plot_retarget.py, tests/test_video_mocap.py
-pillow==13.0.0                    # import: PIL; for: scripts/register_exemplar_overlay.py, scripts/score_appearance.py, scripts/build_print_previews.py, scripts/photo_measure_grid.py, tests/*
-reportlab==5.1.2                  # for: scripts/build_install_pdf.py
-websocket-client==1.2.3           # import: websocket; for: tests/check_multipart_viewer.py
-# mediapipe 0.10.21 needs numpy<2, so it lives in its own environment rather than beside the pins above.
-mediapipe==0.10.21                # optional; for: scripts/video_mocap/capture.py
+numpy>=1.26.4
+scipy>=1.15.3                    # for: scripts/score_appearance.py, scripts/sdf_coat_demo.py, scripts/video_mocap/*, tests/*
+scikit-image>=0.26.0             # import: skimage; for: scripts/sdf_coat_demo.py, tests/test_standard_and_coat_tools.py
+opencv-python-headless>=4.11.0   # import: cv2; for: scripts/video_mocap/*, tests/test_video_mocap.py
+av>=15.1.0                       # for: scripts/video_mocap/*, tests/test_video_mocap.py
+matplotlib>=3.10.9               # for: scripts/video_mocap/plot_retarget.py, tests/test_video_mocap.py
+pillow>=11.3.0                   # import: PIL; for: scripts/register_exemplar_overlay.py, scripts/score_appearance.py, scripts/build_print_previews.py, scripts/photo_measure_grid.py, tests/*
+reportlab>=5.1.2                 # for: scripts/build_install_pdf.py
+websocket-client>=1.2.3          # import: websocket; for: tests/check_multipart_viewer.py

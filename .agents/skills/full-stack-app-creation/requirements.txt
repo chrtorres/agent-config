@@ -1,5 +1,5 @@
 # Host-Python packages for this skill's own scripts and tests: none beyond the standard library (Python 3.10+).
-# Bundled assets declare their own pinned lists; check one before using it:
+# Bundled assets are applications, so they keep their own exact (locked) lists; check one before using it:
 #   <python> scripts/check_requirements.py --requirements assets/footage-editor/requirements.txt
 #   <python> scripts/check_requirements.py --requirements assets/photo-face-swap/requirements.txt
 # Node assets pin their packages in assets/<asset>/package.json (install with npm ci in the copied app, after approval).

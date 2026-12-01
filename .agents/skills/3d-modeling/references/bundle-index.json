@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 37121,
-      "sha256": "bebd2a21694a1262a9fd82e72206fe1a51734931bd2b4fe22add2143e747278d",
+      "bytes": 37734,
+      "sha256": "45731e0be6a572c00b8c132a18378c35ac5016d603e9c858b71cf618b9683fb6",
       "executable": false
     },
     "assets": {
@@ -437,6 +437,18 @@
       "sha256": "3954b1d18d4560a5f82304053b3346a54fb89864941780ef38daf17cb566ed9d",
       "executable": false
     },
+    "constraints-mocap.txt": {
+      "type": "file",
+      "bytes": 178,
+      "sha256": "b145c8ab40eb9c0020e4f7c9e5dc32a9167d07cc0139ed6b2785f5f6d364df8f",
+      "executable": false
+    },
+    "constraints.txt": {
+      "type": "file",
+      "bytes": 477,
+      "sha256": "7f2016c94abf190444eed03efc78138070edd97a8ca106e5739a67125ff45045",
+      "executable": false
+    },
     "references": {
       "type": "directory"
     },
@@ -460,8 +472,8 @@
     },
     "references/assembly-install-guide.md": {
       "type": "file",
-      "bytes": 5987,
-      "sha256": "efd65cbe6781e6b3c382072659bc3b05f352d3cf8c5abc34876439a8ed59abeb",
+      "bytes": 6007,
+      "sha256": "689a73a334d9f5f80950cf81d4e02c5e4c69bcaa023970f83a166e95b1dd4efa",
       "executable": false
     },
     "references/assembly-refinement.md": {
@@ -764,6 +776,12 @@
       "sha256": "9f6575b339b663fd42b96e9edb2f6f98d5d3191866cef092e6d4bccb362652e2",
       "executable": false
     },
+    "requirements-mocap.txt": {
+      "type": "file",
+      "bytes": 540,
+      "sha256": "5530fd7826a5edc41310cfacd9b23b7f14931c70470af85d19399bbc083e295b",
+      "executable": false
+    },
     "requirements-tools.txt": {
       "type": "file",
       "bytes": 999,
@@ -772,8 +790,8 @@
     },
     "requirements.txt": {
       "type": "file",
-      "bytes": 1519,
-      "sha256": "eca4f9a901a796fac81559eecd7da92d21e048cbea5b3cc077efafae71244711",
+      "bytes": 1583,
+      "sha256": "4c2115d0a9d41e5f75f173fd1a29a6da6d0110023ae1771875a051074a560b14",
       "executable": false
     },
     "scripts": {
@@ -817,8 +835,8 @@
     },
     "scripts/check_requirements.py": {
       "type": "file",
-      "bytes": 8646,
-      "sha256": "a380afcacfdaa46eb60709af1d84e7b48f2607e2becdfce5124807099a15f8e4",
+      "bytes": 11763,
+      "sha256": "4a2ffe553cd619c03679efa90ed94c98dffd6e8382d68effaf9371bea359f019",
       "executable": false
     },
     "scripts/check_runtime_character.py": {
@@ -1261,8 +1279,8 @@
     },
     "tests/test_requirements.py": {
       "type": "file",
-      "bytes": 2901,
-      "sha256": "9b6cf6ff31da579ecb362ab3fbc496cf0ec64c5cb927b66c788c9537d042720e",
+      "bytes": 4070,
+      "sha256": "289f0af35a91f29b3edde9120ae217955cc25a83abae895f636397a85050687a",
       "executable": false
     },
     "tests/test_robot_description_tools.py": {

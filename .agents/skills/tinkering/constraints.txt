@@ -1,0 +1,2 @@
+# Exact versions verified on 2026-12-01 (system Python 3.10): tinkering test suite and printer script imports.
+pyserial==3.5

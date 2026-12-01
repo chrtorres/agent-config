@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 19104,
-      "sha256": "027cec6eec45b0e914796bdb6977da32de51a1c49a82de273e4562ba0cb32c3d",
+      "bytes": 19290,
+      "sha256": "e86300814c650bbfbe2a0acbd580cce7552b60b7c155c702419cf958ee56fff6",
       "executable": false
     },
     "assets": {
@@ -1600,8 +1600,8 @@
     },
     "requirements.txt": {
       "type": "file",
-      "bytes": 504,
-      "sha256": "98d85fd571a11e91b76d9b1bf777ca08db36aa6d57bec2e7f6f86707fdf3699e",
+      "bytes": 535,
+      "sha256": "ef1d7fd9ef5ae37425e1bf601f9fadb05bec43b4489963afc00884df0c013a56",
       "executable": false
     },
     "scripts": {
@@ -1621,8 +1621,8 @@
     },
     "scripts/check_requirements.py": {
       "type": "file",
-      "bytes": 8646,
-      "sha256": "a380afcacfdaa46eb60709af1d84e7b48f2607e2becdfce5124807099a15f8e4",
+      "bytes": 11763,
+      "sha256": "4a2ffe553cd619c03679efa90ed94c98dffd6e8382d68effaf9371bea359f019",
       "executable": false
     },
     "scripts/create_app.py": {
@@ -1648,8 +1648,8 @@
     },
     "tests/test_requirements.py": {
       "type": "file",
-      "bytes": 2901,
-      "sha256": "9b6cf6ff31da579ecb362ab3fbc496cf0ec64c5cb927b66c788c9537d042720e",
+      "bytes": 4070,
+      "sha256": "289f0af35a91f29b3edde9120ae217955cc25a83abae895f636397a85050687a",
       "executable": false
     },
     "tests/test_storage_creation.py": {

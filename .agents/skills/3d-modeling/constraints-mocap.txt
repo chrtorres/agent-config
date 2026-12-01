@@ -1,0 +1,5 @@
+# Exact versions verified on 2026-12-01 (Python 3.10): capture.py tracked a synthetic rendered clip.
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+av==15.1.0

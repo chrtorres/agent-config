@@ -1,0 +1,6 @@
+# Separate environment for scripts/video_mocap/capture.py: mediapipe 0.10.21 requires numpy<2, which cannot
+# share an environment with constraints.txt. It brings its own OpenCV build and NumPy.
+# Check:   <python> scripts/check_requirements.py --requirements requirements-mocap.txt --constraints constraints-mocap.txt
+# Install (after approval): <python> -m pip install -r requirements-mocap.txt -c constraints-mocap.txt
+mediapipe>=0.10.21   # for: scripts/video_mocap/capture.py
+av>=15.1.0           # for: scripts/video_mocap/capture.py

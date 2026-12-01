@@ -47,16 +47,35 @@ def imported_modules(path):
     return found
 
 
+def requirement_files():
+    """requirements.txt and requirements-<group>.txt, paired with constraints.txt / constraints-<group>.txt."""
+    for path in sorted(ROOT.glob("requirements*.txt")):
+        if path.name == "requirements-tools.txt":
+            continue
+        yield path, path.with_name(path.name.replace("requirements", "constraints", 1))
+
+
 class RequirementListTests(unittest.TestCase):
     def test_every_third_party_import_is_declared(self):
-        declared = {package["module"] for package in checker.read_packages(ROOT / "requirements.txt")} \
-            if (ROOT / "requirements.txt").exists() else set()
+        declared = {package["module"] for path, _ in requirement_files() for package in checker.read_packages(path)}
         ignore = set(sys.stdlib_module_names) | BLENDER | local_modules() | {"__future__"}
         undeclared = {}
         for path in python_files():
             for module in imported_modules(path) - ignore - declared:
                 undeclared.setdefault(module, []).append(str(path.relative_to(ROOT)))
         self.assertEqual(undeclared, {}, "add these to requirements.txt")
+
+    def test_ranges_with_matching_verified_constraints(self):
+        for path, constraints in requirement_files():
+            pins = checker.read_constraints(constraints)
+            for package in checker.read_packages(path):
+                with self.subTest(file=path.name, package=package["name"]):
+                    self.assertNotIn("==", [op for op, _ in package["clauses"]],
+                                     "requirements files hold ranges; exact versions go in the constraints file")
+                    verified = pins.get(checker.canonical(package["name"]))
+                    self.assertIsNotNone(verified, f"add the verified version to {constraints.name}")
+                    self.assertTrue(checker.satisfies(verified, package["clauses"]),
+                                    f"{constraints.name} pins {verified}, outside {package['spec']}")
 
     def test_lists_parse_and_checker_runs(self):
         if (ROOT / "requirements-tools.txt").exists():

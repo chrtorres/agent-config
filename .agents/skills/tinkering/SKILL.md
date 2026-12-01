@@ -9,7 +9,7 @@ Exploratory investigation on a homelab or personal build project: pick up where 
 
 ## Check requirements before running anything
 
-The skill lists what its code needs in [requirements.txt](requirements.txt) (host-Python packages, pinned to verified versions) and [requirements-tools.txt](requirements-tools.txt) (command-line tools). Before the first script, run the checker with the interpreter you will use: `<python> scripts/check_requirements.py --for <file-or-topic>`. Topics are `printer`, `android`, `usb`, `audio` and `render`. Printer scripts use `pyserial`, which on this kind of host usually comes from the system Python. The checker reports present, missing and version-differs items and never installs. If anything required is missing, show the user the list and the suggested command and ask before installing; put approved installs in an isolated environment (in the tool directory the workspace instructions name, if any), never into a system Python without approval. A version that differs from the pin is a note, not a blocker. When code gains a third-party import, add it to `requirements.txt`; `tests/test_requirements.py` fails until you do.
+The skill lists what its code needs in [requirements.txt](requirements.txt) (host-Python packages, as tested minimum versions), [constraints.txt](constraints.txt) (the exact versions last verified together) and [requirements-tools.txt](requirements-tools.txt) (command-line tools). This is pip's requirements-plus-constraints convention: install with `<python> -m pip install -r requirements.txt -c constraints.txt` to reproduce the verified set. Before the first script, run the checker with the interpreter you will use: `<python> scripts/check_requirements.py --for <file-or-topic>`. Topics are `printer`, `android`, `usb`, `audio` and `render`. Printer scripts use `pyserial`, which on this kind of host usually comes from the system Python. The checker reports present, missing and version-differs items and never installs. If anything required is missing, show the user the list and the suggested command and ask before installing; put approved installs in an isolated environment (in the tool directory the workspace instructions name, if any), never into a system Python without approval. A version that meets the minimum but differs from `constraints.txt` is a note, not a blocker. When code gains a third-party import, add a minimum to `requirements.txt` and the verified version to `constraints.txt`; `tests/test_requirements.py` fails until both are there. Add an upper bound only for a known break.
 
 ## Procedure
 
@@ -170,7 +170,7 @@ When the user films themself so a shot can be measured and recreated from code (
 
 ## Reproduction resources
 
-- [scripts/check_requirements.py](scripts/check_requirements.py) — reports missing packages and tools from [requirements.txt](requirements.txt) and [requirements-tools.txt](requirements-tools.txt); never installs
+- [scripts/check_requirements.py](scripts/check_requirements.py) — reports missing packages and tools from [requirements.txt](requirements.txt), [constraints.txt](constraints.txt) and [requirements-tools.txt](requirements-tools.txt); never installs
 - [audio-diagnosis-reference.md](references/audio-diagnosis-reference.md) — extended ALSA/PulseAudio command cheat sheet
 - [adb-inspection-reference.md](references/adb-inspection-reference.md) — ADB setup, common errors, full spec-pull command block
 - [hardware-evaluation-matrix.md](references/hardware-evaluation-matrix.md) — axes and scoring table for satellite hardware options
