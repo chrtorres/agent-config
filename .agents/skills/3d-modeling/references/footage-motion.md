@@ -43,7 +43,7 @@ Edits that track the pose rigidly look pasted on when the performer moves. Add a
 
 1. Smooth the tracked region centre lightly, for example with a 5-tap binomial filter, so detector jitter does not excite the spring.
 2. Let a damped spring follow that centre. Use semi-implicit Euler with substeps. Clamp the offset to a tether, about 15% of the smaller radius, so a fast move or a missed frame cannot fling the region.
-3. Scale the response by the share of the region that was added and by a material softness. Use soft settings for chest, breasts and buttocks, firmer ones for hips and torso, and nearly rigid ones for limbs and shoulders. A region that was not enlarged gets no follow-through.
+3. Scale the response by the share of the region that was added and by a material softness. Use soft settings for the chest and lower-rear regions, firmer ones for hips and torso, and nearly rigid ones for limbs and shoulders. A region that was not enlarged gets no follow-through.
 4. Run the simulation per shot and per contiguous tracked run, from frame times rather than a nominal rate. Reset at cuts and gaps, so preview and export produce identical offsets from the same inputs.
 5. Provide a toggle. Test that a still pose gives zero offset, that a step settles inside the tether, that rigid materials barely move, and that the JavaScript and Python implementations agree to within numerical tolerance.
 

@@ -29,7 +29,7 @@ Record the GPU name and VRAM in the build report, not in shared files.
   | Same, vertex groups removed | 13.5 GB |
   | **Subdivision modifier `quality = 1`** | **3.9 GB** |
 
-  `quality = 1` gives the same vertex count and was fine for baking normal detail. With it, the full build peaked at 5.8 GB instead of 12.4 GB and finished in about 4 minutes.
+  `quality = 1` gives the same vertex count and was fine for baking normal detail. It applies to quick Workbench previews as well: a level-1 preview modifier at default quality was killed by systemd-oomd under a 9 GB cap, and it ran at 0.4 GB with `quality = 1`. With it, the full build peaked at 5.8 GB instead of 12.4 GB and finished in about 4 minutes.
 - **Clearing swap** (`sudo swapoff -a && sudo swapon -a`) only helps between jobs. During a build it competes for RAM and can trigger the very kill it was meant to avoid. It looks like it hangs until swap is empty; that is normal.
 - Free the high-resolution copy as soon as its bake is saved, and keep heavy arrays (neighbourhood tables, KD-trees) to the vertices you are editing.
 

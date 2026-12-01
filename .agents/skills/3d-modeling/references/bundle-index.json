@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 34818,
-      "sha256": "1415ffa1c375c8506b0215f3aaf463accd67169b828422e1833579ad3c9d02f9",
+      "bytes": 35711,
+      "sha256": "52e2317eae7f14039c5af79df16e06580248b8e54223d4024a88ee5e8210eec3",
       "executable": false
     },
     "assets": {
@@ -329,6 +329,12 @@
     "assets/studio-graphics-viewer": {
       "type": "directory"
     },
+    "assets/studio-graphics-viewer/expect.fixture.json": {
+      "type": "file",
+      "bytes": 168,
+      "sha256": "1d864cd3ea1704f44e4fb2aea50496528adf33b3305f829de64fd5ed3a628856",
+      "executable": false
+    },
     "assets/studio-graphics-viewer/index.html": {
       "type": "file",
       "bytes": 2401,
@@ -472,8 +478,8 @@
     },
     "references/blender-gpu-and-memory.md": {
       "type": "file",
-      "bytes": 4615,
-      "sha256": "35dfacce51562b60b7aa4200733eab2bd8662369c2f429b03d68b98e24acd5a3",
+      "bytes": 4795,
+      "sha256": "543c5149bc2794732bce42bad51ba41ddcc9a2d12e63a8837737d1cfd19a7d2b",
       "executable": false
     },
     "references/blender-learning-provenance.md": {
@@ -556,8 +562,8 @@
     },
     "references/footage-motion.md": {
       "type": "file",
-      "bytes": 11683,
-      "sha256": "a8fd5084a76f1acaa89030a4943368e77fb91c34f8f18d655d920608b4f925db",
+      "bytes": 11688,
+      "sha256": "d37ed70bfcb1cfdf054ea3363086a42eadfe928e44973cc16582f1a44e01eae0",
       "executable": false
     },
     "references/hybrid-footage-extension-provenance.md": {
@@ -610,8 +616,8 @@
     },
     "references/prompt-project-capture.md": {
       "type": "file",
-      "bytes": 4796,
-      "sha256": "f821caf17a8ff906811095897153438d97273e26d96b3f5599393ee815a274ff",
+      "bytes": 4815,
+      "sha256": "2034cc86952db899f703c3f9328a720a8ef8448d80451be4a34bbe68d8630a95",
       "executable": false
     },
     "references/prompt-project-replay.md": {
@@ -724,14 +730,14 @@
     },
     "references/surface-cleanup-and-muscle-definition.md": {
       "type": "file",
-      "bytes": 7405,
-      "sha256": "c20e303fa471d569259a2e21097cac94962807c31a4d1d82ae2eda145af719d3",
+      "bytes": 15105,
+      "sha256": "d45522e27994815e66efb2b1391b8c1ab8c27e08214ef93113cd3285998aa68d",
       "executable": false
     },
     "references/surface-cleanup-provenance.md": {
       "type": "file",
-      "bytes": 5465,
-      "sha256": "b52b863ef075416a0f5f567e315801c8ddb6bd8be88e6f7d4a96cf2b67f6cc66",
+      "bytes": 9973,
+      "sha256": "28be73821671b1311f11805f0da716fdfcb5ff5f9d8d18da2de9f0eb289f9880",
       "executable": false
     },
     "references/two-view-section-fit.md": {
@@ -811,8 +817,8 @@
     },
     "scripts/check_studio_viewer.mjs": {
       "type": "file",
-      "bytes": 7220,
-      "sha256": "578c8a6621e026586eef71cb6a085ae43211437a63903c137c69d7b427743b28",
+      "bytes": 7341,
+      "sha256": "9ada967ce3bc2fb54bcd5f68a48b92e48f268f15726c0b259c49b4adf8bf4445",
       "executable": false
     },
     "scripts/check_surface_poses.py": {
@@ -953,6 +959,12 @@
       "sha256": "7d8f4e0d64bb507fecdfbfebbab28a9c666e79a9eb84fc384b12b3cada8eb4a6",
       "executable": false
     },
+    "scripts/profile_reshape_demo.py": {
+      "type": "file",
+      "bytes": 6705,
+      "sha256": "cdd208447f0571f9b8004d9f7ba5bd15f342bc5ad5a9d3b9adc9fe2020102f55",
+      "executable": false
+    },
     "scripts/register_exemplar_overlay.py": {
       "type": "file",
       "bytes": 4369,
@@ -1015,14 +1027,14 @@
     },
     "scripts/surface_cleanup_demo.py": {
       "type": "file",
-      "bytes": 7349,
-      "sha256": "78dce6e39ffb254e1b91bc7067bc31d9e18475ab6aab8c5325d48f6eedfe442d",
+      "bytes": 11050,
+      "sha256": "05af4371b5119186d4d4435b644d5d92e5e164a001053aeca37e84e26b2105b1",
       "executable": false
     },
     "scripts/surface_ops.py": {
       "type": "file",
-      "bytes": 16545,
-      "sha256": "52649dbe5265b3da9774e5c0b0709c7b61f8e6abeb13a264dc15184257a3778f",
+      "bytes": 31921,
+      "sha256": "116fe16fe161ec3631a33ba2ff9a8687155f7041c1dcb02b18b37bd994ed2d99",
       "executable": false
     },
     "scripts/sweep_params.py": {
@@ -1249,8 +1261,8 @@
     },
     "tests/test_surface_cleanup_tools.py": {
       "type": "file",
-      "bytes": 4799,
-      "sha256": "622cda0b3c52adbe473908cab2512641b92bea8742e3095c2757830c0853c94a",
+      "bytes": 5944,
+      "sha256": "7bbaab6236d0f918251e770422f1fc0d76728186ae59a53a8295674163680d6f",
       "executable": false
     },
     "tests/test_verify_reproduction.py": {

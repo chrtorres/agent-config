@@ -36,14 +36,14 @@ FACE = {
 }
 TORSO_DETAILS = {
     "chest": "Chest",
-    "left-breast": "Left breast",
-    "right-breast": "Right breast",
+    "left-chest": "Left chest",
+    "right-chest": "Right chest",
     "hips": "Rear hips",
     "left-hip": "Left hip",
     "right-hip": "Right hip",
-    "buttocks": "Buttocks",
-    "left-buttock": "Left buttock",
-    "right-buttock": "Right buttock",
+    "lower-rear": "Lower rear",
+    "left-lower-rear": "Left lower rear",
+    "right-lower-rear": "Right lower rear",
     "left-calf": "Left calf",
     "right-calf": "Right calf",
 }
@@ -140,15 +140,15 @@ def local_torso_regions(points, foreground):
         keep_region(result,"chest",ellipse(midpoint(left,right),(wx,wy),span*.56,trunk*.24),foreground)
         for side, a, b in (("left",left,right),("right",right,left)):
             region = ellipse(mix(a,b,.24),(wx,wy),span*.24,trunk*.18)
-            keep_region(result,f"{side}-breast",region,foreground)
+            keep_region(result,f"{side}-chest",region,foreground)
     if rear:
         through = lambda p, distance: (p[0]+tx*trunk*distance,p[1]+ty*trunk*distance)
         keep_region(result,"hips",ellipse(hip,(hx,hy),hip_span*.69,trunk*.19),foreground)
-        keep_region(result,"buttocks",ellipse(through(hip,.14),(hx,hy),hip_span*.68,trunk*.23),foreground)
+        keep_region(result,"lower-rear",ellipse(through(hip,.14),(hx,hy),hip_span*.68,trunk*.23),foreground)
         for side, a, b in (("left",left_hip,right_hip),("right",right_hip,left_hip)):
             keep_region(result,f"{side}-hip",ellipse(mix(a,b,.10),(hx,hy),hip_span*.28,trunk*.16),foreground)
             region = ellipse(through(mix(a,b,.22),.14),(hx,hy),hip_span*.28,trunk*.18)
-            keep_region(result,f"{side}-buttock",region,foreground)
+            keep_region(result,f"{side}-lower-rear",region,foreground)
     return result
 
 

@@ -139,8 +139,8 @@
     },
     "assets/footage-editor/README.md": {
       "type": "file",
-      "bytes": 29280,
-      "sha256": "77afcb618f14685306eb339458b1c3624d983a0e95185da4d563968df7ef62a0",
+      "bytes": 29273,
+      "sha256": "25d06354ae953b91db176dc5d12c74b45ea3e12ff355747f2e42b46024d7a7c6",
       "executable": false
     },
     "assets/footage-editor/app": {
@@ -226,8 +226,8 @@
     },
     "assets/footage-editor/app/regions.mjs": {
       "type": "file",
-      "bytes": 4421,
-      "sha256": "555a937d6a1e27d171b3d3db4a6edbbac52c82d82bc1de1575fb38bbb5dd4420",
+      "bytes": 4433,
+      "sha256": "2372acdc430414e70dcf6d97e233eb0225aba43deccd1ab6ae115f8ddcd50fd2",
       "executable": false
     },
     "assets/footage-editor/app/render.mjs": {
@@ -238,8 +238,8 @@
     },
     "assets/footage-editor/app/secondary.mjs": {
       "type": "file",
-      "bytes": 4915,
-      "sha256": "28d3444e35e1529c473c7ee60278e0bd1b52fef3aa197bf12e79b8fc3073a371",
+      "bytes": 4921,
+      "sha256": "bce74378f65dae96d6b82153d89bb263778bbeac48b59cd6253e211be13eec0c",
       "executable": false
     },
     "assets/footage-editor/app/serve.py": {
@@ -250,8 +250,8 @@
     },
     "assets/footage-editor/app/soft-body.mjs": {
       "type": "file",
-      "bytes": 4211,
-      "sha256": "40c49b1bb0f0e205bf2759f5333c677d2a694b79df2c34cae8eda63547828a67",
+      "bytes": 4219,
+      "sha256": "e5118d193a74f4f67c9cd17520160b5933b3d5effb84db01383746060974ce02",
       "executable": false
     },
     "assets/footage-editor/app/splats.mjs": {
@@ -481,8 +481,8 @@
     },
     "assets/footage-editor/tests/test_cleanup_axial.py": {
       "type": "file",
-      "bytes": 5740,
-      "sha256": "f657f527d642c32b099badb749a6b718379fccc814ad22198c8a8307c068acdf",
+      "bytes": 5758,
+      "sha256": "5dd89471e9dc581f5960655da08f3ea827ec7ea510a010dc430d3a35f1cbb204",
       "executable": false
     },
     "assets/footage-editor/tests/test_cleanup_lower.py": {
@@ -610,8 +610,8 @@
     },
     "assets/footage-editor/tools/augment.py": {
       "type": "file",
-      "bytes": 19048,
-      "sha256": "cc56c4abf3e5b587cd735d5e3cc72969bd7ccb5db9e9ac99c3ba7418b3c967ae",
+      "bytes": 19064,
+      "sha256": "3f88fd122fdfc6954780d924e8ce0f732ddc2ede7d3b6d222530a8b68157f691",
       "executable": false
     },
     "assets/footage-editor/tools/blender_scene.py": {
@@ -634,8 +634,8 @@
     },
     "assets/footage-editor/tools/cleanup_axial.py": {
       "type": "file",
-      "bytes": 2397,
-      "sha256": "a032eb414a52335245c74eebad1814696a5644ef154ae02e0d4f33ca03448a10",
+      "bytes": 2403,
+      "sha256": "20997f91b43468a88e5f10161181c669c8b9ad4abacaed5268ca15b34ef555e9",
       "executable": false
     },
     "assets/footage-editor/tools/cleanup_lower.py": {
@@ -790,8 +790,8 @@
     },
     "assets/footage-editor/tools/soft_body.py": {
       "type": "file",
-      "bytes": 4396,
-      "sha256": "70ef3253e347033d444404640b731a4fcbca89ed813f484a44fe16c2db6a37d2",
+      "bytes": 4402,
+      "sha256": "b68a5dc49396f28832c5746a4e67c7233cec3dec5ff211691d3636333112cc57",
       "executable": false
     },
     "assets/footage-motion": {

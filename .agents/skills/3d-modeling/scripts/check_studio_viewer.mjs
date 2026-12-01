@@ -3,6 +3,7 @@
 // expect.json (optional): {"clips": ["..."], "maps": 4, "morph": 1, "minTriangles": 1000,
 //                          "statusIncludes": "unapproved", "links": ["../comparison.jpg"]}
 // Without it, clips and maps are read from the page and only need to exist.
+// For the synthetic fixture from create_studio_review_fixture.py use assets/studio-graphics-viewer/expect.fixture.json.
 import { createRequire } from "node:module";
 import { writeFileSync } from "node:fs";
 const require = createRequire(process.argv[4] + "/");

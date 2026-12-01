@@ -15,6 +15,15 @@ Typical use (see references/surface-cleanup-and-muscle-definition.md):
     off, sectors = S.cap_step_offsets(base, read_mask, center, apply=apply_mask)
     off2, slices = S.column_oval_offsets(base, tris, column_mask, z_lo, z_hi, half_width)
     cut = S.groove_offsets(co, [(name, side, dict(depth=..., width=...), polyline)])
+    off3, info = S.mirror_offsets(co, faces, tris, left_side_mask, pairs, counts)   # copy the clean side
+    co = S.unfold(co, S.edge_faces(obj.data), pairs, counts, protect=1 - seam_ring, limit=40)
+    co, scale = S.restore_column_width(co, tris, zs, widths_before, column_mask)
+    push = S.feature_push_offsets(base, centre, (0, -0.97, -0.24), 0.006, 0.024, (z0, z1), (z2, z3), gate)
+    fill = S.shelf_blend_offsets(co, tris, normals, (z0, z1), z_top, x_max, (x_full, x_zero))   # ease a top shelf
+    fold = S.underside_end_heights(co, tris, xs, (z_lo, z_hi))          # where to put a crease
+    cut2 = S.crease_line_offsets(co, normals, line, 0.003, 0.012, 0.002, (x0, x1, x2, x3))
+    cleft = S.midline_channel_offsets(co, 0.008, 0.018, (z_a, z_b), (z_c, z_d))
+    keel = S.midline_keel_offsets(co, weight, centre, lower_only=True)
 
 Distances are in the mesh's units (metres for glTF imports).
 """
@@ -373,3 +382,283 @@ def boundary_gap_report(obj, dist=0.001):
             paired += 1
     bm.free()
     return dict(boundary_vertices=len(verts), paired=paired, unpaired=len(verts) - paired)
+
+
+def mirror_offsets(co, faces, tris, weight, pairs, counts, reach=0.015, rounds=2, normal_rounds=12, min_facing=0.3):
+    """Offsets that move weighted vertices onto the X-mirrored surface.
+
+    Use when one side of a symmetric form is clean and the other carries
+    narrow ridges, seams or ripples. Each vertex moves along a heavily blurred
+    normal (so a ridge's own tilted normals do not steer it) to the outermost
+    mirrored surface within `reach`. The offset is blurred only lightly: a
+    ridge cancels only when each vertex lands on the mirrored surface itself,
+    and a strongly blurred offset leaves the kink in place. Rays that miss, or
+    hit a surface facing away by more than `min_facing`, take their neighbours'
+    value instead of leaving a spike. Exclude tight features (eyes, lips,
+    ears) from `weight`; they rarely match their mirror. Returns ((N, 3)
+    offsets, dict(rays, hits, max_mm)).
+    """
+    from mathutils import Vector
+    mirrored = co * np.array([-1.0, 1.0, 1.0])
+    bvh = BVHTree.FromPolygons([tuple(v) for v in mirrored], [tuple(t) for t in tris], all_triangles=True)
+    n = vertex_normals(co, faces)
+    for _ in range(normal_rounds):
+        n = 0.5 * n + 0.5 * np.stack([np.bincount(pairs[:, 0], n[pairs[:, 1], a], minlength=len(co))
+                                      for a in range(3)], 1) / counts[:, None]
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    off = np.zeros(len(co)); ok = np.zeros(len(co))
+    for i in np.where(weight > 1e-3)[0]:
+        d = Vector(n[i])
+        hit, hn, _, dist = bvh.ray_cast(Vector(co[i]) + d * reach, -d, 2 * reach)
+        if hit is not None and abs(hn.dot(d)) > min_facing:
+            off[i] = reach - dist; ok[i] = 1.0
+    w_ok = ok * weight
+    num = blur(off * w_ok, pairs, counts, rounds); den = blur(w_ok, pairs, counts, rounds)
+    fill = np.where(den > 1e-4, num / np.maximum(den, 1e-4), 0.0)
+    return fill[:, None] * n * weight[:, None], dict(rays=int((weight > 1e-3).sum()), hits=int(ok.sum()),
+                                                     max_mm=round(float(np.abs(fill * weight).max()) * 1000, 2))
+
+
+def unfold(co, ef, pairs, counts, protect, limit=100.0, rounds=6, rings=2, iterations=20, lam=0.5):
+    """Relax (in all directions) around edges whose dihedral angle exceeds `limit` degrees.
+
+    Normal-only smoothing cannot untwist a fold. Use a low `limit` (about 40)
+    on a sparse seam ring, where slivers fold sharply but stay small, and keep
+    `protect` = 1 everywhere else. Relaxing shrinks the region slightly; restore
+    widths afterwards with `restore_column_width`.
+    """
+    for _ in range(rounds):
+        bad = (crease_degrees(co, ef) > limit).astype(float) * (1 - protect)
+        if bad.sum() == 0:
+            break
+        for _ in range(rings):
+            bad = np.maximum(bad, (np.bincount(pairs[:, 0], bad[pairs[:, 1]], minlength=len(co)) > 0) * (1 - protect))
+        co = relax(co, pairs, counts, bad, iterations=iterations, lam=lam)
+    return co
+
+
+def widest_sections(co, tris, zs, y_range=(-0.05, 0.04, 0.005), cap=None, reach=0.5):
+    """Widest left-right ray section through a column at each height.
+
+    A column's front-to-back centre drifts with height (a neck leans forward),
+    so one fixed plane under-reads it. Scan planes y over `y_range` (from, to,
+    step) and keep the widest hit. `cap` drops sections wider than a column can
+    be (a jaw or shoulder caught by the ray). Returns [(z, width, centre x)].
+    """
+    from mathutils import Vector
+    bvh = BVHTree.FromPolygons([tuple(v) for v in co], [tuple(t) for t in tris], all_triangles=True)
+    out = []
+    for z in zs:
+        best = (0.0, 0.0)
+        for y in np.arange(y_range[0], y_range[1] + 1e-9, y_range[2]):
+            l = bvh.ray_cast(Vector((reach, y, z)), Vector((-1, 0, 0)), 2 * reach)[0]
+            r = bvh.ray_cast(Vector((-reach, y, z)), Vector((1, 0, 0)), 2 * reach)[0]
+            if l and r and l.x - r.x > best[0] and (cap is None or l.x - r.x < cap):
+                best = (l.x - r.x, (l.x + r.x) / 2)
+        out.append((float(z), best[0], best[1]))
+    return out
+
+
+def restore_column_width(co, tris, zs, target_widths, weight, max_step=1.06, passes=4, **section_kw):
+    """Scale a column's x about the midline, height by height, back to `target_widths`.
+
+    Mirroring, relaxing and smoothing all narrow a column by a few millimetres.
+    Measure the widths before those passes (`widest_sections`), then call this.
+    Each pass clamps the ratio to `max_step` and averages it over neighbouring
+    heights, so it never adds a step; several passes are needed because a
+    blurred `weight` under-applies each one. Only widens. Returns (co, total
+    scale applied at the most-scaled height).
+    """
+    co = co.copy(); total = np.ones(len(zs))
+    for _ in range(passes):
+        now = np.array([w for _, w, _ in widest_sections(co, tris, zs, **section_kw)])
+        ratio = np.clip(np.where(now > 0, target_widths / np.maximum(now, 1e-9), 1.0), 1.0, max_step)
+        ratio = np.convolve(np.pad(ratio, 1, mode="edge"), np.ones(3) / 3, mode="valid")
+        co[:, 0] *= 1 + (np.interp(co[:, 2], zs, ratio) - 1) * weight
+        total *= ratio
+    return co, float(total.max())
+
+
+def feature_push_offsets(co, centre, direction, amount, half_width, z_ramp, z_fade, gate=None, flatness=4):
+    """A smooth, broad push of one feature (for example more chin projection).
+
+    `direction` is a unit vector (a chin goes forward and slightly down).
+    The push peaks between `z_ramp[1]` and `z_fade[0]`, ramps in from
+    `z_ramp[0]` and fades to zero at `z_fade[1]`; end the fade before the next
+    feature (the lower lip). Across x it falls off as exp(-(dx/half_width)^flatness):
+    a flatness of 4 gives a broad front, while 2 (Gaussian) gives a point.
+    `gate` (0..1 per vertex) keeps it off surfaces behind the feature, such
+    as the throat. The same offset is added to every shape key.
+    """
+    z = co[:, 2]
+    f = smoothstep(z_ramp[0], z_ramp[1], z) * (1 - smoothstep(z_fade[0], z_fade[1], z))
+    f = f * np.exp(-(np.abs(co[:, 0] - centre[0]) / half_width) ** flatness)
+    if gate is not None:
+        f = f * gate
+    return amount * f[:, None] * np.asarray(direction, dtype=float)[None, :]
+
+
+# --- profile reshaping: shelf blend, crease line, midline channel and keel ---
+# Captured from a lower-rear pass (blend a steep top shelf into the form above it,
+# cut a fold where an underside meets the next form, deepen a midline cleft)
+# and a forehead pass (remove a narrow midline keel). Heightfield operators
+# assume a surface seen along one axis: `facing=+1` casts rays from +y toward
+# -y (a back surface in glTF imports), `facing=-1` from -y (a front surface).
+
+def view_heightfield(co, tris, xs, zs, facing=1, reach=2.0):
+    """y of the first surface hit by rays along -facing*y on an (x, z) grid; NaN on a miss."""
+    from mathutils import Vector
+    bvh = BVHTree.FromPolygons([tuple(v) for v in co], [tuple(t) for t in tris], all_triangles=True)
+    out = np.full((len(xs), len(zs)), np.nan)
+    for i, x in enumerate(xs):
+        for j, z in enumerate(zs):
+            h = bvh.ray_cast(Vector((float(x), facing * reach / 2, float(z))), Vector((0, -facing, 0)), reach)[0]
+            if h is not None:
+                out[i, j] = h.y
+    return out
+
+
+def grid_lookup(field, xs, zs, px, pz):
+    """Bilinear lookup of a regular (x, z) grid at points; NaN cells read as 0."""
+    f = np.nan_to_num(field)
+    fx = np.clip((px - xs[0]) / (xs[1] - xs[0]), 0, len(xs) - 1.001)
+    fz = np.clip((pz - zs[0]) / (zs[1] - zs[0]), 0, len(zs) - 1.001)
+    i, j = fx.astype(int), fz.astype(int)
+    a, b = fx - i, fz - j
+    return (f[i, j] * (1 - a) * (1 - b) + f[i + 1, j] * a * (1 - b)
+            + f[i, j + 1] * (1 - a) * b + f[i + 1, j + 1] * a * b)
+
+
+def shelf_blend_offsets(co, tris, normals, z_peak, z_top, x_max, x_fade, strength=0.6,
+                        facing=1, step=0.005, on_surface=0.003):
+    """Ease an abrupt shelf between a bulging form and the surface above it (fill only).
+
+    In each vertical column of the surface seen along y, a cubic Hermite runs
+    from the form's peak (searched in z_peak, slope 0 there) up to z_top (with
+    the slope measured there). Where the surface lies inside that curve, it is
+    moved out toward it by `strength` (0..1) along facing*y. Only vertices on
+    the visible surface whose normals face the viewer move; columns fade out
+    between x_fade = (full, zero) in |x|. Returns (N, 3) offsets.
+    """
+    xs = np.arange(-x_max, x_max + 1e-9, step)
+    zs = np.arange(z_peak[0], z_top + step + 1e-9, step)
+    hf = view_heightfield(co, tris, xs, zs, facing) * facing     # depth toward the viewer
+    fill = np.zeros_like(hf)
+    jt = int(round((z_top - zs[0]) / step))
+    for i in range(len(xs)):
+        col = hf[i]
+        win = (zs >= z_peak[0]) & (zs <= z_peak[1]) & ~np.isnan(col)
+        if not win.any() or np.isnan(col[jt]) or np.isnan(col[jt - 1]):
+            continue
+        jp = np.where(win)[0][np.nanargmax(col[win])]
+        y0, y1, span = col[jp], col[jt], zs[jt] - zs[jp]
+        m1 = (col[jt] - col[jt - 1]) / step * span
+        t = np.clip((zs - zs[jp]) / span, 0, 1)
+        h = y0 * (2 * t**3 - 3 * t**2 + 1) + y1 * (-2 * t**3 + 3 * t**2) + m1 * (t**3 - t**2)
+        live = (zs > zs[jp]) & (zs < zs[jt]) & ~np.isnan(col)
+        fill[i, live] = np.maximum(0, h[live] - col[live])
+    px, pz = co[:, 0], co[:, 2]
+    surf = grid_lookup(hf, xs, zs, px, pz)
+    facing_n = normals[:, 1] * facing
+    w = ((np.abs(px) <= x_max) & (pz > z_peak[0]) & (pz < z_top)
+         & (co[:, 1] * facing > surf - on_surface) & (facing_n > 0.15)).astype(float)
+    w *= smoothstep(x_fade[1], x_fade[0], np.abs(px)) * smoothstep(0.15, 0.45, facing_n)
+    off = np.zeros_like(co)
+    off[:, 1] = facing * strength * grid_lookup(fill, xs, zs, px, pz) * w
+    return off
+
+
+def underside_end_heights(co, tris, xs, z_range, facing=1, steep=0.8, flat=0.5, step=0.0025):
+    """For each x, the z where a form's underside meets the surface below it.
+
+    Walks down each column from the form's peak: once the depth slope
+    d(depth)/dz has exceeded `steep` (the underside), the first height where
+    it falls below `flat` is the fold. Returns [(x, z or NaN)]. Place a crease
+    here, not partway up the underside: a crease cut into the sloped underside
+    shades as jagged wedges on a coarse mesh.
+    """
+    zs = np.arange(z_range[0], z_range[1] + 1e-9, step)
+    hf = view_heightfield(co, tris, xs, zs, facing) * facing
+    out = []
+    for x, col in zip(xs, hf):
+        d = np.gradient(col, step)
+        if np.all(np.isnan(col)):
+            out.append((float(x), float("nan"))); continue
+        i = int(np.nanargmax(col)); seen = False; z = float("nan")
+        while i > 0:
+            i -= 1
+            if np.isnan(d[i]):
+                break
+            if d[i] > steep:
+                seen = True
+            elif seen and d[i] < flat:
+                z = float(zs[i]); break
+        out.append((float(x), z))
+    return out
+
+
+def crease_line_offsets(co, normals, line, depth, width, rise, x_fade, facing=1, mirror=True):
+    """A fold along z = line(x): a crease cut along the normal, with a rounded lip
+    above it (the overhanging form) and nothing below.
+
+    `line` is [(x, z), ...] with x increasing (one side; mirrored in |x| when
+    `mirror`). x_fade = (inner start, inner full, outer full, outer end). Keep
+    `width` at least about the mesh's edge length; the crisp edge belongs in a
+    baked groove line run along the same path.
+    """
+    lx, lz = np.array(line).T
+    ax = np.abs(co[:, 0]) if mirror else co[:, 0]
+    s = co[:, 2] - np.interp(ax, lx, lz)
+    a, b, c, d = x_fade
+    lat = smoothstep(a, b, ax) * smoothstep(d, c, ax)
+    vis = smoothstep(0.1, 0.4, normals[:, 1] * facing)
+    prof = -depth * np.exp(-(s / width) ** 2) + rise * np.exp(-((s - 1.8 * width) / (1.1 * width)) ** 2) * (s > 0)
+    return (prof * lat * vis)[:, None] * normals
+
+
+def midline_channel_offsets(co, depth, half_width, z_full, z_end, facing=1):
+    """Deepen a channel along x = 0 (for example a midline channel between two rounded forms): push into the
+    form along -facing*y, flat-bottomed across x, full between z_full and
+    fading to zero at z_end = (bottom, top)."""
+    across = np.clip(1 - (np.abs(co[:, 0]) / half_width) ** 2, 0, 1) ** 2
+    along = smoothstep(z_end[0], z_full[0], co[:, 2]) * smoothstep(z_end[1], z_full[1], co[:, 2])
+    off = np.zeros_like(co)
+    off[:, 1] = -facing * depth * across * along * (co[:, 1] * facing > 0)
+    return off
+
+
+def midline_keel_offsets(co, weight, centre, x_fit=(0.012, 0.035), x_blend=(0.004, 0.016), bin_deg=2.0,
+                         window_deg=4.0, max_move=0.002, quartic=True, lower_only=False):
+    """Remove a narrow ridge (keel) or groove along the x = 0 midline of a round form.
+
+    In polar coordinates about an axis along x through `centre`, each angle
+    bin fits the radius just off the midline (|x| in x_fit) with an even curve
+    r = a + b x^2 (+ c x^4) + d dtheta and moves the band nearer than x_fit
+    radially onto it. With lower_only a ridge is cut but nothing is raised (a
+    raising fit can put a bump on a flatter crown). Run one pass only: a second
+    fit reads the blended band back in and drifts.
+    """
+    rel = co - centre
+    r = np.hypot(rel[:, 1], rel[:, 2])
+    th = np.degrees(np.arctan2(rel[:, 2], rel[:, 1]))
+    ax = np.abs(co[:, 0])
+    blend = smoothstep(x_blend[1], x_blend[0], ax) * weight
+    fit_pts = (ax >= x_fit[0]) & (ax <= x_fit[1])
+    off = np.zeros(len(co))
+    todo = blend > 1e-3
+    if not todo.any():
+        return np.zeros_like(co)
+    for t0 in np.arange(th[todo].min(), th[todo].max() + bin_deg, bin_deg):
+        here = todo & (np.abs(th - t0) <= bin_deg / 2)
+        src = fit_pts & (np.abs(th - t0) <= window_deg)
+        if not here.any() or src.sum() < 8:
+            continue
+        x2 = ax[src] ** 2
+        A = np.stack([np.ones(src.sum()), x2, x2 * x2 * quartic, th[src] - t0], axis=1)
+        coef = np.linalg.lstsq(A, r[src], rcond=None)[0]
+        x2h = ax[here] ** 2
+        target = coef[0] + coef[1] * x2h + coef[2] * x2h * x2h + coef[3] * (th[here] - t0)
+        off[here] = np.clip(target - r[here], -max_move, 0.0 if lower_only else max_move)
+    radial = np.zeros_like(co)
+    radial[:, 1] = rel[:, 1] / np.maximum(r, 1e-9); radial[:, 2] = rel[:, 2] / np.maximum(r, 1e-9)
+    return (off * blend)[:, None] * radial

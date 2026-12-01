@@ -8,8 +8,8 @@
 // [natural frequency in Hz, damping ratio, softness]. Rigid parts are absent.
 const SOFT=[2.6,.2,1], FLESH=[3.2,.28,.7], LIMB=[4.5,.35,.4];
 export const MATERIALS={
-  chest:SOFT,"left-breast":SOFT,"right-breast":SOFT,
-  buttocks:SOFT,"left-buttock":SOFT,"right-buttock":SOFT,
+  chest:SOFT,"left-chest":SOFT,"right-chest":SOFT,
+  "lower-rear":SOFT,"left-lower-rear":SOFT,"right-lower-rear":SOFT,
   hips:FLESH,"left-hip":FLESH,"right-hip":FLESH,torso:FLESH,
   "left-calf":[4,.3,.55],"right-calf":[4,.3,.55],
   "left-arm":LIMB,"right-arm":LIMB,"left-leg":LIMB,"right-leg":LIMB,

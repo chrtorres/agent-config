@@ -37,6 +37,41 @@ Values generalized: user and home paths, project and version names, the characte
 - *Asking how to free resources, and clearing swap mid-build* → identified the build itself as the memory hog. Advised clearing swap only between jobs. Added caps, stage logging and `quality = 1` → peak fell from 12.4 to 5.8 GB → an uncapped test before the fix took the editor down; caps are now mandatory.
 - *"move this version forward for refinement"* → the next version was seeded from the current sources with a brief listing the leftovers. Accepted as a base, not a final approval.
 
+## Second capture: one-sided repairs and a feature push
+
+The user said "update /3d-modeling with relevant files" after the next refinement version. That version fixed the leftovers listed above and added chin projection on request.
+
+| Source item | Disposition |
+|---|---|
+| Mirror-from-clean-side, seam-ring unfold, width restore, widest-section measure, chin push (project `cleanup.refine` and geometry helpers) | **Generalized** into `surface_ops.mirror_offsets`, `unfold`, `restore_column_width`, `widest_sections` and `feature_push_offsets`. Project masks, heights and vertex groups were removed, and positions became parameters. |
+| Cached two-stage clay preview script | **Documented** as the "Fast preview loop" pattern. Not bundled: it imports one character's build modules. `render_clay_views.py` already covers the rendering. |
+| Project renders, GLB, previews and build report | **Excluded** (user project data). The synthetic demo gained a one-sided ridge, a narrowed column and a feature push instead. |
+
+Feedback → change → evidence → limit:
+- *Version brief: temple line, jaw seam, neck crease and nape, fold count* → mirroring from the clean side, crease fairing, seam-ring unfold and width restore → in the project, the clay views were clean on the left, the ring went from 112° to 28°, the neck stayed at 8.8–8.9 cm and the finished surface had 29 folds → a faint forehead midline line and a trace of the jaw seam remain.
+- *"the chin is almost non existant. let's give a little more chin"* → a 6 mm forward and 2.5 mm down push. A Gaussian falloff came out pointed and was changed to a flat-topped one → front and profile clay views → the size of the push awaits the user's eye.
+- An earlier note that mirroring one temple produced a spike is **superseded**. The spike came from raw normals and closest-point snapping; the blurred-normal, light-blur method replaces it.
+
+Validation for the second capture: the extended demo passed all 13 checks, run under a 4 GB cap from a scratch directory. `tests/test_surface_cleanup_tools.py` was re-run after the edits.
+
+## Third capture: profile reshaping (shelf, fold, cleft) and the midline keel
+
+The user said "update /3d-modeling with the new workflows it can extend" after a lower-rear revision and the forehead-keel revision before it. Routing: the work reuses this reference's pipeline (per-key offsets, cached preview loop, clay review, groove lines). On the weighted comparison it scored 0.75 · 0.75 · 1.0 · 0.75 · 0.75 = **80 %** against this workflow, above 75 %, so it **extends** this reference as section 2c. No new skill was created.
+
+| Source item | Disposition |
+|---|---|
+| Project shelf blend, fold, cleft and keel operators | **Generalized** into `surface_ops.view_heightfield`, `grid_lookup`, `shelf_blend_offsets`, `underside_end_heights`, `crease_line_offsets`, `midline_channel_offsets` and `midline_keel_offsets`. Heights, widths and the fold line became parameters, and the view side became `facing`. |
+| The probe that located the fold (slope walk down each column) | **Generalized** into `underside_end_heights`. |
+| Lower-rear preview script with close-up shots | **Documented** in section 2c and the fast preview loop. Not bundled: it imports one character's build modules. |
+| Character meshes, renders, build reports | **Excluded** (user project data). `scripts/profile_reshape_demo.py` builds synthetic surfaces instead. |
+
+Feedback → change → evidence → limit:
+- *"let's work on the lower rear"* (paraphrased). The user then picked "blend the top shelf" and "define the fold and cleft", and kept the spring motion unchanged → Hermite shelf fill at strength 0.6, a crease at the measured underside end with a groove line, and an 8 mm cleft with a groove line → in the project, the steepest top slope went from 53.5° to 47.6°, with 0 new folds in that region and 0 edges past 100° → the revision awaits the user's visual review.
+- Observed failure: the first crease sat partway up the underside, about 3 cm above the measured end, and shaded as jagged wedges on a 13 mm mesh. It was moved to the measured line and widened to 12 mm.
+- Observed failure: a preview subdivision at default quality was killed by the memory watchdog under a 9 GB cap. Quality 1 fixed it, and this is now in the memory guide.
+
+Validation for the third capture: `profile_reshape_demo.py` passed 11 of 11 checks from an isolated copy under a 4 GB cap. The existing tests were re-run after the edits.
+
 ## Validation for this capture
 
 Run from an isolated sandbox outside the skill: the synthetic demo passed all 7 checks; the studio viewer fixture passed 38 of 38 browser checks; `tests/test_surface_cleanup_tools.py` passed 8 of 8; the full skill test suite and bundle index were re-run after the edits. The commands and outputs are kept with the sandbox evidence, not in this skill.

@@ -13,8 +13,8 @@ export function validFit(model) {
 }
 
 function carrierIds(key) {
-  if(["torso","chest","left-breast","right-breast"].includes(key))return [11,12,23,24];
-  if(["hips","left-hip","right-hip","buttocks","left-buttock","right-buttock"].includes(key))return [23,24];
+  if(["torso","chest","left-chest","right-chest"].includes(key))return [11,12,23,24];
+  if(["hips","left-hip","right-hip","lower-rear","left-lower-rear","right-lower-rear"].includes(key))return [23,24];
   if(key==="shoulders")return [11,12];
   if(key==="head"||/eye|brow|nose|mouth|chin/.test(key))return [0,7,8];
   const side=key.startsWith("right-")?1:0;

@@ -97,6 +97,23 @@ class SurfaceCleanupDemo(unittest.TestCase):
             failed = [name for name, ok in report["checks"].items() if not ok]
             self.assertEqual(failed, [], report)
             self.assertEqual(report["open_edges_after_weld"], 0)
+            for name in ("one-sided ridge found and cut by at least 70 % by mirroring", "column width restored within 1.5 mm",
+                         "feature push reaches its amount at the centre"):
+                self.assertIn(name, report["checks"])
+
+
+    def test_profile_reshapers_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            job = ["blender", "-b", "--python-exit-code", "1", "--python", str(SCRIPTS / "profile_reshape_demo.py"), "--", tmp]
+            if shutil.which("systemd-run"):
+                job = [sys.executable, str(SCRIPTS / "run_capped.py"), "--memory", "4G", "--wait", "--workdir", tmp,
+                       "--log", str(Path(tmp, "demo.log")), "--"] + job
+            subprocess.run(job, capture_output=True, text=True, timeout=600)
+            report = json.loads(Path(tmp, "report.json").read_text())
+            failed = [name for name, ok in report["checks"].items() if not ok]
+            self.assertEqual(failed, [], report)
+            self.assertEqual(len(report["checks"]), 11)
+            self.assertLess(report["shelf_steepest_deg_after"], report["shelf_steepest_deg_before"])
 
 
 if __name__ == "__main__":

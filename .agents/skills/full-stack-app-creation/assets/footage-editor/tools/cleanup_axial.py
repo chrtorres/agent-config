@@ -3,8 +3,8 @@
 from math import hypot, isfinite
 
 
-THORAX = ("shoulders", "chest", "left-breast", "right-breast")
-PELVIS = ("hips", "left-hip", "right-hip", "buttocks", "left-buttock", "right-buttock")
+THORAX = ("shoulders", "chest", "left-chest", "right-chest")
+PELVIS = ("hips", "left-hip", "right-hip", "lower-rear", "left-lower-rear", "right-lower-rear")
 FACE = ("left-eye", "right-eye", "left-brow", "right-brow", "nose", "mouth", "chin")
 
 

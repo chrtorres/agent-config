@@ -12,7 +12,11 @@ The figure (all synthetic, metres):
   (the "hair-cap ridge" case);
 * a neck cylinder whose +x side has collapsed to the midline
   (the "lopsided neck" case);
-* a limb cylinder that receives one hard-edged muscle groove.
+* a narrow 3.5 mm ridge on the +x side of the lower head only (the
+  "line on one temple" case), repaired by copying the clean -x side;
+* the rebuilt neck narrowed by relaxing, then restored to its width;
+* a limb cylinder that receives one hard-edged muscle groove and one
+  broad feature push (the "more chin" case).
 Exit status is non-zero when any acceptance check fails.
 """
 import json
@@ -87,6 +91,13 @@ co[shell] += (d[shell] / r[shell, None]) * CAP_STEP
 neck = (np.abs(co[:, 0]) < 0.06) & (co[:, 2] >= NECK["z_lo"] - 1e-6) & (co[:, 2] <= NECK["z_hi"] + 1e-6) & ~on_head
 co[neck & (co[:, 0] > 0.005), 0] = 0.005
 co[neck, 0] -= 0.008
+# Defect 4: a narrow ridge on the +x side of the lower head, below the cap.
+RIDGE_EL, RIDGE_H = -22.5, 0.0035
+d = co - HEAD_C; r = np.linalg.norm(d, axis=1)
+el = np.degrees(np.arcsin(np.clip(d[:, 2] / np.maximum(r, 1e-9), -1, 1)))
+on_head = np.abs(r - HEAD_R) < 1e-4
+bump = on_head * np.exp(-((el - RIDGE_EL) / 4.0) ** 2) * S.smoothstep(0.02, 0.05, co[:, 0])
+co += (d / np.maximum(r, 1e-9)[:, None]) * (RIDGE_H * bump)[:, None]
 mesh.vertices.foreach_set("co", co.ravel()); mesh.update()
 
 report = {"gaps_before": S.boundary_gap_report(obj)}
@@ -125,6 +136,31 @@ neck_off, _ = S.column_oval_offsets(co, tris, column * band * (1 - head_mask), N
 co = co + neck_off
 report["neck_after"] = S.section_extents(co, tris, zs)
 
+
+def side_gap_mm(points):
+    """Largest left-right mismatch (+x extent minus -x extent) across the lower head."""
+    got = S.section_extents(points, tris, np.arange(HEAD_C[2] - 0.06, HEAD_C[2] - 0.02, 0.002))
+    return max(abs(l + r) for _, l, r in got if l is not None and r is not None) * 1000
+
+
+report["side_gap_mm_before"] = round(side_gap_mm(co), 2)
+dist = np.linalg.norm(co - HEAD_C, axis=1)
+side = S.smoothstep(0.004, 0.02, co[:, 0]) * (np.abs(dist - HEAD_R) < 0.02) * (co[:, 2] < HEAD_C[2] - 0.01) * (co[:, 2] > NECK["z_hi"] - 0.01)
+# The demo head is coarse (7.5 degrees per ring), so the offset blur stays at one round.
+mir, info = S.mirror_offsets(co, faces, tris, S.blur(side.astype(float), pairs, counts, 2), pairs, counts, rounds=1)
+co = co + mir
+report.update(mirror=info, side_gap_mm_after=round(side_gap_mm(co), 2))
+
+column_w = column * band * (1 - head_mask)
+width_zs = np.arange(NECK["z_lo"] + 0.03, NECK["z_hi"] - 0.0399, 0.005)   # away from the ends, which relax shrinks hardest
+widths = np.array([w for _, w, _ in S.widest_sections(co, tris, width_zs, y_range=(-0.02, 0.02, 0.005))])
+narrowed = S.relax(co, pairs, counts, column_w, iterations=30, lam=0.4)
+narrow_w = np.array([w for _, w, _ in S.widest_sections(narrowed, tris, width_zs, y_range=(-0.02, 0.02, 0.005))])
+co, _ = S.restore_column_width(narrowed, tris, width_zs, widths, column_w, y_range=(-0.02, 0.02, 0.005))
+restored_w = np.array([w for _, w, _ in S.widest_sections(co, tris, width_zs, y_range=(-0.02, 0.02, 0.005))])
+report.update(neck_width_mm=[round(float(v) * 1000, 2) for v in widths], narrowed_mm=[round(float(v) * 1000, 2) for v in narrow_w],
+              restored_mm=[round(float(v) * 1000, 2) for v in restored_w])
+
 line = np.array([[LIMB["x"] - LIMB["r"], 0.0, z] for z in np.linspace(LIMB["z_lo"] + 0.05, LIMB["z_hi"] - 0.05, 9)])
 placed = [("test groove", "L", dict(depth=0.0018, width=0.0045), S.densify(S.smooth_polyline(line)))]
 cut = S.groove_offsets(co, placed)
@@ -132,6 +168,15 @@ mid = np.argmin(np.linalg.norm(co - np.array([LIMB["x"] - LIMB["r"], 0.0, 1.1]),
 far = np.argmin(np.linalg.norm(co - np.array([LIMB["x"] + LIMB["r"], 0.0, 1.1]), axis=1))
 report.update(groove_centre_mm=round(float(cut[mid]) * 1000, 3), groove_far_mm=round(float(cut[far]) * 1000, 3))
 co = co + cut[:, None] * S.vertex_normals(co, faces)
+front = np.array([LIMB["x"], -LIMB["r"], 1.1])
+gate = S.smoothstep(0.0, -0.02, co[:, 1])                           # front half of the limb only
+push = S.feature_push_offsets(co - np.array([LIMB["x"], 0, 0]), (0, 0, 0), (0, -1, 0), 0.006, 0.02,
+                              (1.06, 1.09), (1.11, 1.14), gate=gate)
+peak_i = np.argmin(np.linalg.norm(co - front, axis=1))
+report.update(push_peak_mm=round(float(np.linalg.norm(push[peak_i])) * 1000, 2),
+              push_far_mm=round(float(np.abs(push[far]).max()) * 1000, 3),
+              push_below_mm=round(float(np.abs(push[co[:, 2] < 1.05]).max()) * 1000, 3))
+co = co + push
 mesh.vertices.foreach_set("co", co.ravel()); mesh.update()
 
 after = {z: (l, r) for z, l, r in report["neck_after"]}
@@ -143,6 +188,12 @@ checks = {
     "neck half-width within 4 mm of 45 mm": all(abs((l - r) / 2 - 0.045) < 0.004 for l, r in after.values()),
     "groove cuts about 1.8 mm at its centre": -0.0022 < cut[mid] < -0.0012,
     "groove leaves the far side untouched": abs(cut[far]) < 1e-9,
+    "one-sided ridge found and cut by at least 70 % by mirroring": report["side_gap_mm_before"] > 2.5 and report["side_gap_mm_after"] < 0.3 * report["side_gap_mm_before"],
+    "mirror rays mostly hit": info["hits"] >= 0.95 * info["rays"],
+    "relax narrowed the column (the test is real)": min(n - w for n, w in zip(narrow_w, widths)) < -0.001,
+    "column width restored within 1.5 mm": all(abs(a - b) < 0.0015 for a, b in zip(restored_w, widths)),
+    "feature push reaches its amount at the centre": abs(report["push_peak_mm"] - 6.0) < 0.3,
+    "feature push stays off the back and below its ramp": report["push_far_mm"] < 1e-6 and report["push_below_mm"] < 1e-6,
 }
 checks = {k: bool(v) for k, v in checks.items()}
 report["checks"] = checks

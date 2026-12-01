@@ -23,7 +23,48 @@ Compute each offset once from the Basis and add the same offset to every shape k
 4. **Symmetrise and smooth.** Use normal-only Taubin smoothing (`smooth_normal`), which removes bumps without shrinking limbs. Pull each side halfway toward the other along the normal. Keep tight features (eyes, lips, fingers, nipples) out of every mask.
 5. **Remove narrow creases and folds**: find them by dihedral angle (`crease_degrees`), fair them harder, then relax any edge folded past 100°.
 
-Do not chase the last faint line by widening masks. In the originating run, lowering the angle threshold around the cap zone flattened the eyes and brows, and mirroring one temple onto the other produced a spike. Both were backed out, and the residual line was reported as a known limit.
+Do not chase the last faint line by widening masks or lowering the crease threshold near the features. In the originating run, that flattened the eyes and brows. When one side is clean and the other is not, copy the clean side instead (section 2a).
+
+## 2a. Copy a clean side, unfold seam rings, restore widths
+
+Use this pass for leftovers that survive section 2 on one side only. Examples are a temple line where a shell edge sat, a diagonal crease along the edge of a stitched face patch, ripples on a rebuilt column, and notches where a rebuilt column meets the next patch. Run it as a separate stage after the main cleanup. Then you can cache the stage-1 mesh and iterate on this pass alone (see "Fast preview loop" below).
+
+1. **Mirror from the clean side** (`mirror_offsets`). Each vertex on the damaged side moves along a heavily blurred normal to the outermost X-mirrored surface within `reach`. Three details make the difference between removing a ridge and adding a spike, which happened with a first attempt that used raw normals and plain closest-point snapping:
+   - Use **blurred normals**. The ridge's own normals are tilted and steer the ray off course.
+   - Keep the **offset blur light**, 1–2 rounds and fewer rings than the ridge is wide. A smooth offset added to a kinked surface leaves the kink.
+   - Fill misses and **wrong-facing hits** from neighbours, weighted by validity, never with zero.
+
+   Fade the weight to zero at the midline and exclude the eyes (a sphere of about 1.5–2.5 eye radii), the nose, the mouth and the ears. Report rays and hits; expect over 95 % hits.
+2. **Fair what is left** on both sides: crease detection at a lower threshold (about 8–20°) with MLS projection and normal-only smoothing, limited to the head and neck and still excluding the features.
+3. **Unfold sparse seam rings** (`unfold` with `limit` about 40°, `protect` = 1 outside the ring). A ring of long edges where a rebuilt column meets the next patch can hold slivers folded past 100°. They show as short notches, and normal-only smoothing cannot fix them. In the capture run the ring peaked at 112° and fell to 28°.
+4. **Restore widths** (`restore_column_width`). Mirroring, relaxing and unfolding each narrow a column by a few millimetres. Measure the widths with `widest_sections` before the pass and scale back to them afterwards. Scan several y planes, because a neck leans forward, so one plane under-reads it. Clamp each pass (about 6 %), average the ratio over neighbouring heights so no step appears, and run several passes, because a blurred weight under-applies each one. Finish with a short normal-only smooth over the column.
+5. **Count folds on the finished surface.** A fold count taken partway through the pipeline can be much higher than what ships. In the capture run it was 649 mid-pipeline and 29 on the finished surface. Report the final count for each shape key, plus edges over 100°.
+
+## 2b. Reshape one feature on request
+
+When the user asks for a feature change, such as "give a little more chin", use `feature_push_offsets`:
+- Push along a fixed direction (a chin goes forward and slightly down).
+- Ramp in from below and fade out before the next feature. For a chin, the push should be zero at the lower lip.
+- Use a flat-topped falloff across x (`flatness=4`). A Gaussian (`flatness=2`) gives a pointed chin from the front. That happened in the capture run and was corrected.
+- Gate the push to the front surface, so the throat stays put.
+
+Measure the starting gap first. In the capture run, the chin sat 16 mm behind the lower lip and was pushed 6 mm forward and 2.5 mm down. Add the same offset to every shape key. Check the result from the front as well as in profile, and ask the user to judge the size.
+
+## 2c. Reshape a soft form's profile: shelf, fold, cleft and midline keel
+
+Use these when a rounded form (a calf, a shoulder or a chest) reads as "a ball stuck on", lacks a defined fold, or carries a narrow line down its midline. All four work on a surface seen along one axis (`facing=+1` for a back surface, `-1` for a front surface). As with every edit here, compute the offsets on each shape key's own coordinates.
+
+1. **Measure the profile first.** Sample `view_heightfield` on an (x, z) grid and read each column's slope. The shelf is the steepest part between the form's peak and the surface above it. In the capture run it was 50–55° at 6–12 cm off the midline. Also measure the mesh's median edge length in the region: it sets the smallest geometric feature that will shade cleanly (13 mm in the capture run).
+2. **Blend the top shelf** with `shelf_blend_offsets`. In each column, a cubic Hermite runs from the peak (slope 0) to `z_top` (with the slope measured there), and the surface is filled toward it by `strength`. It only fills, never cuts. Fade the outer columns so the sides keep their shape, then run a short normal-only smooth over the filled band. Strength 0.6 took the steepest slope from 53.5° to 47.6° and read as one curve in side clay. Ask the user before going further, because filling adds volume.
+3. **Find the fold, then cut it.** `underside_end_heights` walks down each column from the peak and returns the height where the underside's steep slope flattens onto the surface below. Put the crease there. The first attempt in the capture run placed it 3–4 cm higher, partway up the underside, and it shaded as jagged wedges. `crease_line_offsets` cuts a crease along the normal with a rounded lip above it and leaves the surface below untouched. Keep its width at or above the edge length (12 mm on a 13 mm mesh). The crisp edge comes from a groove line along the same path, baked from the subdivided copy (section 3).
+4. **Deepen a cleft** with `midline_channel_offsets`: a flat-bottomed push into the form, full over one height range and fading to zero at both ends. Extend the top end a little to lengthen it, and add a midline groove line for the crisp edge.
+5. **Remove a midline keel** with `midline_keel_offsets` on a round form such as a forehead. It fits the curve just off the midline and lowers the narrow band onto it, with `lower_only=True`. A fit that could also raise points put a bump on a flatter crown. Run one pass only: a second fit reads the blended band back in and drifts.
+
+Preview each step with the fast loop below at the shipped key, using the close-up shots: side, back close, three-quarter, and a low view under the fold. Report the slope before and after, the maximum fill, the cleft and crease depths, and the fold and edge counts. The synthetic check is `scripts/profile_reshape_demo.py` (11 checks).
+
+## Fast preview loop
+
+Split the cleanup into `stage1` (the accepted surface) and `refine` (the new fixes). Run stage 1 once and save the result as a `.blend`. After that, each preview loads the cache, runs only `refine`, prints the folds and column widths, and renders Workbench clay views (left, right, front, nape, neck-to-shoulder). That takes about 40 seconds, against about 2.5 minutes for the full cleanup. Run the full build only after the clay views pass. If the preview adds a subdivision modifier for smoother clay, set its `quality = 1` as well. At the default quality, even level 1 on a body mesh was killed by the memory watchdog under a 9 GB cap. With quality 1 the same preview peaked under 0.5 GB.
 
 ## 3. Cut hard muscle lines
 
@@ -44,7 +85,7 @@ Mask the lines off the face, hands and feet. Fine parts there do not bake cleanl
 ## 4. Review and hand off
 
 - Render clay close-ups of each region from the runtime normal map, so the lines shown are the ones that ship. Inspect them before reporting.
-- Use the [studio graphics viewer](../assets/studio-graphics-viewer/) for the browser review. It offers a skin/clay switch, normal detail on and off, a light-angle slider, clips and a morph slider. Check it with [check_studio_viewer.mjs](../scripts/check_studio_viewer.mjs).
+- Use the [studio graphics viewer](../assets/studio-graphics-viewer/) for the browser review. It offers a skin/clay switch, normal detail on and off, a light-angle slider, clips and a morph slider. Check it with [check_studio_viewer.mjs](../scripts/check_studio_viewer.mjs). To test the viewer itself, build the synthetic model with [create_studio_review_fixture.py](../scripts/create_studio_review_fixture.py) and pass [expect.fixture.json](../assets/studio-graphics-viewer/expect.fixture.json); all 38 checks should pass.
 - Put a before-and-after sheet beside the previous version, and record the measured repair numbers in the build report: seams merged, open edges left, ridge sectors and maximum drop, column widths before and after, fold count and line count.
 - List what is still visible as known limits. Do not call the version approved.
 
@@ -57,4 +98,4 @@ python3 <skill-dir>/scripts/run_capped.py --memory 4G --wait --workdir <out> --l
   blender -b --python-exit-code 1 --python <skill-dir>/scripts/surface_cleanup_demo.py -- <out>
 ```
 
-Checks: all seams duplicated (none real); no open edges after the weld; the 12 mm cap ridge cut by at least 70 %; the collapsed neck centred within 3 mm and its half-width within 4 mm of the target; the groove about 1.8 mm deep at its centre and zero on the far side. In the capture run, the ridge went from 12.0 to 3.3 mm and the neck from a −0.3/−5.3 cm lopsided slice to ±4.5 cm.
+Checks: all seams duplicated (none real); no open edges after the weld; the 12 mm cap ridge cut by at least 70 %; the collapsed neck centred within 3 mm and its half-width within 4 mm of the target; the groove about 1.8 mm deep at its centre and zero on the far side; a one-sided 3.5 mm head ridge cut by at least 70 % by mirroring, with at least 95 % of rays hitting; a relaxed (narrowed) column restored to within 1.5 mm of its width; a feature push at its full amount at the centre and zero behind it and below its ramp. The added checks went from 3.8 to 0.81 mm (ridge), from 77–79 back to 89.8–90.5 mm (column, target 90) and to exactly 6.0 mm (push). In the capture run, the ridge went from 12.0 to 3.3 mm and the neck from a −0.3/−5.3 cm lopsided slice to ±4.5 cm.

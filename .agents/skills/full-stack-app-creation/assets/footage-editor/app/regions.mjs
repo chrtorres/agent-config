@@ -85,9 +85,9 @@ export function hitRegion(x,y,regions,{accept=()=>true,detail=false}={}) {
 
 
 const trunkParents={
-  shoulders:"torso",chest:"torso","left-breast":"chest","right-breast":"chest",
-  hips:"torso","left-hip":"hips","right-hip":"hips",buttocks:"hips",
-  "left-buttock":"buttocks","right-buttock":"buttocks",
+  shoulders:"torso",chest:"torso","left-chest":"chest","right-chest":"chest",
+  hips:"torso","left-hip":"hips","right-hip":"hips","lower-rear":"hips",
+  "left-lower-rear":"lower-rear","right-lower-rear":"lower-rear",
 };
 export function parentRegion(key, parents={}) {
   if(key&&Object.hasOwn(parents,key))return parents[key];

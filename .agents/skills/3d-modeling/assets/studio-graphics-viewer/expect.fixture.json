@@ -1,0 +1,13 @@
+{
+  "clips": [
+    "Sway",
+    "Bounce"
+  ],
+  "maps": 4,
+  "morph": 1,
+  "minTriangles": 2000,
+  "statusIncludes": "unapproved",
+  "links": [
+    "metadata.json"
+  ]
+}

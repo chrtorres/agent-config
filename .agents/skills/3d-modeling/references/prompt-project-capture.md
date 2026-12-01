@@ -13,7 +13,7 @@ The requested destination was the existing modeling skill. The comparison uses t
 |---|---|---|
 | Start from the chosen version and retain its hair. | Bind the base by hash and compare named mesh arrays and materials separately from the edited surface. | The original character hair passed the array and material comparison. Other aspects of character identity need their own checks. |
 | Make the round underside cover part of the attachment and smooth the side. | Measure signed return, view-dependent coverage and lateral edge bend. Show the same pose and cameras in both versions. | In the originating run, front coverage rose from about 15% to 73%. This describes the sampled arc and pose. |
-| Preserve generous secondary motion while smoothing the junction. | Compare springs enabled and locked, inspect truncated weights, and test subframes at rebound. | The originating run measured about 37 mm peak breast-only motion and zero crossings in 24 sampled pose combinations. Sampled testing leaves intermediate poses unmeasured. |
+| Preserve generous secondary motion while smoothing the junction. | Compare springs enabled and locked, inspect truncated weights, and test subframes at rebound. | The originating run measured about 37 mm peak motion in the soft chest region alone and zero crossings in 24 sampled pose combinations. Sampled testing leaves intermediate poses unmeasured. |
 | Recreate projects from a prompt in a new session. | Keep the resolved brief, base inputs, editable parameters, build command and expected outputs together. | A clean replay reproduced the historical GLB digest. A synthetic change to the brief produced a new measured width. Exact identity depends on the recorded baseline and tools. |
 
 ## Resource disposition

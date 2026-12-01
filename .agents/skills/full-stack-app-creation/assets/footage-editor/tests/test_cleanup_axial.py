@@ -21,7 +21,7 @@ REGIONS = {
     "nose": [[80, 96, 1, 0, 8, 10]],
     "mouth": [[80, 107, 1, 0, 9, 8]],
     "hips": [[80, 215, 1, 0, 25, 19]],
-    "left-buttock": [[90, 220, 1, 0, 12, 15]],
+    "left-lower-rear": [[90, 220, 1, 0, 12, 15]],
 }
 
 
@@ -103,20 +103,20 @@ class AxialCleanup(unittest.TestCase):
         self.assertEqual(result, rows)
 
     def test_front_to_rear_turn_does_not_invent_edited_surfaces(self):
-        front = {key: value for key, value in REGIONS.items() if key not in ("hips", "left-buttock")}
+        front = {key: value for key, value in REGIONS.items() if key not in ("hips", "left-lower-rear")}
         rear = {key: value for key, value in REGIONS.items() if key not in (
             "chest", "left-eye", "right-eye", "nose", "mouth"
         )}
         front_last = dict(front, chest=[[83, 145, 1, 0, 22, 14]])
-        rear_first = dict(rear, **{"left-buttock": [[88, 220, -1, 0, 12, 15]]})
+        rear_first = dict(rear, **{"left-lower-rear": [[88, 220, -1, 0, 12, 15]]})
         reverse_pose = dict(LANDMARKS)
         for left, right in ((7, 8), (11, 12), (23, 24)):
             reverse_pose[left], reverse_pose[right] = reverse_pose[right], reverse_pose[left]
         rows = [front, front, front_last, rear_first, rear, rear]
         processed = fixture(rows, [LANDMARKS] * 3 + [reverse_pose] * 3)
         self.assertEqual(processed[2]["chest"], front_last["chest"])
-        self.assertNotIn("left-buttock", processed[2])
-        self.assertEqual(processed[3]["left-buttock"], rear_first["left-buttock"])
+        self.assertNotIn("left-lower-rear", processed[2])
+        self.assertEqual(processed[3]["left-lower-rear"], rear_first["left-lower-rear"])
         self.assertNotIn("chest", processed[3])
         self.assertNotIn("mouth", processed[3])
 
