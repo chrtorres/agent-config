@@ -18,3 +18,10 @@ When a task produces a repeatable workflow, ask the assistant to capture the sol
 
 # Repository tool installations
 Install approved repository tools under the workspace’s `agent-tools/` directory after approval for use.
+
+# Handing out work
+Standing rule for every delegation, whether to a subagent, another model or a later session:
+- The planner reads each source document in full once. Recipients are not sent to the plan, handoff or other source documents.
+- Each recipient gets a brief scoped to its own part, built and checked with the `scoped-handoff` skill. Send a brief only after its check prints `PROVEN`.
+- Recipients return one status word (STARTED, INCOMPLETE or COMPLETE) and one short paragraph at most. Detail goes in a report on disk.
+- The planner verifies against the work on disk, not against the recipient's transcript.
