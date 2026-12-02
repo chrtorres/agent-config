@@ -109,6 +109,10 @@ When related views share assets and can use one renderer, use the [shared-render
 
 Use the [suspension example](assets/suspension-example/README.md) for a fixed-step companion view that drives named model pivots with documented support input, joints, readouts and reset behavior. Verify the shared GLB download by bytes and the live study by both node transforms and settled frames. See the [capture decision](../3d-modeling/references/registered-assembly-provenance.md).
 
+## Multi-package integration
+
+When several feature packages are built in parallel on an existing application and merged, use [multi-package integration](references/multi-package-integration.md): build a system registry and versioned save envelope first, prove no behaviour change with a fake-clock trace, review for what tests miss (mutations of new tests, differential runs of a rewritten core, cost under load, lifecycle symmetry), and run one combined gate after merging.
+
 ## Deliver and iterate
 
 Provide the verified running view or build artifact, a specific starting action, retained runnable source, setup instructions, evidence, and material limitations. For hosted delivery, publish the exact prepared source through the active provider workflow and verify the deployment result. For a requested local running application, retain its preview when supported and document its lifecycle in task evidence.
@@ -130,3 +134,5 @@ For other applications, retain an equally complete implementation and validation
 The optional [storage and JIT example](references/storage-and-jit.md) includes a second complete source tree, portable creation helper, original generic shell input, fixtures, locked QA dependencies, and scan security tests. Use `scripts/create_storage_app.py --destination <new-app-directory>` for that domain; read its copied README before choosing fixture-only or explicitly authorized live validation. Its historical acceptance score is not a guaranteed outcome for another app.
 
 Use `scripts/create_app.py --example activity-town --destination <new-app-directory>` for the [Activity Town example](references/live-state-and-browser-qa.md). It includes a Vite and Three.js frontend, a local Node activity relay, synthetic sessions, and Playwright checks for rendered geometry, navigation, and privacy.
+
+- [multi-package-integration-gates.md](references/multi-package-integration-gates.md) — worktree package loop, combined-gate failure diagnosis, differential testing, review by mutation including a visible-output no-op, whether a gate covers the commit, quota swap from the live model list

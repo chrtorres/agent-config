@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 19068,
-      "sha256": "d380875aca36bc535cd9df3e125e3a57d8c7dc77ff1832ed9c7d9a4dec820bbb",
+      "bytes": 19321,
+      "sha256": "ba1e8de07eb7760572f37699cb542bee65e122c6e0fca601823147142648eb4e",
       "executable": false
     },
     "assets": {
@@ -66,6 +66,12 @@
       "type": "file",
       "bytes": 3121,
       "sha256": "cdb5061e21fb10d8d4bcab5347d178563c6537125c174d88222923be55e24ee7",
+      "executable": false
+    },
+    "references/shared-workstation-job-discipline.md": {
+      "type": "file",
+      "bytes": 4996,
+      "sha256": "f81aae6fba3771df2cca37d917349d03100b3697cf51a7c6530bd8e07c11eb72",
       "executable": false
     },
     "references/slicer-texture-displacement.md": {

@@ -42,6 +42,8 @@ def split_items(lines):
             cur.append(MARK.sub("", ln))
         else:
             cur.append(s)
+        if ln.endswith("  ") and cur:  # markdown hard line break ends an item
+            flush()
     flush()
     return items
 

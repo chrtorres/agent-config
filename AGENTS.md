@@ -25,3 +25,4 @@ Standing rule for every delegation, whether to a subagent, another model or a la
 - Each recipient gets a brief scoped to its own part, built and checked with the `scoped-handoff` skill. Send a brief only after its check prints `PROVEN`.
 - Recipients return one status word (STARTED, INCOMPLETE or COMPLETE) and one short paragraph at most. Detail goes in a report on disk.
 - The planner verifies against the work on disk, not against the recipient's transcript.
+- If an assigned model is unavailable (quota, not installed, refused), swap to an appropriate available model at a comparable effort, note it in the handoff, and continue. Ask the user only if none fits.

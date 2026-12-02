@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 37734,
-      "sha256": "45731e0be6a572c00b8c132a18378c35ac5016d603e9c858b71cf618b9683fb6",
+      "bytes": 38539,
+      "sha256": "9ced89ddbe5fce5fa57403c31ffd6d5dada88b749463e0a1d96999760510bc5a",
       "executable": false
     },
     "assets": {
@@ -460,8 +460,8 @@
     },
     "references/animated-figure-review.md": {
       "type": "file",
-      "bytes": 4210,
-      "sha256": "3af1420d4d8898ebec7a610f44ca149174f8d9e3b7366392d4da178f335d66b1",
+      "bytes": 5902,
+      "sha256": "57e5b51652c11ef971733f1f989b70d1660e8186d165e1d842e328e8e13b33b0",
       "executable": false
     },
     "references/appearance-fidelity-scoring.md": {
@@ -620,6 +620,12 @@
       "sha256": "d56afae123a0f1919022dd2334b8a7920e8b66e64cb65f06e9c76124b0d3262b",
       "executable": false
     },
+    "references/owner-likeness-and-realism-pass.md": {
+      "type": "file",
+      "bytes": 5963,
+      "sha256": "419c989b578e431feef3e1933e8eaf7844ecf1619bf7e4d4d7e0cf5343e72b60",
+      "executable": false
+    },
     "references/photo-based-refinement.md": {
       "type": "file",
       "bytes": 4669,
@@ -702,6 +708,12 @@
       "type": "file",
       "bytes": 7692,
       "sha256": "e2cb0b50cfdf31e7aac12d90746caac223bcddaff4270aedefd5653c94ee1319",
+      "executable": false
+    },
+    "references/runtime-character-integration.md": {
+      "type": "file",
+      "bytes": 943,
+      "sha256": "615000d82e9d3281d00766afa0e41e4c2759c4379b7d536faeb02c743e5a5eeb",
       "executable": false
     },
     "references/runtime-glb.md": {

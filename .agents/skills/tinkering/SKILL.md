@@ -183,6 +183,7 @@ When the user films themself so a shot can be measured and recreated from code (
 - `scripts/printer_serial.py` — one-off G-code / inspection / PID-tune-then-save / SD list / cooldown
 - `scripts/printer_stream.py` — stream a G-code file with live `M290` babystep injection; aborts cold
 - `scripts/adhesion_patch.py` — generate a slow concentric single-layer squish-finder patch
+- [shared-workstation-job-discipline.md](references/shared-workstation-job-discipline.md) — `free -h`, a shared lock, memory caps, ports and server cleanup, installing a delegation CLI, and handoffs when several heavy jobs or agents share one machine
 - [filming-rig-and-render-hardware.md](references/filming-rig-and-render-hardware.md) — what to measure while filming for a shot recreation (camera height, lens/FOV, horizon, standing start) and read-only render-hardware checks (Cycles device probe, GPU memory, tmpfs, timing baseline)
 
 ## Validation and delivery

@@ -1,0 +1,57 @@
+{
+  "format_version": 1,
+  "scope": "Resource identity snapshot, not semantic or security validation",
+  "ignored_entry_names": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "node_modules"
+  ],
+  "entries": {
+    "SKILL.md": {
+      "type": "file",
+      "bytes": 5664,
+      "sha256": "c72afb5497ae09f587092c5a49b49fa0ea1e22984d8504d47746e0cfac85a8e4",
+      "executable": false
+    },
+    "references": {
+      "type": "directory"
+    },
+    "references/delegation-lessons.md": {
+      "type": "file",
+      "bytes": 7741,
+      "sha256": "b31f2951a63623e493d740a5254051c83b956401cd176bb794fc3c83153e5989",
+      "executable": false
+    },
+    "references/live-model-substitution.md": {
+      "type": "file",
+      "bytes": 3320,
+      "sha256": "66797898642653a82e6257c16828623040c03c9a788189a861dc1e1826116834",
+      "executable": false
+    },
+    "references/model-tier-assignment.md": {
+      "type": "file",
+      "bytes": 2026,
+      "sha256": "8b186b891f92a57dcca943b0a4859fc279e5154b1c98ea3c6e628adaf6aa13e6",
+      "executable": false
+    },
+    "scripts": {
+      "type": "directory"
+    },
+    "scripts/brief.py": {
+      "type": "file",
+      "bytes": 6306,
+      "sha256": "ad91647946738b873b30061123bd565eefed99034708ec8101969dc605ff539e",
+      "executable": false
+    },
+    "tests": {
+      "type": "directory"
+    },
+    "tests/test_brief.py": {
+      "type": "file",
+      "bytes": 3955,
+      "sha256": "73fa84a5457cc3a941a6a335d740713eb17fc0a6c88bf141c29e8f96d831dc60",
+      "executable": false
+    }
+  }
+}

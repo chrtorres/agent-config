@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 19290,
-      "sha256": "e86300814c650bbfbe2a0acbd580cce7552b60b7c155c702419cf958ee56fff6",
+      "bytes": 20058,
+      "sha256": "98566e346f49314012339150d06c293b79bf68399e97762487bc03bc6ae9cf57",
       "executable": false
     },
     "assets": {
@@ -1485,6 +1485,18 @@
       "type": "file",
       "bytes": 1953,
       "sha256": "2e1645f041725827b44d6a4d231c98827cbac556baacf77c21c243d09815c582",
+      "executable": false
+    },
+    "references/multi-package-integration-gates.md": {
+      "type": "file",
+      "bytes": 4884,
+      "sha256": "5c065e0cc5a8b06ce7a9bd007da9e3ba08b91d23aa4c5c6e35953701666e9760",
+      "executable": false
+    },
+    "references/multi-package-integration.md": {
+      "type": "file",
+      "bytes": 5780,
+      "sha256": "2409bd2b153705f9a4e7b22766180524efc6372fcbb6113a0ee546ab99ad674a",
       "executable": false
     },
     "references/multiview-review.md": {

@@ -36,6 +36,10 @@ The planner reads the source documents in full, once. Each recipient gets a brie
 8. Send the brief. Keep the ledger and brief beside the recipient's report so the review can cite IDs.
 9. Review against the ledger: each in-scope ID is done, partial or not done, checked against the work on disk.
 
+## Beyond the first brief
+
+[references/delegation-lessons.md](references/delegation-lessons.md) covers the rest of a delegation's life: a brief checklist built from what fresh-eyes reads kept catching, independent review briefs with mutation and differential focuses, revision briefs drafted from a findings file, return-format limits, swapping an unavailable model, merging reviewed packages and running a combined gate, and cost accounting. Read it before sending a second brief to the same work.
+
 ## What the check proves, and what it does not
 
 `check` fails unless all of these hold:
@@ -57,3 +61,6 @@ It does not judge whether an out-of-scope decision was right, or whether the hea
 ## Tests
 
 `python3 -m unittest discover -s tests -p "test_brief.py"` builds a synthetic plan, proves a clean brief, and injects one fault per guarantee (reworded requirement, dropped source line, missing reason, paraphrased ledger item, brief that sends the recipient to the source).
+
+- [references/model-tier-assignment.md](references/model-tier-assignment.md): choosing model tier and effort per package, including small and mid tiers, with guards and escalation rules.
+- [references/live-model-substitution.md](references/live-model-substitution.md): swapping from the live model list, including a free family, and the planner checks that a gate, a differential, and a visible effect were actually shown.

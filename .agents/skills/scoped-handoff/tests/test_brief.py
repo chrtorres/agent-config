@@ -92,6 +92,16 @@ class BriefProof(unittest.TestCase):
         self.brief.write_text(self.brief.read_text() + "\nSee plan.md for more.\n")
         self.assertIn("names source file", self.check().stdout)
 
+    def test_hard_line_break_ends_an_item(self):
+        """Findings files put one finding per line with two trailing spaces."""
+        findings = self.d / "findings.md"
+        findings.write_text("# Findings\n1. First defect.  \nsecond line of nothing\n2. Second defect.\n")
+        ledger = self.d / "findings-ledger.json"
+        r = run("draft", "--package", "X", "--section", f"{findings}:2-4", "--ledger", str(ledger))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        texts = [i["text"] for i in json.loads(ledger.read_text())["items"]]
+        self.assertEqual(texts, ["First defect.", "second line of nothing", "Second defect."])
+
 
 if __name__ == "__main__":
     unittest.main()
