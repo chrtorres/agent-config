@@ -20,6 +20,20 @@ When a package edits a fixed-step deterministic core, tests passing is not equiv
 ## Review by mutation
 Ask the reviewer (or the fixer) to break the code in each way a finding names and show a test fails for each (`mutation-*.log`). A finding is fixed only when its mutation fails a test. Also no-op the visible output, not only the numeric claim. A survivor is a finding. Example, not a current pass: particle emission and the rig-pose write could both be replaced with no-ops while every existing test still passed; mutants of arc tolerance, phase keys, reaction direction, the camera cut, and reduced motion each failed a test.
 
+## Test changes after review
+
+- Do not weaken an existing reviewed test to fit new code. Add new tests for new behavior and wiring. If a pre-existing test must change, obtain authorization within the task's scope and record its file, reviewed version, exact diff and reason in `<evidence-directory>/test-edits.md`.
+- Run the old test on the new code and the replacement on the same code; retain both outcomes and explain any failure. If the old test still passes, record that too. A failing old test establishes a behavior difference, not permission to accept it.
+- Independently review every changed test before production. A later edit invalidates the earlier review of that test, even when the orchestrator authored it or the full suite passes. Track the reviewed source identity and any review still owed.
+- Derive expected behavior from reviewed requirements, fixed fixtures or an independent baseline. Do not compute expected values with the same implementation helper under test. Metadata may be an input contract, but needs an independent check against the approved requirement or measured asset when it supplies the expected result.
+- Reapply each reported survivor mutation and prove a relevant behavioral assertion fails, then restore the code and show it passes. For smoothing, pose and secondary-motion features, exercise the consumer wiring and visible result as well as the helper. Keep each mutant's diff, failing assertion and restored pass in the evidence.
+
+## Concept references and delivered assets
+
+Record the project's sourcing requirements in the brief, distinguishing reference or concept material from assets allowed in the final deliverable. Existing work may inform early exploration before the project develops its own authored solution; reference use alone does not establish whether the final result meets that requirement.
+
+When the project requires original delivered assets, keep concept sources identified separately and inventory what actually ships, including embedded animation clips, textures, sounds, fallback assets and bundled downloads. Record replacements and removals, verify the exact packaged files, and report unresolved provenance. Omitting a licence label or renaming a file does not establish original authorship. Do not impose an authored-only rule on projects that permit licensed assets, and do not silently replace a source the owner asked to preserve.
+
 ## Presentation beside a deterministic core
 A presentation package reads core events and must not change core results. Run the same seeded inputs with presentation off and on and require zero divergence in core state. Prove the driver by a one-constant mutant. A frame whose capture log says the character was idle does not show the effect, even when the capture command exits 0.
 
@@ -34,3 +48,4 @@ If a model CLI hits a usage limit, record the reset time and the session id in t
 - **User feedback preserved (paraphrased):** substitute a comparable available model, including the free family, when the assigned CLI is unavailable.
 - **Observed results as examples, not current passes:** a presentation differential reported zero core divergence; five logic mutants were killed and two visible-output mutants survived; one dust frame was saved while the log said the character was idle.
 - **Generalized categories:** model slug, package id, port, lock path.
+- **Later approved extension:** independent review of post-review test edits, old/new test evidence and independent expectations, and a distinction between exploratory references and the assets actually delivered. These are procedures; no new application or asset acceptance is claimed.

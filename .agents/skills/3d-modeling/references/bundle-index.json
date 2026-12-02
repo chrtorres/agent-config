@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 38539,
-      "sha256": "9ced89ddbe5fce5fa57403c31ffd6d5dada88b749463e0a1d96999760510bc5a",
+      "bytes": 38644,
+      "sha256": "5e345a566892edec2f805fb5d7d5460a8eb0265932a6f0bf3be9231b92513d4d",
       "executable": false
     },
     "assets": {
@@ -712,8 +712,8 @@
     },
     "references/runtime-character-integration.md": {
       "type": "file",
-      "bytes": 943,
-      "sha256": "615000d82e9d3281d00766afa0e41e4c2759c4379b7d536faeb02c743e5a5eeb",
+      "bytes": 3713,
+      "sha256": "cccf4277fe30a544ceafb536db86be716634451020f47f0b9ac4cea806a1f8a3",
       "executable": false
     },
     "references/runtime-glb.md": {

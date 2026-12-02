@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 5664,
-      "sha256": "c72afb5497ae09f587092c5a49b49fa0ea1e22984d8504d47746e0cfac85a8e4",
+      "bytes": 5981,
+      "sha256": "df913d83eef43dc2db40e8eb7e83077c15588a25e1c3396ffc2ee8895b3a4cae",
       "executable": false
     },
     "references": {
@@ -19,8 +19,8 @@
     },
     "references/delegation-lessons.md": {
       "type": "file",
-      "bytes": 7741,
-      "sha256": "b31f2951a63623e493d740a5254051c83b956401cd176bb794fc3c83153e5989",
+      "bytes": 10696,
+      "sha256": "29065a80a080535d3d43c5b3a1e3a2683007b97616366a9eb20251b328cdbe34",
       "executable": false
     },
     "references/live-model-substitution.md": {

@@ -32,13 +32,13 @@ The planner reads the source documents in full, once. Each recipient gets a brie
    `python3 scripts/brief.py check --ledger <ledger.json> --brief <BRIEF.md> [--also-replaces <other-doc>] -v`
 
    Send the brief only when this prints `PROVEN`. Re-run the check after any edit to the brief or the sources.
-7. Fresh-eyes read, for high-effort or contract-changing work. Give the brief alone to a new, cheap agent with no other context. Ask it to answer in under 150 words: which IDs it could not act on from the brief alone, and what it would have to guess. Fix the header, re-run step 6, and repeat until it reports nothing. A read done in the planner's own context does not count.
+7. Fresh-eyes read, for high-effort or contract-changing work. Give the brief alone to a new, cheap agent with no other context and only the tools needed to read it. Ask it to answer in under 150 words: which IDs it could not act on from the brief alone, and what it would have to guess. Fix the header, re-run step 6, and repeat until it reports nothing. A read done in the planner's own context does not count. An unchanged brief previously proven and cleared by a fresh reader may reuse that clarity result; re-run step 6 against the current sources. Changed scope, contracts or instructions require a new read when this step applies.
 8. Send the brief. Keep the ledger and brief beside the recipient's report so the review can cite IDs.
 9. Review against the ledger: each in-scope ID is done, partial or not done, checked against the work on disk.
 
 ## Beyond the first brief
 
-[references/delegation-lessons.md](references/delegation-lessons.md) covers the rest of a delegation's life: a brief checklist built from what fresh-eyes reads kept catching, independent review briefs with mutation and differential focuses, revision briefs drafted from a findings file, return-format limits, swapping an unavailable model, merging reviewed packages and running a combined gate, and cost accounting. Read it before sending a second brief to the same work.
+[references/delegation-lessons.md](references/delegation-lessons.md) covers the rest of a delegation's life: a brief checklist built from what fresh-eyes reads kept catching, independent review briefs with mutation and differential focuses, revision briefs drafted from a findings file, return-format limits, swapping an unavailable model, merging reviewed packages and running a combined gate, startup cost and narrow tool access, and restarting from retained evidence. Read it before sending a second brief to the same work.
 
 ## What the check proves, and what it does not
 

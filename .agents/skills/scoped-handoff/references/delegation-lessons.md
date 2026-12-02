@@ -14,7 +14,7 @@ A cheap agent that sees only the brief, and answers in under 150 words which IDs
 - **Allow reading code you could grep.** A recipient told "do not open the plan" should still be told it may read the repository.
 - **Put output-format rules where they cannot conflict**: if requirements ask for labelled evidence (simulated input, visual review, untested) and the return is one paragraph, say the labels go inside the paragraph.
 
-The read costs about the size of the brief again in a small model. Skip it only for a brief that reuses a block proven earlier and changes nothing else.
+The read also incurs the harness's startup context; measure that overhead rather than estimating cost from brief length alone. Reuse a previous clarity result only for an unchanged brief that was both proven and cleared by a fresh reader; re-run the proof against current sources. Follow step 7 of the skill for changed scope, contracts or instructions.
 
 ## 2. Independent review briefs
 
@@ -25,6 +25,7 @@ Reuse the package's ledger as the requirement list and add a header with a **foc
 - Make the focus testable. Strong focuses that found real defects: **mutation checks** (break the logic a new test claims to guard and see whether any test fails; list survivors) and **differential runs** (load the old and new core from two commits, drive both with the same thousands of seeded inputs with new behaviour off, compare full state each step; also prove the driver can fail by running a deliberate one-constant mutant).
 - A reviewer of the same model family as the author is acceptable when its task is concrete like this; a different family is better when available. Do not wait for one.
 - Findings are written to a file by the orchestrator and become the source for the revision brief.
+- Include changed pre-existing tests in the review scope. A test changed after review needs independent review again before production, including when the orchestrator made the edit directly. See [test changes after review](../../full-stack-app-creation/references/multi-package-integration-gates.md#test-changes-after-review) for the required evidence and independent expectations.
 
 ## 3. Revision briefs from findings
 
@@ -55,9 +56,19 @@ When an assigned model is out of quota, uninstalled or refused: note it in the h
 
 ## 7. Cost accounting
 
-- Briefs are small; the dominant cost is each recipient's own work, so the lever is package size and effort level, not more summarising.
+- Measure startup context and work tokens separately when telemetry permits. Fixed tool schemas, instructions and skill discovery can dominate a tiny task; a short brief alone does not make delegation cheap. Label estimates and measurements separately.
+- Give each recipient a narrow role and only the tools its task needs where the harness supports it. A brief reader usually needs read access alone; a reviewer needs evidence storage and the commands its checks require; a builder needs edits within its assigned scope. Do not remove global skills or connections merely to lower startup cost without the user's authorization.
+- Do tiny, bounded fixes directly when starting an agent would dominate the work. Keep independent review before production; direct authoring does not waive it. Use one agent per substantial package and combine reviews only when the focus and independence remain clear.
 - Reviews are cheap relative to authoring (about a third) and found real defects in every package reviewed. Do not skip them to save tokens.
 - Revision rounds with scoped briefs cost about half an authoring run.
+
+## 8. Restart from retained evidence
+
+1. Inspect each assigned worktree's head, commits and uncommitted changes, retained logs, exit markers and review findings. Check current listeners, processes and heavy-job locks before launching work. A previous handoff's "running" state is historical until verified.
+2. Identify what completed, what stopped and what remains unverified. Preserve partial changes and useful logs; rerun checks when source identity changed, evidence is incomplete or a failure remains unresolved. Do not redo a completed audit solely because a session ended.
+3. Resume from the same scoped ledger with a header naming the retained evidence, existing worktree, exact remaining work and any owner feedback still awaiting acceptance. Reassemble and require `PROVEN` after header or source changes. Apply the fresh-eyes rule when instructions changed.
+4. Confirm the original worker is stopped before replacing it. Do not launch a duplicate worker or recreate an existing worktree. Reuse the shared heavy-job lock, and distinguish queued or interim work from a completed result.
+5. Update the checkpoint with source identities, evidence paths, review state and the next action. Production remains gated on outstanding independent review and owner acceptance.
 
 ## Capture record
 
@@ -65,3 +76,4 @@ When an assigned model is out of quota, uninstalled or refused: note it in the h
 - **User feedback preserved (paraphrased):** keep returns to a status word plus one paragraph; verify against the work, not the story; summarize per recipient while proving the instructions are unchanged; do not wait for an unavailable model, swap or ask.
 - **Verification:** `scripts/brief.py` tests cover the clean round trip and one injected fault per guarantee; the hard-line-break splitting used by findings files is tested in `tests/test_brief.py`.
 - **Limits:** the fresh-eyes read, review briefs and revision briefs are procedures, not scripts; their quality depends on the focus written in the header.
+- **Later approved extension:** narrow tool access, measured startup overhead, direct tiny fixes with independent review, reuse of unchanged clarity results, and evidence-first restarts. Project paths, model names, ports, budgets and package identifiers are generalized; historical cost ratios above are observations, not forecasts.

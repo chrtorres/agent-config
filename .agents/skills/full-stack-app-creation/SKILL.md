@@ -113,6 +113,8 @@ Use the [suspension example](assets/suspension-example/README.md) for a fixed-st
 
 When several feature packages are built in parallel on an existing application and merged, use [multi-package integration](references/multi-package-integration.md): build a system registry and versioned save envelope first, prove no behaviour change with a fake-clock trace, review for what tests miss (mutations of new tests, differential runs of a rewritten core, cost under load, lifecycle symmetry), and run one combined gate after merging.
 
+For [test changes after review](references/multi-package-integration-gates.md#test-changes-after-review), retain old/new test outcomes, use independent expected values, and require independent review of later test edits before production. Carry the project's [concept-reference and delivered-asset requirements](references/multi-package-integration-gates.md#concept-references-and-delivered-assets) into briefs and verify the packaged asset inventory; exploratory reference use and final sourcing requirements are separate decisions.
+
 ## Deliver and iterate
 
 Provide the verified running view or build artifact, a specific starting action, retained runnable source, setup instructions, evidence, and material limitations. For hosted delivery, publish the exact prepared source through the active provider workflow and verify the deployment result. For a requested local running application, retain its preview when supported and document its lifecycle in task evidence.

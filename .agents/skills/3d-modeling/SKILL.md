@@ -203,4 +203,4 @@ For reusable smoke testing and learning, use [references/interactive-smoke-testi
 - [video-mocap-retarget-provenance.md](references/video-mocap-retarget-provenance.md) — capture record: routing, owner feedback (accepted versus rejected source sets), resource disposition
 - `scripts/video_mocap/` — `build.py` (manifest-driven pipeline), `capture.py`, `retarget.py`, `rig.py`, `inject.py`, `check_mocap_clips.mjs`; inspection: `inspect_footage.py` (contact sheet, pixel ruler), `overlay_dots.py` (labelled dots on source frames), `plot_retarget.py` (boot heights and stick figures over the dots); example manifests in `assets/video-mocap-example/`
 
-- [runtime-character-integration.md](references/runtime-character-integration.md) — budgets over file caps, skinned-clone pitfall, anchors, toggles when shipping a character GLB
+- [runtime-character-integration.md](references/runtime-character-integration.md) — budgets over file caps, skinned-clone pitfall, anchors, toggles, matched attachment-fit views, full-body motion evidence, and concept references versus delivered assets when shipping a character GLB
