@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "title": "Synthetic through-bolt demonstration",
+  "fps": 12,
+  "width": 960,
+  "height": 540,
+  "voice": "en",
+  "speech_rate": 155,
+  "footer": "Synthetic geometry. Animation does not establish physical fit or strength.",
+  "stages": [
+    {"id":"identify","title":"Identify the parts","caption":"Blue plate • cyan screw • gold nut","narration":"Identify the plate, the screw, and the nut.","min_seconds":3,"status":"schematic","camera":{"target":[0,0,5],"scale":140,"azimuth":20,"elevation":35}},
+    {"id":"insert","title":"Insert the screw from above","caption":"Shaft goes DOWN through the clearance hole","narration":"Lower the screw through the hole. Its head stays above the plate.","min_seconds":3,"status":"schematic","camera":{"target":[0,0,6],"scale":65,"azimuth":20,"elevation":35}},
+    {"id":"seat","title":"Seat the nut underneath","caption":"Gold nut moves UP toward the underside","narration":"Bring the nut upward underneath the plate. Do not force a misaligned thread.","min_seconds":3,"status":"schematic","camera":{"target":[0,0,0],"scale":65,"azimuth":20,"elevation":-35}},
+    {"id":"check","title":"Check before loading","caption":"Correct animation ≠ verified hardware","narration":"Check the real insertion path and thread engagement before loading the assembly.","min_seconds":3,"status":"schematic","camera":{"target":[0,0,2],"scale":130,"azimuth":30,"elevation":35}}
+  ],
+  "parts": [
+    {"id":"plate","shape":"plate","size":[60,30,6],"hole_diameter":4.6,"location":[0,0,3],"color":[0.1,0.4,0.65,1],"label":"PLATE"},
+    {"id":"screw","shape":"screw","shaft_diameter":4,"length":10,"head_diameter":7,"head_height":4,"location":[0,0,25],"color":[0.2,0.75,0.9,1],"label":"SCREW DOWN","keys":[{"stage":"insert","u":0.12,"location":[0,0,25]},{"stage":"insert","u":0.8,"location":[0,0,6]}]},
+    {"id":"nut","shape":"nut","across_flats":7,"hole_diameter":4,"thickness":3,"location":[0,0,-20],"color":[0.95,0.65,0.1,1],"label":"NUT UP","keys":[{"stage":"seat","u":0.1,"location":[0,0,-20]},{"stage":"seat","u":0.8,"location":[0,0,-3],"rotation_deg":[0,0,360]}]}
+  ],
+  "checks": [{"type":"coincident_xy","parts":["screw","nut"],"from_stage":"seat","tolerance":0.001}]
+}

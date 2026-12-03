@@ -1,0 +1,126 @@
+{
+  "format_version": 1,
+  "scope": "Resource identity snapshot, not semantic or security validation",
+  "ignored_entry_names": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "node_modules"
+  ],
+  "entries": {
+    "SKILL.md": {
+      "type": "file",
+      "bytes": 6953,
+      "sha256": "36554bf67d24df2530c23ab60926ee2535c4a4ceed67a5fcb774032e74693ed4",
+      "executable": false
+    },
+    "assets": {
+      "type": "directory"
+    },
+    "assets/example.json": {
+      "type": "file",
+      "bytes": 2229,
+      "sha256": "383b3ee1f61fdf8f2071f79b129f74d59b452f33bd2e75c880decad16fa4158f",
+      "executable": false
+    },
+    "constraints.txt": {
+      "type": "file",
+      "bytes": 63,
+      "sha256": "1556619cfbe18e3fd90c0e5f98db2c92045058e1a44952d712555aacce639d33",
+      "executable": false
+    },
+    "references": {
+      "type": "directory"
+    },
+    "references/assembly-and-visual-design.md": {
+      "type": "file",
+      "bytes": 3742,
+      "sha256": "32c7bb696a6d9c925b9a2cde88ea1cb7cb7a11e7cda31c0e3df120168450c4c1",
+      "executable": false
+    },
+    "references/capture-provenance.md": {
+      "type": "file",
+      "bytes": 9959,
+      "sha256": "89cf802ebaccf0ad9752ee061923acc6c50f5f01ba56c42d33612692fb07c95a",
+      "executable": false
+    },
+    "references/manifest.md": {
+      "type": "file",
+      "bytes": 5447,
+      "sha256": "456071275b151a4eedca65d91d36527449c6f6a6320f2992fc71b21caa69e7f5",
+      "executable": false
+    },
+    "references/validation-and-recovery.md": {
+      "type": "file",
+      "bytes": 3254,
+      "sha256": "53977597cf75030217ff13f39bc037d9a3bfe84b666cae862675971fa1dc17de",
+      "executable": false
+    },
+    "requirements.txt": {
+      "type": "file",
+      "bytes": 63,
+      "sha256": "6755adf4d0fd85b1c3690a8608199f480e81e8849d3d561617c337554b94fee7",
+      "executable": false
+    },
+    "scripts": {
+      "type": "directory"
+    },
+    "scripts/browser_helpers.py": {
+      "type": "file",
+      "bytes": 6374,
+      "sha256": "5846f6e3ca866f4f3507f9705c9fbd6af14a5ecdc53a78a7b3f1458bfa514d4a",
+      "executable": false
+    },
+    "scripts/check_requirements.py": {
+      "type": "file",
+      "bytes": 1738,
+      "sha256": "c743e56edc7bf55e774844b496524fa0219967724f1f370bdfb52306459ffde4",
+      "executable": false
+    },
+    "scripts/core.py": {
+      "type": "file",
+      "bytes": 4786,
+      "sha256": "f6f78f5f3e13e090aef1da08e4f0142f5aa2589bba406751184a5ccd2e425ab2",
+      "executable": false
+    },
+    "scripts/create_fixture.py": {
+      "type": "file",
+      "bytes": 1627,
+      "sha256": "195bce5ad95713a4739d32e931098feb2fb361438a300e902cb252ce307c9f75",
+      "executable": false
+    },
+    "scripts/pipeline.py": {
+      "type": "file",
+      "bytes": 10256,
+      "sha256": "e30b325dc651558069d39a58447562da06788fc75c5db8e1c0ca206b3d07dd69",
+      "executable": false
+    },
+    "scripts/render.py": {
+      "type": "file",
+      "bytes": 6403,
+      "sha256": "db0fe65813e12850e92b24cbe3b5e99f7914f58607d20dcb7c5304fe1798af87",
+      "executable": false
+    },
+    "scripts/smoke.py": {
+      "type": "file",
+      "bytes": 2712,
+      "sha256": "1c3b968e2e6f5c94f6e027ab226e679798ca220653ec344df0fe81923dcad0b8",
+      "executable": false
+    },
+    "scripts/verify.py": {
+      "type": "file",
+      "bytes": 5407,
+      "sha256": "f6af3ec68211ec130fcd164ae063f32b92d2430c4595ffb521966e50ce1e583d",
+      "executable": false
+    },
+    "tests": {
+      "type": "directory"
+    },
+    "tests/test_core.py": {
+      "type": "file",
+      "bytes": 4962,
+      "sha256": "456b587cfdf0e60cafdba08a20461b2f0078a4a3e5309d4aafb4cf23467c068e",
+      "executable": false
+    }
+  }
+}
