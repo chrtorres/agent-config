@@ -1,0 +1,99 @@
+{
+  "format_version": 1,
+  "scope": "Resource identity snapshot, not semantic or security validation",
+  "ignored_entry_names": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "node_modules"
+  ],
+  "entries": {
+    "SKILL.md": {
+      "type": "file",
+      "bytes": 2858,
+      "sha256": "67689d80104f040b38278030dce43b425552147c0ef15f1335219433c69b914d",
+      "executable": false
+    },
+    "assets": {
+      "type": "directory"
+    },
+    "assets/programs": {
+      "type": "directory"
+    },
+    "assets/programs/jumptable.asm": {
+      "type": "file",
+      "bytes": 308,
+      "sha256": "3bc7eb23b515653ab6e52c32ebed66a6c8743eb1cd42bce198cf59ff2e07e128",
+      "executable": false
+    },
+    "assets/programs/primes.asm": {
+      "type": "file",
+      "bytes": 997,
+      "sha256": "2a6e198d4d08e507cb1e70fcc7702812973e1eaec499026744dd953d53276322",
+      "executable": false
+    },
+    "assets/programs/scatter.asm": {
+      "type": "file",
+      "bytes": 406,
+      "sha256": "a40731731e61f10084d9bf8004afa729d9c3f515aaef4221a24f4282103ea312",
+      "executable": false
+    },
+    "assets/programs/selfmod.asm": {
+      "type": "file",
+      "bytes": 201,
+      "sha256": "cfd4c9e044fd5bd7a1851c18ca00c33fa932ab6011009784a27b096761f2befd",
+      "executable": false
+    },
+    "references": {
+      "type": "directory"
+    },
+    "references/provenance.md": {
+      "type": "file",
+      "bytes": 1196,
+      "sha256": "c9fd57318dad9cb00e7b683cb8923dd025bda3b60d61ea11fd8327713d374278",
+      "executable": false
+    },
+    "scripts": {
+      "type": "directory"
+    },
+    "scripts/bench.py": {
+      "type": "file",
+      "bytes": 1621,
+      "sha256": "375d982d95e624d3c0965797122ba660232be17d2f6dc9b6566becb6ea1ca869",
+      "executable": false
+    },
+    "scripts/chip8asm.py": {
+      "type": "file",
+      "bytes": 2418,
+      "sha256": "36c3f6e7d503b4eb9af5c911e18657ab6026d0819dec79a4fec97bde56d23c8e",
+      "executable": false
+    },
+    "scripts/interp.c": {
+      "type": "file",
+      "bytes": 2899,
+      "sha256": "faa236b1dee7b5e9028c4e16bb723e84b2480582a8ff1b0fb8ed26141d80bbe0",
+      "executable": false
+    },
+    "scripts/machine.h": {
+      "type": "file",
+      "bytes": 2426,
+      "sha256": "043a189a542df0853fd18f78b43b09c75b2449e8b364a8c59e75d011fd808443",
+      "executable": false
+    },
+    "scripts/recompile.py": {
+      "type": "file",
+      "bytes": 5829,
+      "sha256": "0112bbc79a37d5956f0b483694fe42128335b9abb21e65ca5207bdad14c52052",
+      "executable": false
+    },
+    "tests": {
+      "type": "directory"
+    },
+    "tests/test_recomp.py": {
+      "type": "file",
+      "bytes": 4641,
+      "sha256": "5513cbf6d2fe5e3b9f272c9c2ae13f66e21017d72a4b72ac11a6d40bde878674",
+      "executable": false
+    }
+  }
+}
