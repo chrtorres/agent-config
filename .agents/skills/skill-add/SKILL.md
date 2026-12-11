@@ -15,6 +15,10 @@ Use the workspace's template when present. If none exists, adapt [assets/skill-t
 
 Inventory the completed task before selecting resources. Include code and dependencies, test launchers and fixtures, input and output formats, visual/media assets, reference documents, generated artifacts, object files, and supporting data. Classify each candidate using [references/resource-capture.md](references/resource-capture.md); record what is bundled, generalized, regenerated, externally required, or deliberately excluded. Do not silently omit a dependency just because it is binary, inconvenient, or outside the main source directory.
 
+## Set unseen cases aside
+
+Before writing, choose at least one case the skill should handle and one it should reject, from a different project or source than the completed task. Write down the expected outcomes and keep both out of the drafting. Follow [references/unseen-cases.md](references/unseen-cases.md). When extending a skill, do this for the added workflow. If no suitable case exists, continue and leave the workflow provisional.
+
 ## Compare before creating
 
 Compare the inventoried workflow with relevant existing skills before deciding where to capture it. Discover candidates from their descriptions, then inspect each plausible candidate's entrypoint, relevant resources, and callers. Include a user-named target; names, shared vocabulary, or similar file trees alone do not establish duplication.
@@ -49,6 +53,14 @@ Curate relevant transcripts, requests, logs, screenshots and data as examples, s
 
 Read [references/validation-and-handoff.md](references/validation-and-handoff.md) for the reproduction check and delivery requirements. Run the target skill's tests and smallest representative end-to-end workflow from isolated storage. Preserve actual commands, prerequisites, exit codes, outputs, artifacts and blockers externally. Compare observable outcomes, not just wrapper exit codes or completion messages. Test modified copies and ports rather than borrowing an earlier implementation's results.
 
+Then run the set-aside cases in a fresh session that has only the skill and the case, and record the results:
+
+```sh
+python3 <this-skill-directory>/scripts/transfer.py status <target-skill-directory>
+```
+
+New and extended workflows are **provisional** until this reports `proven`. Tests on the original task or on synthetic fixtures do not change that. Never describe a provisional or failing workflow as proven.
+
 Use the installed skill validator when available. Also review descriptions, scope, frontmatter, resource links, imports, unfinished scaffold text, privacy and provenance; a schema pass does not establish reproducibility.
 
 The bundled `scripts/bundle.py` records relative paths, types, sizes and SHA-256 values, then checks for missing, changed or unexpected resources:
@@ -76,4 +88,4 @@ python3 <this-skill-directory>/scripts/link_skill.py <target-skill-directory> --
 
 Repeat `--discovery` for additional models. Without `--apply`, the helper reports the plan. Resolve conflicts through existing authorization and applicable symlink-management guidance; do not delete a real directory to force installation. Workspace aliases may already expose the same canonical files, so check file identity before adding duplicates.
 
-Verify resources are reachable through every created link. Filesystem visibility does not prove a running client has refreshed its catalog. Finish with the skill location and invocation name, bundled resource categories, actual validation outcomes, discovered links, generalized-value categories, and precise remaining prerequisites or exclusions. Do not call the skill fully reproducible when required inputs or execution remain unavailable.
+Verify resources are reachable through every created link. Filesystem visibility does not prove a running client has refreshed its catalog. Finish with the skill location and invocation name, the unseen-case status of each changed workflow, bundled resource categories, actual validation outcomes, discovered links, generalized-value categories, and precise remaining prerequisites or exclusions. Do not call the skill fully reproducible when required inputs or execution remain unavailable.

@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 9422,
-      "sha256": "a32a609ecc43f011d3c0e5245109d9d559bc3968f15ed30ac975a058c560a5b8",
+      "bytes": 10326,
+      "sha256": "7864885051011bd51aaa844e8dae26c903d21b4bb8f7b447751abe9955a8b873",
       "executable": false
     },
     "assets": {
@@ -49,8 +49,8 @@
     },
     "assets/skill-template/SKILL.md": {
       "type": "file",
-      "bytes": 705,
-      "sha256": "5c9302b25af85a77173a30697bfa8073e6e54ee2e11d51985d3d56601d81e90c",
+      "bytes": 725,
+      "sha256": "ef6ae570c8c5f989b0c13626e2005ccb734e2b58b3de41e0927bce2551bbdd77",
       "executable": false
     },
     "references": {
@@ -74,10 +74,16 @@
       "sha256": "3d6b580a38b69e67e27e88965aff304697f61027758ad495cac8444c1d6e6d44",
       "executable": false
     },
+    "references/unseen-cases.md": {
+      "type": "file",
+      "bytes": 3648,
+      "sha256": "5b84122ed8ff19ba1ae79f91f067fc5cd0f15ebaf8ab24f9866bf77f2234f9a6",
+      "executable": false
+    },
     "references/validation-and-handoff.md": {
       "type": "file",
-      "bytes": 3390,
-      "sha256": "1ec483400992389c9dfb47bf181442169d3c6393694020d0e42e3925f32337ea",
+      "bytes": 3605,
+      "sha256": "fa0077134ef5a3dafb7f839c7db3187c04ec98cef8edf512d58c4fa46c276387",
       "executable": false
     },
     "scripts": {
@@ -95,6 +101,12 @@
       "sha256": "728f29bf77527d7539a2ce839a25206008982f154584dd213dbbd987cf5bb3fa",
       "executable": false
     },
+    "scripts/transfer.py": {
+      "type": "file",
+      "bytes": 7072,
+      "sha256": "7277deaa7065f2a410d65c0e47ddcb5d285ce621ed58b169f926f911238b169e",
+      "executable": false
+    },
     "tests": {
       "type": "directory"
     },
@@ -102,6 +114,12 @@
       "type": "file",
       "bytes": 5784,
       "sha256": "5c5483bd5f76817759d04cbf5463d2bf419edd7fb0d5a2ee9021ef9cdc61c965",
+      "executable": false
+    },
+    "tests/test_transfer.py": {
+      "type": "file",
+      "bytes": 4770,
+      "sha256": "6c40f5b2330259082f3b690977098174990d51f50e04615ad7cb0723ffbde068",
       "executable": false
     }
   }

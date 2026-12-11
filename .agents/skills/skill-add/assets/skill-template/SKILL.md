@@ -17,4 +17,4 @@ description: <Capability and the requests that should invoke it.>
 
 ## Validation and delivery
 
-<Commands and observable success criteria; where fresh evidence goes; how blockers and limits are reported; required discovery links.>
+<Commands and observable success criteria; unseen-case status; where fresh evidence goes; how blockers and limits are reported; required discovery links.>
