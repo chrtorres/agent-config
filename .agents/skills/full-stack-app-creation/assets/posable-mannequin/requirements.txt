@@ -1,0 +1,4 @@
+# Exact versions verified with tests/check_mannequin_app.py (browser + Blender checks). The app itself needs no Python.
+numpy==2.5.5
+pillow==13.0.0
+websocket-client==1.2.3

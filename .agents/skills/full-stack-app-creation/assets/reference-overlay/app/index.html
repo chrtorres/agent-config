@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference overlay review</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+</head>
+<body data-state="loading">
+<header class="top">
+  <h1 id="title">Reference overlay review</h1>
+  <p id="status" role="status" aria-live="polite">Loading review…</p>
+</header>
+<main class="layout">
+  <section class="stage-wrap" aria-label="Reference photo with the model overlaid from the matched camera">
+    <div id="stage" class="stage">
+      <img id="reference" alt="Reference photo">
+      <div id="viewport"></div>
+      <svg id="pins" aria-hidden="true"></svg>
+      <p id="free-badge" class="badge" hidden>Free view · overlay not aligned · press L to lock</p>
+    </div>
+    <div id="error" class="error" role="alert" hidden></div>
+  </section>
+  <aside class="panel">
+    <fieldset class="group">
+      <legend>Model version</legend>
+      <select id="model" aria-label="Model version"></select>
+      <p id="model-note" class="note"></p>
+    </fieldset>
+    <fieldset class="group">
+      <legend>Overlay</legend>
+      <label class="row">Opacity <input id="opacity" type="range" min="0" max="100" step="5" value="60"> <output id="opacity-out">60%</output></label>
+      <div class="buttons">
+        <button id="mode-shaded" type="button" aria-pressed="true">Shaded</button>
+        <button id="mode-silhouette" type="button" aria-pressed="false">Silhouette</button>
+        <button id="mode-mismatch" type="button" aria-pressed="false">Mismatch</button>
+      </div>
+      <div class="buttons">
+        <button id="blink" type="button" aria-pressed="false">Blink</button>
+        <button id="pins-toggle" type="button" aria-pressed="true">Landmarks</button>
+        <button id="lock" type="button" aria-pressed="true">Camera locked</button>
+      </div>
+      <p class="note">Keys: 1–9 version · [ ] opacity · S silhouette · D mismatch · B blink · P landmarks · L lock</p>
+    </fieldset>
+    <fieldset class="group">
+      <legend>Scores at the reference camera</legend>
+      <table class="scores">
+        <tbody>
+          <tr><th scope="row">Silhouette IoU <span class="tag check">check</span></th><td id="iou" data-value="">–</td></tr>
+          <tr><th scope="row">Fit landmarks, mean px <span class="tag fit">fit</span></th><td id="fit-mean" data-value="">–</td></tr>
+          <tr><th scope="row">Holdout landmarks, mean px <span class="tag check">check</span></th><td id="holdout-mean" data-value="">–</td></tr>
+          <tr><th scope="row">Worst landmark</th><td id="worst" data-value="">–</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Fit landmarks were used to place the model, so their error is not independent. Holdout landmarks and the silhouette are the checks.</p>
+      <ol id="landmark-list" class="landmarks"></ol>
+      <button id="export" type="button">Download scores (JSON)</button>
+      <a id="download-link" hidden></a>
+    </fieldset>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

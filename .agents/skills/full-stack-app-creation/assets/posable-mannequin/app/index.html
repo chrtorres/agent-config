@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posable mannequin</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/build/three.module.js", "three/addons/": "./vendor/examples/jsm/" } }
+</script>
+</head>
+<body data-state="loading">
+<header>
+  <h1 id="title">Posable mannequin</h1>
+  <p id="status" role="status">Loading the mannequin…</p>
+</header>
+<div id="error" role="alert" hidden></div>
+<main>
+  <section id="stage" aria-label="3D view">
+    <div id="viewport"></div>
+    <div id="views" role="group" aria-label="Camera view">
+      <button data-view="front" title="Front view (1)">Front</button>
+      <button data-view="side" title="Left side view (2)">Side</button>
+      <button data-view="back" title="Back view (3)">Back</button>
+      <button data-view="three-quarter" title="Three-quarter view (4)">¾</button>
+    </div>
+    <p id="hint">Drag a part to swing it · drag a white handle to reach (IK) · drag the blue handle to move the hips · drag empty space to orbit</p>
+  </section>
+
+  <aside id="panel">
+    <section aria-labelledby="h-pose">
+      <h2 id="h-pose">Pose</h2>
+      <label class="row">Part <select id="selected"></select></label>
+      <fieldset id="rotation">
+        <legend>Rotation in Blender's bone axes (XYZ Euler, degrees)</legend>
+        <div class="axis"><label for="rot-x">X</label><input type="range" id="rot-x-range" min="-180" max="180" step="1" aria-label="X rotation slider"><input type="number" id="rot-x" min="-180" max="180" step="0.5"></div>
+        <div class="axis"><label for="rot-y">Y</label><input type="range" id="rot-y-range" min="-180" max="180" step="1" aria-label="Y rotation slider"><input type="number" id="rot-y" min="-180" max="180" step="0.5"></div>
+        <div class="axis"><label for="rot-z">Z</label><input type="range" id="rot-z-range" min="-180" max="180" step="1" aria-label="Z rotation slider"><input type="number" id="rot-z" min="-180" max="180" step="0.5"></div>
+      </fieldset>
+      <p class="note" id="arrow-note">Arrow keys move a selected hand, foot or the hips 1 cm in the view plane (Shift: 5 cm, PageUp/PageDown: depth).</p>
+      <ul id="effectors" aria-label="Hands and feet"></ul>
+      <div class="buttons">
+        <button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Shift+Z">Redo</button>
+        <button id="reset-bone" title="R">Reset part</button><button id="reset-pose" title="Shift+R">Reset pose</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-library">
+      <h2 id="h-library">Pose library</h2>
+      <div class="row"><input id="pose-name" placeholder="Pose name" maxlength="60" aria-label="Pose name"><button id="save-pose">Save</button></div>
+      <ul id="library"></ul>
+      <div class="buttons">
+        <button id="export-pose">Download pose JSON</button>
+        <label class="file">Open pose JSON<input type="file" id="import" accept=".json,application/json"></label>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-png">
+      <h2 id="h-png">Reference image</h2>
+      <div class="row">
+        <label>Long edge <select id="png-size"><option>1024</option><option>2048</option><option>512</option></select></label>
+        <label><input type="checkbox" id="png-transparent" checked> Transparent background</label>
+      </div>
+      <button id="export-png">Export PNG of this view</button>
+    </section>
+
+    <section aria-labelledby="h-anim">
+      <h2 id="h-anim">Animation</h2>
+      <div class="row"><input type="range" id="frame" min="1" max="48" value="1" aria-label="Frame"><output id="frame-out">1</output></div>
+      <ol id="keys" aria-label="Keyed frames"></ol>
+      <div class="buttons">
+        <button id="key" title="K">Key this frame</button><button id="delete-key">Delete key</button>
+        <button id="play" aria-pressed="false" title="Space">Play</button>
+        <button id="paths" aria-pressed="false" title="M">Motion paths</button>
+        <button id="export-clip">Download clip JSON</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-palette">
+      <h2 id="h-palette">Palette</h2>
+      <div id="presets" class="buttons"></div>
+      <div class="row">
+        <label>Hue <input type="range" id="hue" min="0" max="359" value="30"></label>
+        <select id="harmony" aria-label="Harmony"><option value="complementary">Complementary</option><option value="analogous">Analogous</option><option value="triadic">Triadic</option></select>
+        <button id="generate">Generate</button>
+      </div>
+      <ul id="swatches" aria-label="Current palette"></ul>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+    <a id="download-link" hidden></a>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

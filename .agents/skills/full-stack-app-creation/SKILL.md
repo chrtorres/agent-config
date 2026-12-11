@@ -63,6 +63,22 @@ When an interface explains real structures or factual relationships, use [eviden
 
 For a local planner that discovers complete model revisions, remembers a valid selection and opens the exact GLB in integrated and standalone review, use [versioned 3D review applications](references/versioned-3d-review-app.md). Preserve pending engineering states in the UI and give retained preview processes an explicit cleanup lifecycle.
 
+## Reference overlay review
+
+When a model is matched to a reference photo, use [reference overlay review](references/reference-overlay-review.md) and its runnable [asset](assets/reference-overlay/README.md): the photo with the model laid over it from the matched camera, opacity, blink, silhouette and mismatch views, landmark pins with pixel errors, and silhouette IoU and fit/holdout landmark scores computed at the reference camera rather than the screen. Include an alignment control, match an independent offline computation and inject a camera fault before trusting the numbers.
+
+## Posable figure and pose export
+
+When someone needs to pose a figure in the browser and use the pose in Blender, use [posable figure and pose export](references/posable-mannequin.md) and its runnable [asset](assets/posable-mannequin/README.md): a Rigify basic-human mannequin with FK dragging and Blender-axis rotation fields, two-bone IK with planted feet, undo, a pose library, a reference PNG, a keyframed clip with motion paths, and `apply_pose.py` for Blender. Convert through world rotation relative to rest, then let Blender replay every export and judge joints, IK, the PNG silhouette and the clip before trusting them.
+
+## Creature locomotion
+
+When a creature must walk procedurally in the browser, including up walls and across ceilings, with planted feet, use [creature locomotion](references/creature-locomotion.md) and its runnable [asset](assets/creature-locomotion/README.md): ray-cast foot targets, analytic two-bone IK, a diagonal gait, a body that turns onto the surface ahead, and a gate that slows the body while a planted foot nears the end of its reach. Keep the simulation in a fixed-step module that Node can run, and judge the rendered node matrices with independent geometry.
+
+## Print cost and profile A/B
+
+When someone needs to price sliced print jobs or see which slicer settings differ between them, use [print cost and profile A/B](references/print-cost-ab.md) and its runnable [asset](assets/print-cost-ab/README.md). Files are read in the page and never uploaded. Cost covers material plus energy on buffered time, the settings are shown side by side with only the differences, and an infill-study table can be priced with the same numbers. Judge every number shown with an independent reading of the same files, and inject a pricing fault that the checks must catch.
+
 ## Model detail and surface review
 
 Use [model-detail review](references/model-detail-review.md) for same-camera browser comparisons of blockout and polished geometry, repeated edits, or visual materials and baked surface detail. Validate the exact generated GLB and the editable parameters together.
@@ -138,3 +154,5 @@ The optional [storage and JIT example](references/storage-and-jit.md) includes a
 Use `scripts/create_app.py --example activity-town --destination <new-app-directory>` for the [Activity Town example](references/live-state-and-browser-qa.md). It includes a Vite and Three.js frontend, a local Node activity relay, synthetic sessions, and Playwright checks for rendered geometry, navigation, and privacy.
 
 - [multi-package-integration-gates.md](references/multi-package-integration-gates.md) — worktree package loop, combined-gate failure diagnosis, differential testing, review by mutation including a visible-output no-op, whether a gate covers the commit, quota swap from the live model list
+- [reference-overlay-review.md](references/reference-overlay-review.md) — photo + matched-camera model overlay with mismatch view, landmark pins and IoU/fit/holdout scores; runnable app, Blender fixture with an alignment control, 39 browser checks and a field-of-view fault in [assets/reference-overlay](assets/reference-overlay/README.md)
+- [posable-mannequin.md](references/posable-mannequin.md) — browser posing (FK, two-bone IK, planted feet, library, PNG, clip with motion paths) on Rigify's basic-human metarig, poses in Blender's own numbers; runnable app, `apply_pose.py`, 72 browser + Blender checks and a rest-rotation fault in [assets/posable-mannequin](assets/posable-mannequin/README.md)

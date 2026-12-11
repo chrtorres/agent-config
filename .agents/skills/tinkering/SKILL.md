@@ -111,6 +111,8 @@ When the user asks "would this work?" or "should I use X or Y?", evaluate each o
 
 Use [slicer texture displacement](references/slicer-texture-displacement.md) for raised or engraved geometry on selected surfaces. Compare a smooth control with the baked trial using measured walls, protected fits and the actual toolpath. The shared example reproduces a printable-scale practice sleeve.
 
+To choose an infill pattern for a part from measured time, grams and self-crossings (rather than reputation), slice it once per pattern with [the infill pattern study](references/infill-pattern-study.md) and `scripts/infill_study.py`; the table also loads into the full-stack print cost A/B app.
+
 ### 6. 3D printer control via USB serial (Marlin / Creality-class)
 
 Driving an FDM printer (Ender-3-class, 8-bit Marlin, no probe) over its USB serial port
@@ -152,6 +154,8 @@ don't delete the user's old files) over USB streaming (`scripts/printer_stream.p
 `M290` babystep via a nudge file, aborts cold) which tethers the host for the whole job.
 Full command tables, slicing, and the babystep workflow: [3d-printer-serial-reference.md](references/3d-printer-serial-reference.md).
 
+**Strings or a tangle in a print?** First decide if it is overhang (plastic laid into air → fix the pose) or travel strings (fix travel settings): [stringing and overhang diagnosis](references/stringing-and-overhang-diagnosis.md). Run `scripts/check_stringing.py` on old vs new G-code before anything goes on the card, and put anti-string settings into a named profile variant the slicing script uses. If the SD card mounts read-only (FAT not cleanly unmounted), hand the user the unmount → `sudo fsck.fat -a` → mount commands from that reference; then copy into their own folder layout, `cmp`, and unmount.
+
 **Quote time with every print job.** Whenever you recommend, queue or hand off prints, list each file's
 slicer estimate (`grep -m1 "estimated printing time (normal mode)" <file>.gcode`) and grams
 (`filament used [g]`). Multiply the time by the number of copies, give the batch total, and add a 10–15%
@@ -175,10 +179,14 @@ When the user films themself so a shot can be measured and recreated from code (
 - [adb-inspection-reference.md](references/adb-inspection-reference.md) — ADB setup, common errors, full spec-pull command block
 - [hardware-evaluation-matrix.md](references/hardware-evaluation-matrix.md) — axes and scoring table for satellite hardware options
 - [3d-printer-serial-reference.md](references/3d-printer-serial-reference.md) — Marlin serial commands, safety invariants, manual leveling, slicing, SD workflow
+- [stringing-and-overhang-diagnosis.md](references/stringing-and-overhang-diagnosis.md) — overhang spaghetti vs travel strings, anti-string slicer deltas on top of the proven first layer, supports policy, read-only SD card recovery and clean hand-off
 - [first-layer-adhesion-recipe.md](references/first-layer-adhesion-recipe.md) — when every print spaghettis: derive the first-layer recipe from the vendor's own SD demo, the negative-Z-offset trap, clean-tearaway raft settings and raft footprint budget, and how to raise strength without touching the proven first layer
 - [first-layer-adhesion-provenance.md](references/first-layer-adhesion-provenance.md) — capture record for the above: extend-or-create comparison, user feedback and what each change did or did not verify, resource disposition, validation run
 - `scripts/check_print_window.py` — measure sliced G-code's real extrusion extents (start-block prime lines excluded by default) and check every file against a clip-safe window with an optional safety margin; non-zero exit on any violation
+- `scripts/check_stringing.py` — before a print goes on the SD card: rebuild each layer from its own extrusion and measure travel over open air (where strings form) and whether it was retracted first; compare old vs new slices. Pair it with a down-facing-overhang check of the STL pose: a cantilever printed into air looks like "stringing" but is spaghetti, and no retraction setting fixes it
+- [infill-pattern-study.md](references/infill-pattern-study.md) and `scripts/infill_study.py` — slice one part per infill pattern with the slicer CLI and read time, grams, infill length and infill self-crossings per layer back from the G-code; `tests/test_infill_study.py`
 - `scripts/vendor_gcode_profile.py` — summarise or `--diff` the first-layer settings of vendor/SD-card G-code (Simplify3D and PrusaSlicer dialects); reports the true first-layer height from the first extruding move
+- `tests/test_check_stringing.py` — synthetic-G-code tests for the stringing checker
 - `tests/test_print_window_tools.py` — behavioural tests for both helpers, synthetic fixtures only (`python3 -m unittest discover -s tests`)
 - `scripts/printer_serial.py` — one-off G-code / inspection / PID-tune-then-save / SD list / cooldown
 - `scripts/printer_stream.py` — stream a G-code file with live `M290` babystep injection; aborts cold

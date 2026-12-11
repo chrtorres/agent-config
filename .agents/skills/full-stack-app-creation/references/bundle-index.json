@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 20593,
-      "sha256": "b70cc5a8d40a26656572e777d24c2cc1e3d356895d808046d4a8e45ef91aae31",
+      "bytes": 23688,
+      "sha256": "ac40073c63dfd5e41179a9153fecad3c20d118514c40dee5f1de939a5e8034db",
       "executable": false
     },
     "assets": {
@@ -128,6 +128,162 @@
       "sha256": "8d759b1dec8f34086db9b932b8c69da2607b53d520a3d5abfb99da412b34b24d",
       "executable": false
     },
+    "assets/creature-locomotion": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/README.md": {
+      "type": "file",
+      "bytes": 2159,
+      "sha256": "1f9bd3a6a18367182f6615d95d99e5fccbb9d9a4c44e63e142416a5c30f6d7d8",
+      "executable": false
+    },
+    "assets/creature-locomotion/app": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/app/index.html": {
+      "type": "file",
+      "bytes": 1619,
+      "sha256": "21295b1cb7a2c0e3c6f49342242f79da10d52f2f4036267656897652be23767a",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/locomotion.js": {
+      "type": "file",
+      "bytes": 13595,
+      "sha256": "93ebabcce90ff3c1a129841e81b2055582f290d071d981c011c69f3dad884a23",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/main.js": {
+      "type": "file",
+      "bytes": 7111,
+      "sha256": "b10a11cf4804e621184d8e7e9e82046fb07fede4782791545d533cfc8e103c09",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/model": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/app/model/gecko.glb": {
+      "type": "file",
+      "bytes": 126440,
+      "sha256": "0f050c25c8fe33ce6a290e3780718d528907843d7ce37ec81583c6e9940bcc27",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/model/gecko.json": {
+      "type": "file",
+      "bytes": 267,
+      "sha256": "6f8a509fa5501eb9612975c99cc8b305f6b8782be00f060be2e7329946aae631",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/styles.css": {
+      "type": "file",
+      "bytes": 1290,
+      "sha256": "551a5e8f488a23d3a2fe5491592433c44d1170a81c0514074c4248fa2b044d26",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/vendor": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/app/vendor/LICENSE": {
+      "type": "file",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/vendor/build": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/app/vendor/build/three.core.js": {
+      "type": "file",
+      "bytes": 1474799,
+      "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/vendor/build/three.module.js": {
+      "type": "file",
+      "bytes": 658900,
+      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/vendor/examples": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/app/vendor/examples/jsm": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/app/vendor/examples/jsm/controls": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/app/vendor/examples/jsm/controls/OrbitControls.js": {
+      "type": "file",
+      "bytes": 40918,
+      "sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/vendor/examples/jsm/loaders": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/app/vendor/examples/jsm/loaders/GLTFLoader.js": {
+      "type": "file",
+      "bytes": 119861,
+      "sha256": "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/vendor/examples/jsm/utils": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/app/vendor/examples/jsm/utils/BufferGeometryUtils.js": {
+      "type": "file",
+      "bytes": 39153,
+      "sha256": "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7",
+      "executable": false
+    },
+    "assets/creature-locomotion/app/vendor/examples/jsm/utils/SkeletonUtils.js": {
+      "type": "file",
+      "bytes": 11535,
+      "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+      "executable": false
+    },
+    "assets/creature-locomotion/reproduce.sh": {
+      "type": "file",
+      "bytes": 1276,
+      "sha256": "8134c58740ba295f7c24c37558348eee7291e5dbe260f6172df9494f79c735bf",
+      "executable": true
+    },
+    "assets/creature-locomotion/requirements.txt": {
+      "type": "file",
+      "bytes": 149,
+      "sha256": "6cd7099b827172aa39cd65d26e3a38ce36f76c1f1855e469576d849ed7aa5b95",
+      "executable": false
+    },
+    "assets/creature-locomotion/tests": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/tests/check_gecko_app.py": {
+      "type": "file",
+      "bytes": 10758,
+      "sha256": "9d8c976f8dc815f21fa86ca93515cb8a4bb689eb227307536bfe101dab0dbabb",
+      "executable": false
+    },
+    "assets/creature-locomotion/tests/test_locomotion.mjs": {
+      "type": "file",
+      "bytes": 2200,
+      "sha256": "933eb64e217c4de8788002a1247966ad1882f1412ead7869971ce285d7cb7d09",
+      "executable": false
+    },
+    "assets/creature-locomotion/tools": {
+      "type": "directory"
+    },
+    "assets/creature-locomotion/tools/make_gecko.py": {
+      "type": "file",
+      "bytes": 3651,
+      "sha256": "bbddb2dfb50d1cf09715bd4b798f6db249ad95a220c687a0502b2a44da60bad3",
+      "executable": false
+    },
+    "assets/creature-locomotion/tools/serve.py": {
+      "type": "file",
+      "bytes": 848,
+      "sha256": "fcdd051ee50af3f7d64ff92e8eaa0769b84cf8ee191cae56e8436df4ab763764",
+      "executable": false
+    },
     "assets/footage-editor": {
       "type": "directory"
     },
@@ -139,8 +295,8 @@
     },
     "assets/footage-editor/README.md": {
       "type": "file",
-      "bytes": 29273,
-      "sha256": "25d06354ae953b91db176dc5d12c74b45ea3e12ff355747f2e42b46024d7a7c6",
+      "bytes": 29638,
+      "sha256": "954943c860ef842aa59da32df680b64ea70755e6db2c5632ce9e6600cab5301b",
       "executable": false
     },
     "assets/footage-editor/app": {
@@ -569,6 +725,12 @@
       "sha256": "66348387124de6fe70c753ba4a50db7c387549b0cb878c4c64a97dcfa8f73421",
       "executable": false
     },
+    "assets/footage-editor/tests/test_shirt.py": {
+      "type": "file",
+      "bytes": 3127,
+      "sha256": "bc6a251c0174c99292e34df83805e7054de73c5e418439261dc6861b34d59f03",
+      "executable": false
+    },
     "assets/footage-editor/tests/test_shots.py": {
       "type": "file",
       "bytes": 3731,
@@ -616,8 +778,8 @@
     },
     "assets/footage-editor/tools/blender_scene.py": {
       "type": "file",
-      "bytes": 15945,
-      "sha256": "723041020b7b437a8b46b3b7430bf946269b9f12235352ef19defaa1783a8742",
+      "bytes": 23148,
+      "sha256": "a6e53338dd521a1c6af7192794a2f3e30733f8188d11a92401b935cefa33e0f9",
       "executable": false
     },
     "assets/footage-editor/tools/build_splats.py": {
@@ -760,8 +922,8 @@
     },
     "assets/footage-editor/tools/recipe.py": {
       "type": "file",
-      "bytes": 5975,
-      "sha256": "4d72f418faebdb3ea72a95928555615478b442d2bcf44dd82055b8b3dbcf0939",
+      "bytes": 6301,
+      "sha256": "0b611f96ee1a25efe2a4b018ac110ded942a749579ca2fc6f580ce2fb5d795d9",
       "executable": false
     },
     "assets/footage-editor/tools/recording_style.py": {
@@ -772,8 +934,14 @@
     },
     "assets/footage-editor/tools/recreate.py": {
       "type": "file",
-      "bytes": 46086,
-      "sha256": "8127368491eaf4036bafe4b002323e72dbb0ab64f558da8673516053e8bf7d0f",
+      "bytes": 51507,
+      "sha256": "db7df06fbcc2f1910d57b2b70d7745155c90f058eb5b0f4addd1674ad2de9ed2",
+      "executable": false
+    },
+    "assets/footage-editor/tools/shirt.py": {
+      "type": "file",
+      "bytes": 3585,
+      "sha256": "b3b730875981b9c97c61eca79005cfbd2b338ed4bb9ef7a2a537defdcc992b43",
       "executable": false
     },
     "assets/footage-editor/tools/shots.py": {
@@ -1148,6 +1316,393 @@
       "sha256": "64a9f34bb4bb7bb38a4e89652c08aa55b8b4dcc5ac5f243292133e137a28ec6c",
       "executable": false
     },
+    "assets/posable-mannequin": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/README.md": {
+      "type": "file",
+      "bytes": 2363,
+      "sha256": "7737aa964250cf217cd16105974c5ec7ca88613e57a3b2b40fbf993685ec37e1",
+      "executable": false
+    },
+    "assets/posable-mannequin/app": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/app/app.js": {
+      "type": "file",
+      "bytes": 43315,
+      "sha256": "3fb0af041b5143026bfc38fd0195a0495ebcbc1e7a727fcdb9a7a78b32228633",
+      "executable": false
+    },
+    "assets/posable-mannequin/app/index.html": {
+      "type": "file",
+      "bytes": 4915,
+      "sha256": "a3fb09c9dbd3eb19dd681f4cbedd55c3e9cae1fc6c5caba80e753d663ef6b591",
+      "executable": false
+    },
+    "assets/posable-mannequin/app/styles.css": {
+      "type": "file",
+      "bytes": 3820,
+      "sha256": "0e1c6b0167237bec4cb7d6481baf1abfd9411899874ae0aaf87974df0afea152",
+      "executable": false
+    },
+    "assets/posable-mannequin/app/vendor": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/app/vendor/LICENSE": {
+      "type": "file",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "executable": false
+    },
+    "assets/posable-mannequin/app/vendor/build": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/app/vendor/build/three.core.js": {
+      "type": "file",
+      "bytes": 1474799,
+      "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "executable": false
+    },
+    "assets/posable-mannequin/app/vendor/build/three.module.js": {
+      "type": "file",
+      "bytes": 658900,
+      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "executable": false
+    },
+    "assets/posable-mannequin/app/vendor/examples": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/app/vendor/examples/jsm": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/app/vendor/examples/jsm/controls": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/app/vendor/examples/jsm/controls/OrbitControls.js": {
+      "type": "file",
+      "bytes": 40918,
+      "sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+      "executable": false
+    },
+    "assets/posable-mannequin/app/vendor/examples/jsm/loaders": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/app/vendor/examples/jsm/loaders/GLTFLoader.js": {
+      "type": "file",
+      "bytes": 119861,
+      "sha256": "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1",
+      "executable": false
+    },
+    "assets/posable-mannequin/app/vendor/examples/jsm/utils": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/app/vendor/examples/jsm/utils/BufferGeometryUtils.js": {
+      "type": "file",
+      "bytes": 39153,
+      "sha256": "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7",
+      "executable": false
+    },
+    "assets/posable-mannequin/app/vendor/examples/jsm/utils/SkeletonUtils.js": {
+      "type": "file",
+      "bytes": 11535,
+      "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+      "executable": false
+    },
+    "assets/posable-mannequin/blender": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/blender/apply_pose.py": {
+      "type": "file",
+      "bytes": 4626,
+      "sha256": "460ca08146d8f7e9de6a89ea572bce2c4922459a272f8633e24ba423bc354bf3",
+      "executable": false
+    },
+    "assets/posable-mannequin/blender/check_fresh_metarig.py": {
+      "type": "file",
+      "bytes": 1382,
+      "sha256": "4c268014ac218c4b86393f9c9cf02ed02d9bbba8aaf2b80a095b2573687d8527",
+      "executable": false
+    },
+    "assets/posable-mannequin/blender/make_mannequin.py": {
+      "type": "file",
+      "bytes": 6946,
+      "sha256": "a07a2f74c2639cb32d22b41344752377c973743613dfd96e65e0af97f57a2954",
+      "executable": false
+    },
+    "assets/posable-mannequin/blender/verify_exports.py": {
+      "type": "file",
+      "bytes": 6942,
+      "sha256": "18cb54083459a7bdc4fddbf64d11627a8927d963cfad1484faff129772dbf7a9",
+      "executable": false
+    },
+    "assets/posable-mannequin/reproduce.sh": {
+      "type": "file",
+      "bytes": 1893,
+      "sha256": "0ccb877f70c74ba44852d42e71b277d82f3a23b02c07ff1dbc8f9b43fb100808",
+      "executable": true
+    },
+    "assets/posable-mannequin/requirements.txt": {
+      "type": "file",
+      "bytes": 172,
+      "sha256": "909aa906dfbca7aff7d5730551ded75025289c2dfa7a5a2027ba9f5ff7c5d8da",
+      "executable": false
+    },
+    "assets/posable-mannequin/tests": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/tests/check_mannequin_app.py": {
+      "type": "file",
+      "bytes": 31120,
+      "sha256": "dff578b0939fe51b8c634b70aa79e7bae0e9fecd05083eab33294c6300cf23f7",
+      "executable": false
+    },
+    "assets/posable-mannequin/tools": {
+      "type": "directory"
+    },
+    "assets/posable-mannequin/tools/build_review.py": {
+      "type": "file",
+      "bytes": 1158,
+      "sha256": "43f3343107603edb4fbefd5489ea5bc828d731f6b26b4eed259e50269fd2b833",
+      "executable": false
+    },
+    "assets/posable-mannequin/tools/serve.py": {
+      "type": "file",
+      "bytes": 848,
+      "sha256": "fcdd051ee50af3f7d64ff92e8eaa0769b84cf8ee191cae56e8436df4ab763764",
+      "executable": false
+    },
+    "assets/print-cost-ab": {
+      "type": "directory"
+    },
+    "assets/print-cost-ab/README.md": {
+      "type": "file",
+      "bytes": 2083,
+      "sha256": "9b8b3d7e970a8c0a16cc83a05382cbb51397386c54d17c320f62e734c5f8c170",
+      "executable": false
+    },
+    "assets/print-cost-ab/app": {
+      "type": "directory"
+    },
+    "assets/print-cost-ab/app/app.js": {
+      "type": "file",
+      "bytes": 8287,
+      "sha256": "c3896f23e0f7cbc0fa52c79e872cf62f359d51a5188523de6abefa8c1b41d442",
+      "executable": false
+    },
+    "assets/print-cost-ab/app/gcode.js": {
+      "type": "file",
+      "bytes": 2750,
+      "sha256": "61c35f114feb032bab40f60dab2338e2855cfb15875a1eb6af47ef4ffa9deec5",
+      "executable": false
+    },
+    "assets/print-cost-ab/app/index.html": {
+      "type": "file",
+      "bytes": 3715,
+      "sha256": "c3b4971456f504cb701768c35daaee7d6e5f8019a240461c240aebb30c39365d",
+      "executable": false
+    },
+    "assets/print-cost-ab/app/styles.css": {
+      "type": "file",
+      "bytes": 3134,
+      "sha256": "84e567e980ffd82ab6de1eba5bb3078619b4853755bc3a5b1b170fd2e1415d71",
+      "executable": false
+    },
+    "assets/print-cost-ab/fixture": {
+      "type": "directory"
+    },
+    "assets/print-cost-ab/fixture/make_fixture.py": {
+      "type": "file",
+      "bytes": 2414,
+      "sha256": "195308b870fe14e9dc1498e0714b29fb027350d13ab8694f89f6f8537f804573",
+      "executable": false
+    },
+    "assets/print-cost-ab/reproduce.sh": {
+      "type": "file",
+      "bytes": 1230,
+      "sha256": "3533bc37918dad856c5b2b9ea20e86fdd0214b0508cbc9aa02cae9d9f12f589e",
+      "executable": true
+    },
+    "assets/print-cost-ab/requirements.txt": {
+      "type": "file",
+      "bytes": 132,
+      "sha256": "dfe22f924050574c1a958b2dd605f66dfcf6454a4e0710c753a358e253b36c24",
+      "executable": false
+    },
+    "assets/print-cost-ab/tests": {
+      "type": "directory"
+    },
+    "assets/print-cost-ab/tests/check_cost_app.py": {
+      "type": "file",
+      "bytes": 14528,
+      "sha256": "4229047e63621d74c2d2b2f68a4e64611d9a1813b22e3b5764c53dae8610711d",
+      "executable": false
+    },
+    "assets/print-cost-ab/tools": {
+      "type": "directory"
+    },
+    "assets/print-cost-ab/tools/serve.py": {
+      "type": "file",
+      "bytes": 848,
+      "sha256": "fcdd051ee50af3f7d64ff92e8eaa0769b84cf8ee191cae56e8436df4ab763764",
+      "executable": false
+    },
+    "assets/reference-overlay": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/README.md": {
+      "type": "file",
+      "bytes": 2007,
+      "sha256": "95615e0dd2fee963b5c6c6dcbce4fbe315db5816caeac064ad567517b561a725",
+      "executable": false
+    },
+    "assets/reference-overlay/app": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/app/app.js": {
+      "type": "file",
+      "bytes": 20484,
+      "sha256": "fec9ae251a07e25ae434b419727e57787b56460a2af9a481667449c35eba6300",
+      "executable": false
+    },
+    "assets/reference-overlay/app/index.html": {
+      "type": "file",
+      "bytes": 3248,
+      "sha256": "ac6f1ffb90f86dfae39579ae5eec7456fe45552577e55bfe60705bfca8234f1a",
+      "executable": false
+    },
+    "assets/reference-overlay/app/styles.css": {
+      "type": "file",
+      "bytes": 3041,
+      "sha256": "fcde882449c8fd8df9a47e5eb846e1abc9894bbe38da9b4f16e72e8a87353988",
+      "executable": false
+    },
+    "assets/reference-overlay/app/vendor": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/app/vendor/LICENSE": {
+      "type": "file",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "executable": false
+    },
+    "assets/reference-overlay/app/vendor/build": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/app/vendor/build/three.core.js": {
+      "type": "file",
+      "bytes": 1474799,
+      "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "executable": false
+    },
+    "assets/reference-overlay/app/vendor/build/three.module.js": {
+      "type": "file",
+      "bytes": 658900,
+      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "executable": false
+    },
+    "assets/reference-overlay/app/vendor/examples": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/app/vendor/examples/jsm": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/app/vendor/examples/jsm/controls": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/app/vendor/examples/jsm/controls/OrbitControls.js": {
+      "type": "file",
+      "bytes": 40918,
+      "sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+      "executable": false
+    },
+    "assets/reference-overlay/app/vendor/examples/jsm/loaders": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/app/vendor/examples/jsm/loaders/GLTFLoader.js": {
+      "type": "file",
+      "bytes": 119861,
+      "sha256": "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1",
+      "executable": false
+    },
+    "assets/reference-overlay/app/vendor/examples/jsm/utils": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/app/vendor/examples/jsm/utils/BufferGeometryUtils.js": {
+      "type": "file",
+      "bytes": 39153,
+      "sha256": "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7",
+      "executable": false
+    },
+    "assets/reference-overlay/app/vendor/examples/jsm/utils/SkeletonUtils.js": {
+      "type": "file",
+      "bytes": 11535,
+      "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+      "executable": false
+    },
+    "assets/reference-overlay/fixture": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/fixture/make_fixture.py": {
+      "type": "file",
+      "bytes": 8988,
+      "sha256": "01090d6e7068fdd8e20c72bc2bd0286fc4131f9e9fe02999fff7e62f31de9c32",
+      "executable": false
+    },
+    "assets/reference-overlay/fixture/split_truth.py": {
+      "type": "file",
+      "bytes": 474,
+      "sha256": "4c6ba3f6cd03aa51d5c1a6598744e3d7cb7636f4b50c754dbd31afa7b3525ad3",
+      "executable": false
+    },
+    "assets/reference-overlay/reproduce.sh": {
+      "type": "file",
+      "bytes": 1733,
+      "sha256": "9a6fa6d6c39916c5cea6b5c6d319d4d0407c9c436b9a7342096686dcf60aea82",
+      "executable": true
+    },
+    "assets/reference-overlay/requirements.txt": {
+      "type": "file",
+      "bytes": 164,
+      "sha256": "0b0f617ef7aee5ae7415242b9a42cac6f360ab4ea39ffcd5264e218e3f8b3773",
+      "executable": false
+    },
+    "assets/reference-overlay/tests": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/tests/check_overlay_app.py": {
+      "type": "file",
+      "bytes": 15856,
+      "sha256": "631bfd338c8435cda297a953d16ff25cbc9b8f13442f7be68f7cf68e99e6749a",
+      "executable": false
+    },
+    "assets/reference-overlay/tests/test_validate_review.py": {
+      "type": "file",
+      "bytes": 3512,
+      "sha256": "8f63c788f981aec4c0988434e5c419cbc8bfdaa9571ac6024b6ea83e2f058268",
+      "executable": false
+    },
+    "assets/reference-overlay/tools": {
+      "type": "directory"
+    },
+    "assets/reference-overlay/tools/build_review.py": {
+      "type": "file",
+      "bytes": 2464,
+      "sha256": "8112079dc7c88a197a9ea679aa0fb027e2a1abb6be47cf4bacb676ef71aa395b",
+      "executable": false
+    },
+    "assets/reference-overlay/tools/serve.py": {
+      "type": "file",
+      "bytes": 848,
+      "sha256": "fcdd051ee50af3f7d64ff92e8eaa0769b84cf8ee191cae56e8436df4ab763764",
+      "executable": false
+    },
+    "assets/reference-overlay/tools/validate_review.py": {
+      "type": "file",
+      "bytes": 3534,
+      "sha256": "ce684a1394844d6b3fafb3990156c366f53d1ac6a5e14c6686a97389e7d76225",
+      "executable": false
+    },
     "assets/storage-app": {
       "type": "directory"
     },
@@ -1346,6 +1901,12 @@
       "sha256": "dee2bd14e7f7abb7e6841d5a595d61379e6785a1a97ab0114d90371ba8297fcf",
       "executable": false
     },
+    "references/creature-locomotion.md": {
+      "type": "file",
+      "bytes": 5092,
+      "sha256": "0f2600d9a415777d902ddb200bfaabc0d159a6086e6d5ae9416c6ceee85aa069",
+      "executable": false
+    },
     "references/dependencies.md": {
       "type": "file",
       "bytes": 4009,
@@ -1523,10 +2084,28 @@
       "sha256": "c885dfc625fb26efe0c78681b9a22c709445361a83120d106097d6f72d5de505",
       "executable": false
     },
+    "references/posable-mannequin.md": {
+      "type": "file",
+      "bytes": 7067,
+      "sha256": "b27f359dad4196e4b4f7e30f18ff6ccb42e9b1c9e4798f79c31c80509abdc0d9",
+      "executable": false
+    },
+    "references/print-cost-ab.md": {
+      "type": "file",
+      "bytes": 3836,
+      "sha256": "c6c75f3ebf8dcc6cf44f4f1e9235c35c894739691042de7e634c78ffc984b577",
+      "executable": false
+    },
     "references/real-world-physics.md": {
       "type": "file",
       "bytes": 7678,
       "sha256": "1fe89300baf59939c2f4d87465a83f4282b34b67829c101b63a8a42a044af017",
+      "executable": false
+    },
+    "references/reference-overlay-review.md": {
+      "type": "file",
+      "bytes": 7061,
+      "sha256": "108e2f143b6c069d487bf1b0e9417c0154e20a4fd471dbbc57a1cc1b4fc4e4c1",
       "executable": false
     },
     "references/resources.md": {
@@ -1656,6 +2235,30 @@
       "type": "file",
       "bytes": 3252,
       "sha256": "ec95fefd791b96892c04e4cd3c74a87ac93688ce53f396ddbe0634eec1b460ef",
+      "executable": false
+    },
+    "tests/test_creature_locomotion.py": {
+      "type": "file",
+      "bytes": 1606,
+      "sha256": "75fa02885af2ce40b4d632cc40ee438b99c1ecad936852f4810ed859eb2fd989",
+      "executable": false
+    },
+    "tests/test_posable_mannequin.py": {
+      "type": "file",
+      "bytes": 3020,
+      "sha256": "a26b8ecdf7ed0af50f3a6980d1dfd99505224e5c26c52cf6247755f9eaf31fad",
+      "executable": false
+    },
+    "tests/test_print_cost_ab.py": {
+      "type": "file",
+      "bytes": 3350,
+      "sha256": "eb39eee78d828fac10a3e2cf1d7a45726026e319feb6fd6120ff3f3131aadf46",
+      "executable": false
+    },
+    "tests/test_reference_overlay.py": {
+      "type": "file",
+      "bytes": 1860,
+      "sha256": "70b48f08b89d87374e697fb9602456caef46971564cf432dd149e5d843495273",
       "executable": false
     },
     "tests/test_requirements.py": {

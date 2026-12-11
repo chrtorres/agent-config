@@ -1,0 +1,1 @@
+{"seed": 5, "scatter": {"min_distance": 0.6, "density": 6.0, "max_slope_deg": 35}, "drop": {"count": 36}, "splines": {"cable_sag": 2.0, "cable_span": 16.0}}

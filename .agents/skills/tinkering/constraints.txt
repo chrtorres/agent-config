@@ -1,2 +1,3 @@
-# Exact versions verified on 2026-12-01 (system Python 3.10): tinkering test suite and printer script imports.
+# Exact versions verified on 2026-12-01 (system Python 3.10): tinkering test suite and printer script imports; numpy added 2026-12-08 (check_stringing.py).
 pyserial==3.5
+numpy==2.5.5

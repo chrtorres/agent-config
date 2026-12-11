@@ -4,6 +4,7 @@
                                            [--fov 70] [--lens rectilinear|fisheye_equidistant] [--look]
   recreate.py new RECIPE.json --move backflip [--count 2] [--rise 0.7] [--slow-motion 1] [--camera-height 1.3] ...
   recreate.py render RECIPE.json OUT.mp4 [--scale 0.5] [--frames N] [--samples 24] [--blender blender]
+  recreate.py shirt OUT_DIR [--steps 6] [--start 1] [--stop 0.08] [--yaw 58]
   recreate.py score REFERENCE.mp4 RENDERED.mp4
 
 measure reads the clip once. Nothing from it is written except the recipe,
@@ -698,10 +699,57 @@ def new_recipe(move="backflip", performer_height=1.75, rise=.7, slow_motion=1., 
                             timing={"slow_motion": slow_motion}, light=dict(R.DEFAULT["light"], **(light or {}))))
 
 
+def _linear_srgb(channel):
+    channel = float(channel)
+    return channel/12.92 if channel <= .04045 else ((channel+.055)/1.055)**2.4
+
+
+def _linear_rgb(rgb):
+    return [round(_linear_srgb(channel), 4) for channel in rgb]
+
+
+def shirt_recipe(steps=6, start=1., stop=.08, height=1.7, yaw_deg=-48., distance=1.25, fov=26., pitch=0.,
+                 width=720, height_px=1080, samples=24):
+    """A still three-quarter mannequin whose shirt opacity decreases one step per frame.
+
+    The body does not move. Trim stays opaque in the renderer, so the garment's
+    edges remain while the cloth opens onto the torso behind it. Colours are a
+    peach display mannequin, a white crop top and a grey studio, stored in linear
+    light. Nothing here is a measured body.
+    """
+    from shirt import opacity_ramp
+    pose = body_pose(height)
+    yaw = math.radians(yaw_deg)
+    cosine, sine = math.cos(yaw), math.sin(yaw)
+    turned = pose.copy()
+    turned[:, 0] = pose[:, 0]*cosine-pose[:, 1]*sine
+    turned[:, 1] = pose[:, 0]*sine+pose[:, 1]*cosine
+    opacities = opacity_ramp(start, stop, steps)
+    hip_z = round(STAND_HEIGHT["hip"]*height, 4)
+    motion = {"root": [[0., distance, hip_z] for _ in opacities],
+              "landmarks": [np.round(turned, 4).tolist() for _ in opacities]}
+    skin, cloth, trim = _linear_rgb((.89, .66, .54)), _linear_rgb((.95, .93, .91)), _linear_rgb((.98, .98, .98))
+    studio = _linear_rgb((.46, .46, .47))
+    camera = {"lens": "rectilinear", "fov_deg": fov, "height_m": round(hip_z+.12*height, 4), "pitch_deg": pitch,
+              "roll_deg": 0., "distance_m": distance, "offset_m": 0.}
+    return R.validate(R.new(
+        frame={"width": width, "height": height_px, "fps": 2., "frames": steps},
+        camera=camera,
+        performer={"height_m": height, "motion": motion,
+                   "colors": {"top": cloth, "bottom": skin, "shoes": _linear_rgb((.72, .72, .72)),
+                              "skin": skin, "hair": skin},
+                   "shirt": {"opacity": opacities, "color": cloth, "trim": trim, "clearance_m": .008}},
+        light={"sun_elevation_deg": 32., "sun_azimuth_deg": 40., "sun_strength": 1.3, "sky_turbidity": 2.,
+               "ground_color": studio},
+        scene={"slab_m": .6, "blocks": [], "studio": studio},
+        render={"samples": samples, "seed": 7, "motion_blur": 0., "view_transform": "Standard",
+                "white_balance": False}))
+
+
 # ------------------------------------------------------------------ rendering
 
 def render(recipe_path, output, scale=.5, frames=None, samples=None, blender="blender", look=True, keep_frames=None,
-           cpu=False):
+           cpu=False, extra_settings=None):
     """Render a recipe with Blender, encode H.264, then apply the recipe's recorded look when it has one."""
     import av
     from fractions import Fraction
@@ -710,6 +758,8 @@ def render(recipe_path, output, scale=.5, frames=None, samples=None, blender="bl
     with tempfile.TemporaryDirectory(dir="/dev/shm" if Path("/dev/shm").is_dir() else None) as scratch:
         work = Path(scratch)
         settings = {"scale": scale, "frames": frames, "samples": samples, "device": "cpu" if cpu else "auto"}
+        if extra_settings:
+            settings.update(extra_settings)
 
         def blender_frames(options, folder):
             (work/"settings.json").write_text(json.dumps(options))
@@ -724,13 +774,15 @@ def render(recipe_path, output, scale=.5, frames=None, samples=None, blender="bl
             return found
 
         import cv2
-        balance = recipe["light"].get("ground_color") and (recipe.get("render") or {}).get("view_transform") == "Standard"
+        render_opts = recipe.get("render") or {}
+        balance = (recipe["light"].get("ground_color") and render_opts.get("view_transform") == "Standard"
+                   and render_opts.get("white_balance", True))
         gain = None
         if balance:
             # Exposure and white balance, as a camera sets them: per-channel gains (in linear light) that bring
             # the rendered ground strip to the ground colour measured from the reference. Found on a one-frame
             # preview; the measured sky, which the camera sees directly, is pre-divided by the same gains.
-            preview = blender_frames(dict(settings, frames=1), "preview")[0]
+            preview = blender_frames(dict(settings, frames=1, export_glb=None), "preview")[0]
             first = cv2.cvtColor(cv2.imread(str(preview)), cv2.COLOR_BGR2RGB)
             h, w = first.shape[:2]
             strip = first[int(h*.93):, int(w*.05):int(w*.95)].reshape(-1, 3)
@@ -795,6 +847,39 @@ def score(reference, rendered, model, style_model=None):
             "look_match": round(look, 1), "look_groups": groups}
 
 
+def _contact_sheet(folder, opacities, dest):
+    """One labelled still per opacity, left to right, opaque first."""
+    import cv2
+    frames = sorted(Path(folder).glob("*.png"))
+    if len(frames) != len(opacities):
+        raise RuntimeError(f"Expected {len(opacities)} shirt frames, found {len(frames)}.")
+    images = [cv2.imread(str(path)) for path in frames]
+    labelled = []
+    for image, opacity in zip(images, opacities):
+        tile = image.copy()
+        cv2.rectangle(tile, (0, 0), (tile.shape[1], 36), (40, 40, 40), -1)
+        cv2.putText(tile, f"opacity {opacity:.2f}", (12, 26), cv2.FONT_HERSHEY_SIMPLEX, .7, (245, 245, 245), 2, cv2.LINE_AA)
+        labelled.append(tile)
+    cv2.imwrite(str(dest), cv2.hconcat(labelled))
+
+
+def write_shirt_study(out_dir, steps=6, start=1., stop=.08, height=1.7, yaw_deg=58., samples=24, scale=1.,
+                      blender="blender", cpu=False):
+    """Write the recipe, the opacity steps, a contact sheet and a review GLB."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out/"review").mkdir(parents=True, exist_ok=True)
+    recipe = shirt_recipe(steps=steps, start=start, stop=stop, height=height, yaw_deg=yaw_deg, samples=samples)
+    R.save(recipe, out/"recipe.json")
+    report = render(out/"recipe.json", out/"opacity.mp4", scale=scale, samples=samples, blender=blender,
+                    look=False, keep_frames=out/"frames", cpu=cpu,
+                    extra_settings={"export_glb": str((out/"review"/"model.glb").resolve())})
+    _contact_sheet(out/"frames", recipe["performer"]["shirt"]["opacity"], out/"contact.png")
+    report["opacities"] = recipe["performer"]["shirt"]["opacity"]
+    report["recipe"] = str(out/"recipe.json")
+    return report
+
+
 # ------------------------------------------------------------------ command line
 
 def main():
@@ -836,6 +921,17 @@ def main():
     r.add_argument("--no-look", action="store_true")
     r.add_argument("--keep-frames", type=Path)
     r.add_argument("--cpu", action="store_true", help="render on the CPU (no supported GPU)")
+    sh = commands.add_parser("shirt", help="render a still mannequin while the shirt opacity steps down")
+    sh.add_argument("out_dir", type=Path)
+    sh.add_argument("--steps", type=int, default=6)
+    sh.add_argument("--start", type=float, default=1.)
+    sh.add_argument("--stop", type=float, default=.08)
+    sh.add_argument("--height", type=float, default=1.7)
+    sh.add_argument("--yaw", type=float, default=58., help="degrees; turns the mannequin toward a three-quarter view")
+    sh.add_argument("--samples", type=int, default=24)
+    sh.add_argument("--scale", type=float, default=1.)
+    sh.add_argument("--blender", default="blender")
+    sh.add_argument("--cpu", action="store_true")
     s = commands.add_parser("score")
     s.add_argument("reference", type=Path)
     s.add_argument("rendered", type=Path)
@@ -859,6 +955,9 @@ def main():
         elif args.command == "render":
             print(json.dumps(render(args.recipe, args.output, args.scale, args.frames, args.samples, args.blender,
                                     not args.no_look, args.keep_frames, args.cpu), default=str))
+        elif args.command == "shirt":
+            print(json.dumps(write_shirt_study(args.out_dir, args.steps, args.start, args.stop, args.height, args.yaw,
+                                              args.samples, args.scale, args.blender, args.cpu), default=str))
         else:
             print(json.dumps(score(args.reference, args.rendered, args.model, args.style_model)))
     except (ValueError, OSError, RuntimeError) as error:

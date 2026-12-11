@@ -1,0 +1,2 @@
+# Exact version verified with tests/check_cost_app.py (the browser checks). The app itself needs no Python.
+websocket-client==1.2.3

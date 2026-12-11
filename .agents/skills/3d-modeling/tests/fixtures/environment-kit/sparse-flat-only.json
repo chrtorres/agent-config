@@ -1,0 +1,1 @@
+{"seed": 11, "scatter": {"min_distance": 2.5, "max_slope_deg": 15, "density": 1.0}, "splines": {"cable_sag": 0.3, "post_spacing": 3.0}, "weather": {"snow_depth": 0.3, "snow_min_up": 0.95}}

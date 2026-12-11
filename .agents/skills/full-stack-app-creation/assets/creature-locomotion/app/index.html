@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gecko locomotion playground</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+</head>
+<body data-state="loading">
+<main>
+  <div id="view" aria-label="3D view of the gecko in a box room"></div>
+  <aside>
+    <h1>Gecko locomotion</h1>
+    <p class="sub">Ray-cast foot targets, two-bone IK legs, diagonal gait, floor → wall → ceiling. Fixed 60 Hz steps, so every frame can be replayed exactly.</p>
+    <div class="controls">
+      <button id="play" aria-pressed="true">Pause</button>
+      <button id="restart">Restart</button>
+      <label>Frame <input id="frame" type="range" min="0" max="2700" step="1" value="0"></label>
+      <output id="frame-out">0</output>
+      <label class="check"><input id="follow" type="checkbox" checked> Follow camera</label>
+      <label class="check"><input id="show-rays" type="checkbox" checked> Show foot targets</label>
+    </div>
+    <dl id="stats">
+      <dt>Surface</dt><dd id="s-surface">–</dd>
+      <dt>Time</dt><dd id="s-time">–</dd>
+      <dt>Steps taken</dt><dd id="s-steps">–</dd>
+      <dt>Planted-foot slide (max)</dt><dd id="s-slide">–</dd>
+      <dt>Planted feet out of reach</dt><dd id="s-reach">–</dd>
+      <dt>Gait rule breaks</dt><dd id="s-pairs">–</dd>
+    </dl>
+    <p id="msg" role="status"></p>
+  </aside>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

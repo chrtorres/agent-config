@@ -2,8 +2,9 @@
 
 A recipe describes a shot with variables only: frame format, camera (lens,
 field of view, height, pitch, distance), performer (height, clothing colours,
-motion), timing (slow-motion factor), light (sun direction, sky and ground
-colours), simple scenery blocks, and optionally a learned recording look.
+motion, and an optional sheer shirt), timing (slow-motion factor), light
+(sun direction, sky and ground colours), simple scenery blocks or a flat
+studio colour, and optionally a learned recording look.
 
 A recipe can be filled three ways, and all produce the same document:
 - measured from a clip with `recreate.py measure` (the clip is read once and
@@ -22,6 +23,8 @@ import copy
 import json
 import math
 from pathlib import Path
+
+import shirt
 
 VERSION = 1
 
@@ -112,6 +115,10 @@ def validate(recipe):
             raise ValueError("Motion needs matching root and landmarks lists.")
         if any(len(frame_points) != 33 for frame_points in body):
             raise ValueError("Each motion frame needs 33 landmarks.")
+    # Optional. Absent means the top stays painted on the body, as every older recipe rendered.
+    if recipe["performer"].get("shirt") is not None:
+        shirt.normalize_shirt(recipe["performer"]["shirt"])
+    shirt.studio_color(recipe.get("scene") or {})
     return recipe
 
 

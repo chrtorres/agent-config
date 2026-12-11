@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print cost and profile A/B</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="loading">
+<header>
+  <h1>Print cost and profile A/B</h1>
+  <p class="sub">Drop sliced G-code files. Everything is read in this browser tab; nothing is uploaded.</p>
+</header>
+<main>
+  <section class="panel" aria-labelledby="in-h">
+    <h2 id="in-h">Your numbers</h2>
+    <div class="inputs">
+      <label>Filament price <span class="unit">per kg</span><input id="price-kg" type="number" min="0" step="0.01" value="20"></label>
+      <label>Printer power <span class="unit">watts, average</span><input id="watts" type="number" min="0" step="1" value="120"></label>
+      <label>Electricity <span class="unit">per kWh</span><input id="price-kwh" type="number" min="0" step="0.001" value="0.15"></label>
+      <label>Buffer on time <span class="unit">%</span><input id="buffer" type="number" min="0" max="100" step="1" value="12"></label>
+    </div>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-describedby="drop-help">
+      <strong>Drop G-code here</strong> or <label class="pick">choose files<input id="files" type="file" accept=".gcode,.gco,.g" multiple></label>
+      <p id="drop-help">Reads the time, weight and settings that PrusaSlicer writes in its comment blocks. OrcaSlicer lines are recognised too but have not been tested on a real Orca file.</p>
+    </div>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="cost-h">
+    <div class="row"><h2 id="cost-h">Cost per part</h2>
+      <div class="actions"><button id="export-csv" disabled>Export CSV</button><button id="clear" disabled>Clear</button></div></div>
+    <div class="scroll"><table id="cost">
+      <thead><tr><th scope="col">File</th><th scope="col">Slicer</th><th scope="col" class="n">Time</th><th scope="col" class="n">With buffer</th>
+        <th scope="col" class="n">Filament g</th><th scope="col" class="n">Material</th><th scope="col" class="n">Energy</th><th scope="col" class="n">Total</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><th scope="row">Batch</th><td></td><td class="n" id="sum-time"></td><td class="n" id="sum-time-buf"></td><td class="n" id="sum-g"></td><td class="n" id="sum-mat"></td><td class="n" id="sum-en"></td><td class="n" id="sum-total"></td><td></td></tr></tfoot>
+    </table></div>
+    <p class="empty" id="cost-empty">No files yet.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="diff-h">
+    <div class="row"><h2 id="diff-h">Settings side by side</h2>
+      <label class="toggle"><input id="only-diff" type="checkbox" checked> Only settings that differ</label>
+      <input id="filter" type="search" placeholder="Filter settings (e.g. bridge)" aria-label="Filter settings"></div>
+    <div class="scroll"><table id="diff"><thead></thead><tbody></tbody></table></div>
+    <p class="empty" id="diff-empty">Add two or more files to compare their settings.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="inf-h">
+    <div class="row"><h2 id="inf-h">Infill study</h2>
+      <label class="pick">Load infill_table.json<input id="infill-file" type="file" accept=".json"></label></div>
+    <div class="scroll"><table id="infill"><thead></thead><tbody></tbody></table></div>
+    <p class="empty" id="inf-empty">Load the table written by the infill study to price every pattern with your numbers.</p>
+  </section>
+</main>
+<a id="download-link" hidden></a>
+<script type="module" src="app.js"></script>
+</body>
+</html>

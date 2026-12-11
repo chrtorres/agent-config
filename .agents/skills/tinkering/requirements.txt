@@ -2,3 +2,4 @@
 # Check before use:  <python> scripts/check_requirements.py [--for <file-or-topic>]
 # Topics: printer, android, usb, audio, render. Install only after the user approves.
 pyserial>=3.5   # import: serial; for: scripts/printer_serial.py, scripts/printer_stream.py, printer
+numpy>=1.21   # import: numpy; for: scripts/check_stringing.py, printer

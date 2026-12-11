@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 38644,
-      "sha256": "5e345a566892edec2f805fb5d7d5460a8eb0265932a6f0bf3be9231b92513d4d",
+      "bytes": 42436,
+      "sha256": "4b209e0ceee036d10db566610c9b4ed215d3d1a798c07aabc72b6d2a5adafb94",
       "executable": false
     },
     "assets": {
@@ -506,6 +506,12 @@
       "sha256": "20eeb7e9cea1f53a6c0fb22164e55cca985cc213211cc9dd87abd5601c22c132",
       "executable": false
     },
+    "references/clip-retarget.md": {
+      "type": "file",
+      "bytes": 4837,
+      "sha256": "8763b8fe48630c4f736b2a9e0de4f1be9eddd0ef28ea2a0e9371ae4a07587e99",
+      "executable": false
+    },
     "references/code-video-provenance.md": {
       "type": "file",
       "bytes": 2785,
@@ -514,8 +520,8 @@
     },
     "references/code-video.md": {
       "type": "file",
-      "bytes": 4434,
-      "sha256": "f37ed8e9f9f41914405d2622ca0c2cc7a180866eaaa43990b8465f6d0096bb93",
+      "bytes": 5006,
+      "sha256": "74478d8b2ecc67dd6350a3294163dd5f45c54b042eb537205c73bf70d9f970d5",
       "executable": false
     },
     "references/combined-review-provenance.md": {
@@ -552,6 +558,12 @@
       "type": "file",
       "bytes": 5076,
       "sha256": "0b85d2c1d964c6c1a3dc24949842b7c0872d55dd6ef7ec7da899ad2f77bb42bf",
+      "executable": false
+    },
+    "references/environment-kit.md": {
+      "type": "file",
+      "bytes": 5856,
+      "sha256": "6cd73868c2e59ce318d9fa2da70062a8be40290255f92f00b5a1451e48157cf0",
       "executable": false
     },
     "references/exploded-part-labels.md": {
@@ -614,6 +626,12 @@
       "sha256": "6c79228a789c9e276b2fc41bf09840320769af73c521d989630e9ed86b7e1430",
       "executable": false
     },
+    "references/modelling-tricks.md": {
+      "type": "file",
+      "bytes": 9122,
+      "sha256": "21b6532dfdd499d4bec2aed218092d684b81ef37b8a6264e452f1f781aadc385",
+      "executable": false
+    },
     "references/multipart-preview.md": {
       "type": "file",
       "bytes": 5583,
@@ -630,6 +648,24 @@
       "type": "file",
       "bytes": 4669,
       "sha256": "f33701f31a256f78e1afffe0587de2f87d83bf2735217bddfe664cae664ea4ac",
+      "executable": false
+    },
+    "references/plane-split-connectors.md": {
+      "type": "file",
+      "bytes": 8751,
+      "sha256": "efa2cb4a6b9923d454a6fbe832c48ccc437eb04adef03310feb79febca2303e6",
+      "executable": false
+    },
+    "references/print-pose-and-part-styles-provenance.md": {
+      "type": "file",
+      "bytes": 4957,
+      "sha256": "41ac511908e9d0186a6617ebeb46964b897273e51ef7e53e5f8e158107ac8405",
+      "executable": false
+    },
+    "references/print-pose-and-part-styles.md": {
+      "type": "file",
+      "bytes": 4559,
+      "sha256": "4f7426ee4cd8896b994d89e4c8531ab80eb839e35764c6c71d090d2f579c1727",
       "executable": false
     },
     "references/prompt-project-capture.md": {
@@ -887,6 +923,33 @@
       "sha256": "d7ce6fd9c41ef1ae389d2930fb65f2524ebebd48f4a8bcc96afd0ea8b3dd8bed",
       "executable": false
     },
+    "scripts/choose_print_pose.py": {
+      "type": "file",
+      "bytes": 5957,
+      "sha256": "598ee0256f19e09f7d28f0161dc1bb508e2da9df0f3e6ef2b9af357d1ffddee9",
+      "executable": false
+    },
+    "scripts/clip_retarget": {
+      "type": "directory"
+    },
+    "scripts/clip_retarget/build_version.sh": {
+      "type": "file",
+      "bytes": 3447,
+      "sha256": "96143522330e2bdee3096db6b6a51ed89f0e3a4e9b6d176de26fc37f8523bdf9",
+      "executable": true
+    },
+    "scripts/clip_retarget/check_retarget.py": {
+      "type": "file",
+      "bytes": 5154,
+      "sha256": "901bc08da4cf0f33bb0fb4227cbe2cdaa79b39e498c8218985051c37307360a1",
+      "executable": false
+    },
+    "scripts/clip_retarget/retarget_clips.py": {
+      "type": "file",
+      "bytes": 18864,
+      "sha256": "9faf27c43782c1d4dd9e4874e2af5699393968b79914071bfe486efd2b3a7929",
+      "executable": false
+    },
     "scripts/combine_reviews.py": {
       "type": "file",
       "bytes": 3351,
@@ -959,6 +1022,27 @@
       "sha256": "42c767842f7e502d700b2440bb76902a0f0113e4d87e75dce248e46d84b65d95",
       "executable": false
     },
+    "scripts/env_kit.py": {
+      "type": "file",
+      "bytes": 32334,
+      "sha256": "ac686e6417a72abf1b2d04d81a47d6a56e739bc7ed976b498faf4e1c14c5ae6d",
+      "executable": false
+    },
+    "scripts/environment_kit": {
+      "type": "directory"
+    },
+    "scripts/environment_kit/build_version.sh": {
+      "type": "file",
+      "bytes": 1712,
+      "sha256": "40fe8af3c5507f36ae90edfae1710ec0ff7d3c3fcd160602fee06f62cc87edc9",
+      "executable": true
+    },
+    "scripts/environment_kit/make_review.py": {
+      "type": "file",
+      "bytes": 2151,
+      "sha256": "99bc02ca46cf87ee68e8d56f8bf4690a49400598611e41f4c666c03dca8ee35d",
+      "executable": false
+    },
     "scripts/fit_surface_sections.py": {
       "type": "file",
       "bytes": 2575,
@@ -969,6 +1053,30 @@
       "type": "file",
       "bytes": 946,
       "sha256": "51f307ac8cf83edaeb2cdd759ac7ac96715cf7548f41c505b01b2023b2568469",
+      "executable": false
+    },
+    "scripts/make_barrel.py": {
+      "type": "file",
+      "bytes": 15936,
+      "sha256": "1db675e8ea5e4af9d8287a4cfc9a27913c46c6fc78618a0690d08d6dc43da83f",
+      "executable": false
+    },
+    "scripts/make_boat.py": {
+      "type": "file",
+      "bytes": 15458,
+      "sha256": "c88295a454d55d2af581ae14cc880b1a9a980c7ce7283361c43f62b1b09cb6d6",
+      "executable": false
+    },
+    "scripts/make_ornament.py": {
+      "type": "file",
+      "bytes": 13750,
+      "sha256": "cd7b102f11586ddaa388c422fed5269f1344e0991d72f721f95a7dba043b2e75",
+      "executable": false
+    },
+    "scripts/make_stairs.py": {
+      "type": "file",
+      "bytes": 9518,
+      "sha256": "9f15e380aeaa4a55e0ee4f211d789cd56bce526cbc5bd3bc9817a4a82df334eb",
       "executable": false
     },
     "scripts/measure_body_profile.py": {
@@ -987,6 +1095,33 @@
       "type": "file",
       "bytes": 1912,
       "sha256": "14777ea6145ccad3e3262dabbf9be25b9fa6e14fb875dd42e3b7b15c92dfcf55",
+      "executable": false
+    },
+    "scripts/modelling_tricks": {
+      "type": "directory"
+    },
+    "scripts/modelling_tricks/build_version.sh": {
+      "type": "file",
+      "bytes": 1289,
+      "sha256": "294bd9b696818e08926123a8e8a5ebe4221b0e4e1366cc8e3928b8f6baba699c",
+      "executable": true
+    },
+    "scripts/modelling_tricks/headline.py": {
+      "type": "file",
+      "bytes": 2792,
+      "sha256": "10f75476a039cd722da093bad109e47dd07bc3761dab6f32058be35dac0aca54",
+      "executable": false
+    },
+    "scripts/modelling_tricks/make_review.py": {
+      "type": "file",
+      "bytes": 3522,
+      "sha256": "698095bfba0dfb6d85e0e0e3d21a44a89d86ccc3b41ed7a7ca824572686538ee",
+      "executable": false
+    },
+    "scripts/modelling_tricks/run_case.py": {
+      "type": "file",
+      "bytes": 2215,
+      "sha256": "df514b805c7d3f6b7248dff8005f286d64a48a41171bc810e81c5a2ea3c4e659",
       "executable": false
     },
     "scripts/photo_measure_grid.py": {
@@ -1043,6 +1178,12 @@
       "sha256": "12760a22777484e4dce9d6f158309766257cb8d7960dd257be499bad9d2e7c94",
       "executable": false
     },
+    "scripts/render_split_preview.py": {
+      "type": "file",
+      "bytes": 2128,
+      "sha256": "ac1d4e87a02d37e866dd81a681f88ec227d09d000bfdf8a06492f4d91beb75ee",
+      "executable": false
+    },
     "scripts/run_capped.py": {
       "type": "file",
       "bytes": 3045,
@@ -1073,6 +1214,12 @@
       "sha256": "062b87d83850e8a7c3a9eaad1df7d9cbabce93268b8ea5508391bf53f421992a",
       "executable": false
     },
+    "scripts/split_with_connectors.py": {
+      "type": "file",
+      "bytes": 17020,
+      "sha256": "5de8872637c5b3419990de0ad506167200a634404b4f3a2f51d16cc0c28f7985",
+      "executable": false
+    },
     "scripts/surface_cleanup_demo.py": {
       "type": "file",
       "bytes": 11050,
@@ -1089,6 +1236,12 @@
       "type": "file",
       "bytes": 4113,
       "sha256": "82bc65bd4ca35239591a565e60cdcb4793449af05bf7b5fe2e7c4af1b7336b9a",
+      "executable": false
+    },
+    "scripts/trace_drawing.py": {
+      "type": "file",
+      "bytes": 14791,
+      "sha256": "e5e0edc779e734e9098485a1c1db5f8a94c99cb8ce5e922df6aab151da45e8f4",
       "executable": false
     },
     "scripts/verify_reproduction.py": {
@@ -1196,6 +1349,45 @@
     "tests/fixtures": {
       "type": "directory"
     },
+    "tests/fixtures/clip-retarget": {
+      "type": "directory"
+    },
+    "tests/fixtures/clip-retarget/FAULT-no-armature.json": {
+      "type": "file",
+      "bytes": 23,
+      "sha256": "25ac3c531d2273cd31f655c271153134229e6b904cb0784d00f37d5c7c2b8f29",
+      "executable": false
+    },
+    "tests/fixtures/clip-retarget/FAULT-unknown-clip.json": {
+      "type": "file",
+      "bytes": 27,
+      "sha256": "b0b1327836c696d366d83c3388f006de2b1b07d57a422d09183c9d6d643e1403",
+      "executable": false
+    },
+    "tests/fixtures/clip-retarget/FAULT-unknown-key.json": {
+      "type": "file",
+      "bytes": 18,
+      "sha256": "1b8167c388fe936694f522ee3525ab31e415f884f99bf783df67c666fc15e7d1",
+      "executable": false
+    },
+    "tests/fixtures/clip-retarget/FAULT-zero-legs.json": {
+      "type": "file",
+      "bytes": 17,
+      "sha256": "345c213cb876c454f1e45ea357472da7ca42d54c163c33595631958f952068ea",
+      "executable": false
+    },
+    "tests/fixtures/clip-retarget/default.json": {
+      "type": "file",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "executable": false
+    },
+    "tests/fixtures/clip-retarget/long-legs.json": {
+      "type": "file",
+      "bytes": 80,
+      "sha256": "59c3376cad8e8c0401cefb79028fc87ce58ecc23999153cfe8cfd22c072c2c2c",
+      "executable": false
+    },
     "tests/fixtures/create_multipart_review.py": {
       "type": "file",
       "bytes": 3920,
@@ -1208,10 +1400,295 @@
       "sha256": "e8668323de1a4ce1941eb469147f802b635de433bde59e09dd23431e0c098cf7",
       "executable": false
     },
+    "tests/fixtures/environment-kit": {
+      "type": "directory"
+    },
+    "tests/fixtures/environment-kit/FAULT-no-sag.json": {
+      "type": "file",
+      "bytes": 30,
+      "sha256": "bd9d7b11fa60fc09edd1aca31584dbdb03f3f53e94da542dc884a9d287e348e6",
+      "executable": false
+    },
+    "tests/fixtures/environment-kit/FAULT-slope-over-90.json": {
+      "type": "file",
+      "bytes": 35,
+      "sha256": "bc934ece6296930afed23d37f432ddf732253c4a10e32e425832066a38eb373e",
+      "executable": false
+    },
+    "tests/fixtures/environment-kit/FAULT-snow-cosine.json": {
+      "type": "file",
+      "bytes": 34,
+      "sha256": "8d271b061177eba348c7c21392188ebd1e0b6cdfac13dfb5f23b7030769d746b",
+      "executable": false
+    },
+    "tests/fixtures/environment-kit/FAULT-zero-spacing.json": {
+      "type": "file",
+      "bytes": 33,
+      "sha256": "01264eacb08c80024417b9a76608ef07551e954f9d403b80d7c531a5ce3c6d66",
+      "executable": false
+    },
+    "tests/fixtures/environment-kit/dense-rubble.json": {
+      "type": "file",
+      "bytes": 157,
+      "sha256": "7c950fd339deb5fb2eddd36dac13a6a4df13a53175a2370eaff6038545b4311c",
+      "executable": false
+    },
+    "tests/fixtures/environment-kit/sparse-flat-only.json": {
+      "type": "file",
+      "bytes": 189,
+      "sha256": "ecd69f0484e38e8bf1c6be9427961f6113f3b2c2fe1127c0bbf0fbe8a0ac5e05",
+      "executable": false
+    },
+    "tests/fixtures/environment-kit/valley.json": {
+      "type": "file",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "executable": false
+    },
     "tests/fixtures/make_appearance_fixture.py": {
       "type": "file",
       "bytes": 2095,
       "sha256": "c2c97c6b8238db60e35cd62d5cdb66920f98cd35475f28d7d3757a9725c58299",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks": {
+      "type": "directory"
+    },
+    "tests/fixtures/modelling-tricks/barrel": {
+      "type": "directory"
+    },
+    "tests/fixtures/modelling-tricks/barrel/FAULT-gap-wider-than-stave.json": {
+      "type": "file",
+      "bytes": 12,
+      "sha256": "38e1c1114df00a6bb27f88dd1df787790c87106ce65f4f6057ea3d4e2fc0f28a",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/barrel/FAULT-hoop-off-barrel.json": {
+      "type": "file",
+      "bytes": 17,
+      "sha256": "3c7f11048e8e5b9ad94206244e5a174d535ca469cdb2a0bff4029ff9b1f8a639",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/barrel/FAULT-staves-too-thick.json": {
+      "type": "file",
+      "bytes": 25,
+      "sha256": "4a67a7bb4e90dec99053438da99d2d73d6e4e15982eb88308d08d9025e1426ae",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/barrel/FAULT-two-staves.json": {
+      "type": "file",
+      "bytes": 14,
+      "sha256": "0f859e162dfed3167eeb63f4f86e7eda6bbf92c6409e39f30934ebd96e75e26d",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/barrel/FAULT-zero-gap.json": {
+      "type": "file",
+      "bytes": 24,
+      "sha256": "f858feb27a98ecfab58ed7a7c08e371fe09d80f8c1b2c0468781c79cda998009",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/barrel/cellar-barrel.json": {
+      "type": "file",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/barrel/desk-prop.json": {
+      "type": "file",
+      "bytes": 252,
+      "sha256": "de0cc6164bee86c9156bc2d645e81505e695937b5ed01ca82df597ec608b1925",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/barrel/large-cask.json": {
+      "type": "file",
+      "bytes": 190,
+      "sha256": "d756d113c44261f037b6440e515e63616c639a52f27b191d5d0837bc72cd4c34",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/barrel/stylised-wide-gaps.json": {
+      "type": "file",
+      "bytes": 89,
+      "sha256": "1533d62e7ec9718d086191274df2fee40bd69d234116d2b1f37af68e0e61ae12",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/barrel/tight-no-hoops.json": {
+      "type": "file",
+      "bytes": 27,
+      "sha256": "934c5b3505ecf61de687d7368aa3ebb2d86fded7a9395c517502f87e53875416",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/bend": {
+      "type": "directory"
+    },
+    "tests/fixtures/modelling-tricks/bend/FAULT-too-coarse-270.json": {
+      "type": "file",
+      "bytes": 31,
+      "sha256": "244336a2505932cd9ca0bdaf0ea71eb08c7d31091f03b5e25efc50f636a5e855",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/bend/FAULT-zero-angle.json": {
+      "type": "file",
+      "bytes": 13,
+      "sha256": "4ca8ab943ec05c4b014c0081a80f5368aa9bfba9dbe27dd6cdd3642fe4ddd5d1",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/bend/curl-180.json": {
+      "type": "file",
+      "bytes": 15,
+      "sha256": "92795eb592a65e78f840d4c232bcb39572475eb514f11b552f743fc9adc5aac8",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/bend/curl-270.json": {
+      "type": "file",
+      "bytes": 15,
+      "sha256": "186be1a95ecdb1a078ffc63d4d8384c26c7ed16f818df5db06058650cd3944de",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/bend/curl-30.json": {
+      "type": "file",
+      "bytes": 14,
+      "sha256": "ad746c470e1676cfa40701c03ec1b55628d8d1adcf799547e34e29ff8fe5ab45",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/bend/curl-90.json": {
+      "type": "file",
+      "bytes": 14,
+      "sha256": "685e2078c97b7adc2986188be464fc4724fc7d3ae866ca362d164ab98eb2cf63",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/boat": {
+      "type": "directory"
+    },
+    "tests/fixtures/modelling-tricks/boat/FAULT-beam-over-length.json": {
+      "type": "file",
+      "bytes": 15,
+      "sha256": "4fc1bc1eba5d0d593fe101c0a89520cf8737c469a6019109320cdf4b595e9035",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/boat/FAULT-gaps-eat-girth.json": {
+      "type": "file",
+      "bytes": 26,
+      "sha256": "fbe22900b2081c2e9a87d23bb55186ede4c214d0887a3e5fd43308c25c16cd86",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/boat/FAULT-no-planks.json": {
+      "type": "file",
+      "bytes": 14,
+      "sha256": "0cf971973692d47661c974f8e3c41c607e4577306c8b2132d43524b69d76aa72",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/boat/FAULT-thwart-past-bow.json": {
+      "type": "file",
+      "bytes": 19,
+      "sha256": "911c46bb0e37d43bd046016be014f8cf889c2894d8e688b520a1c1a1f200c248",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/boat/canoe.json": {
+      "type": "file",
+      "bytes": 186,
+      "sha256": "ce38065004aa4c85268fa53315709387115ddbc671fd88a9175b2a33ca937410",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/boat/desk-prop.json": {
+      "type": "file",
+      "bytes": 305,
+      "sha256": "b2f583d242bb0f2accbc34043de7e0678115db8236a2befba37c2c34dcb1ff71",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/boat/dinghy.json": {
+      "type": "file",
+      "bytes": 99,
+      "sha256": "a7c2b0dc1362268c6c4e92f70f9b1669abe537529173629fd555a5c93d568d09",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/boat/rowboat.json": {
+      "type": "file",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/stairs": {
+      "type": "directory"
+    },
+    "tests/fixtures/modelling-tricks/stairs/FAULT-fractional-steps.json": {
+      "type": "file",
+      "bytes": 57,
+      "sha256": "88bfdfd6d1df856ceb0d8daee8c884539310fde8ff3c51a0c87a2fdb30a47bd4",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/stairs/FAULT-negative-width.json": {
+      "type": "file",
+      "bytes": 54,
+      "sha256": "08ee0d3fa232a2b2fca567dff72acea38ac680f5cecf91fbb893904bb2253900",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/stairs/FAULT-zero-steps.json": {
+      "type": "file",
+      "bytes": 55,
+      "sha256": "85c6b119234bdc6fffc98e95fe0c8d47b2d09a50ede903622637cefd0e51cf61",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/stairs/desk-prop.json": {
+      "type": "file",
+      "bytes": 49,
+      "sha256": "7f9daee18dfa74702193fa6a90ee39b6365bccf067cb056409edb416584d1c32",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/stairs/grand-flight.json": {
+      "type": "file",
+      "bytes": 56,
+      "sha256": "976fc5a2648b210243947721b9a8ed1a761fdfbf43ba012c50406f385256fa8d",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/stairs/house-flight.json": {
+      "type": "file",
+      "bytes": 56,
+      "sha256": "9c40bcfe0d2c2835fa63700ba27a27eaa0c7741ab631403285882b9af1430659",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/stairs/single-step.json": {
+      "type": "file",
+      "bytes": 55,
+      "sha256": "a58abfdbfd8d823f366e385397a22fb924d78c19e89cb6221cf82f1358e5c0fd",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/stairs/steep-flight.json": {
+      "type": "file",
+      "bytes": 55,
+      "sha256": "bf372d38e8f88dbbc22b8a2a2f0cdbcf6df4abf9ae7ce1fee9128ead91d72934",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/trace": {
+      "type": "directory"
+    },
+    "tests/fixtures/modelling-tricks/trace/FAULT-truth-moved-half-mm.json": {
+      "type": "file",
+      "bytes": 54,
+      "sha256": "aebf5b3c52ee3e39226df0b33f9c12ae3b80a25af02607eca95e67a8be4dd3c1",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/trace/FAULT-vein-moved.json": {
+      "type": "file",
+      "bytes": 78,
+      "sha256": "14d83f3ab6023e537c1a95b8111875c91842f2ca3ae6033fceb6314e99b71459",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/trace/leaf-veins.json": {
+      "type": "file",
+      "bytes": 49,
+      "sha256": "0d8b6d68279129df6ad3c67a23b06d6692d60cf6be8549437d854d5ef72f451e",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/trace/ornament-sheet-noise7.json": {
+      "type": "file",
+      "bytes": 12,
+      "sha256": "e2d3b5417c4b719bdbbaf916c17795b70d9e104a9fe61678806d146a567c774f",
+      "executable": false
+    },
+    "tests/fixtures/modelling-tricks/trace/ornament-sheet.json": {
+      "type": "file",
+      "bytes": 12,
+      "sha256": "28cd075388824d0bbcf6cce1a788b770d9aec3dfe845e403bfe562fa3cfd9790",
       "executable": false
     },
     "tests/fixtures/photo-landmarks.json": {
@@ -1247,6 +1724,24 @@
       "sha256": "161304e37b4495e2ed20a7bf82726183c663d28a11f2b4f082db9e440e168b4a",
       "executable": false
     },
+    "tests/test_choose_print_pose.py": {
+      "type": "file",
+      "bytes": 4231,
+      "sha256": "0832f608bac54ea16fc1e739bae704921dceab51e784d335fffc78d46d3d2ab6",
+      "executable": false
+    },
+    "tests/test_clip_retarget.py": {
+      "type": "file",
+      "bytes": 4336,
+      "sha256": "6159241682b8bdea5c6e72a0d176407373d39240abf7d2305f785cb68bed6705",
+      "executable": false
+    },
+    "tests/test_environment_kit.py": {
+      "type": "file",
+      "bytes": 4255,
+      "sha256": "d5482034d1059b14005727a96a3ee8c878038d272fd2d5d67d74f8439d8144e6",
+      "executable": false
+    },
     "tests/test_fit_surface_sections.py": {
       "type": "file",
       "bytes": 1855,
@@ -1269,6 +1764,12 @@
       "type": "file",
       "bytes": 2936,
       "sha256": "48fd48394077cb0cf48f51e0c6f0bada76469ac6f2d14bfbe35bde84dbdad556",
+      "executable": false
+    },
+    "tests/test_modelling_tricks.py": {
+      "type": "file",
+      "bytes": 7610,
+      "sha256": "5b9455649c950931af9ad0940100da2f1482eb65f01031405f312ae6e416fb69",
       "executable": false
     },
     "tests/test_plan_window_tiles.py": {
@@ -1305,6 +1806,12 @@
       "type": "file",
       "bytes": 2637,
       "sha256": "6de768235a78164a64ea2db53c0810677b76485a90074b35ee77008dfdd916d1",
+      "executable": false
+    },
+    "tests/test_split_with_connectors.py": {
+      "type": "file",
+      "bytes": 4620,
+      "sha256": "40f6857144298f826f745ee21823bd221f452bf60f4e602cbff1845af46c7de5",
       "executable": false
     },
     "tests/test_standard_and_coat_tools.py": {

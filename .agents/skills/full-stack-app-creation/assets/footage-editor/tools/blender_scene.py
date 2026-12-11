@@ -5,7 +5,10 @@
 The scene is small on purpose: a physical sky (Nishita) with a matching sun,
 a paved ground plane, optional box blocks, and a mannequin made of rounded
 segments placed on the recipe's 33 body landmarks every frame (linear
-keyframes, so motion blur follows the motion). The camera uses the recipe's
+keyframes, so motion blur follows the motion). An optional sheer shirt is a
+separate shell over a skin-coloured body; its opacity can change per frame
+so the body behind the cloth becomes visible. Without that block the mannequin
+matches older recipes. The camera uses the recipe's
 lens: Cycles' equidistant fisheye or an ordinary rectilinear lens, with the
 same axes and focal convention as recreate.py's projection, so a rendered
 point lands where recreate.project says it will. Fixed seed and sample count
@@ -18,6 +21,9 @@ import sys
 
 import bpy
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shirt import frame_opacity  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--")+1:]
 recipe = json.loads(Path(argv[0]).read_text())
@@ -83,28 +89,34 @@ scene.frame_start, scene.frame_end = 1, count
 scene.view_settings.view_transform = render_cfg.get("view_transform", "AgX")
 
 # ------------------------------------------------------------------ sky and sun
+studio = recipe["scene"].get("studio")
+elevation, azimuth = math.radians(light["sun_elevation_deg"]), math.radians(light["sun_azimuth_deg"])
 world = bpy.data.worlds.new("Sky")
 scene.world = world
 world.use_nodes = True
 nodes, links = world.node_tree.nodes, world.node_tree.links
 nodes.clear()
-sky = nodes.new("ShaderNodeTexSky")
-elevation, azimuth = math.radians(light["sun_elevation_deg"]), math.radians(light["sun_azimuth_deg"])
-try:
-    sky.sky_type = "NISHITA"
-    sky.sun_elevation = elevation
-    sky.sun_rotation = azimuth
-    sky.air_density, sky.dust_density = 1., max(0., light.get("sky_turbidity", 2.2)-1.)
-    sky.sun_disc = False
-except (TypeError, AttributeError):
-    sky.sky_type = "HOSEK_WILKIE"
-    sky.sun_direction = (math.cos(elevation)*math.sin(azimuth), math.cos(elevation)*math.cos(azimuth), math.sin(elevation))
-    sky.turbidity = light.get("sky_turbidity", 2.2)
 background = nodes.new("ShaderNodeBackground")
-background.inputs["Strength"].default_value = .35
 output = nodes.new("ShaderNodeOutputWorld")
 links.new(background.outputs["Background"], output.inputs["Surface"])
-if light.get("sky_color"):
+if studio:
+    # Flat cyclorama. Outdoor shots leave "studio" unset and keep the sky below.
+    background.inputs["Color"].default_value = (*studio, 1)
+    background.inputs["Strength"].default_value = 1.
+else:
+    sky = nodes.new("ShaderNodeTexSky")
+    try:
+        sky.sky_type = "NISHITA"
+        sky.sun_elevation = elevation
+        sky.sun_rotation = azimuth
+        sky.air_density, sky.dust_density = 1., max(0., light.get("sky_turbidity", 2.2)-1.)
+        sky.sun_disc = False
+    except (TypeError, AttributeError):
+        sky.sky_type = "HOSEK_WILKIE"
+        sky.sun_direction = (math.cos(elevation)*math.sin(azimuth), math.cos(elevation)*math.cos(azimuth), math.sin(elevation))
+        sky.turbidity = light.get("sky_turbidity", 2.2)
+    background.inputs["Strength"].default_value = .35
+if not studio and light.get("sky_color"):
     # Measured sky: zenith takes the measured colour, the horizon a paler version of it.
     coords = nodes.new("ShaderNodeTexCoord")
     split = nodes.new("ShaderNodeSeparateXYZ")
@@ -118,7 +130,7 @@ if light.get("sky_color"):
     links.new(split.outputs["Z"], ramp.inputs["Fac"])
     links.new(ramp.outputs["Color"], background.inputs["Color"])
     background.inputs["Strength"].default_value = 1.
-else:
+elif not studio:
     links.new(sky.outputs["Color"], background.inputs["Color"])
 
 sun_data = bpy.data.lights.new("Sun", "SUN")
@@ -129,6 +141,16 @@ scene.collection.objects.link(sun)
 # Point the lamp from the sun's direction (azimuth measured from +Y toward +X, as the sky texture does).
 toward = -Vector((math.cos(elevation)*math.sin(azimuth), math.cos(elevation)*math.cos(azimuth), math.sin(elevation)))
 sun.rotation_euler = toward.to_track_quat("-Z", "Y").to_euler()
+if studio:
+    # A broad fill so a sheer cloth reads as cloth instead of a silhouette against the cyclorama.
+    fill_data = bpy.data.lights.new("Fill", "AREA")
+    fill_data.energy = 90
+    fill_data.size = 1.6
+    fill_data.color = (1, .985, .96)
+    fill = bpy.data.objects.new("Fill", fill_data)
+    scene.collection.objects.link(fill)
+    fill.location = (-.85, .15, 1.7)
+    fill.rotation_euler = (Vector((0, 1.2, 1.15))-fill.location).to_track_quat("-Z", "Y").to_euler()
 
 
 def material(name, rgb, roughness=.6, subsurface=0.):
@@ -145,39 +167,53 @@ def material(name, rgb, roughness=.6, subsurface=0.):
 
 
 # ------------------------------------------------------------------ ground and blocks
-bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
-ground = bpy.context.object
-ground_mat = bpy.data.materials.new("Paving")
-ground_mat.use_nodes = True
-gn, gl = ground_mat.node_tree.nodes, ground_mat.node_tree.links
-bsdf = gn["Principled BSDF"]
-coords = gn.new("ShaderNodeTexCoord")
-bricks = gn.new("ShaderNodeTexBrick")
-slab = float(recipe["scene"].get("slab_m", .6))
-bricks.inputs["Scale"].default_value = 1/slab
-bricks.inputs["Brick Width"].default_value = 1.
-bricks.inputs["Row Height"].default_value = 1.
-bricks.inputs["Mortar Size"].default_value = .006/slab
-bricks.offset = 0.
-base = light["ground_color"]
-bricks.inputs["Color1"].default_value = (*base, 1)
-bricks.inputs["Color2"].default_value = (*(c*.93 for c in base), 1)
-bricks.inputs["Mortar"].default_value = (*(c*.7 for c in base), 1)
-noise = gn.new("ShaderNodeTexNoise")
-noise.inputs["Scale"].default_value = 40.
-mix = gn.new("ShaderNodeMix")
-mix.data_type = "RGBA"
-mix.inputs["Factor"].default_value = .12
-bump = gn.new("ShaderNodeBump")
-bump.inputs["Strength"].default_value = .15
-gl.new(coords.outputs["Object"], bricks.inputs["Vector"])
-gl.new(bricks.outputs["Color"], mix.inputs["A"])
-gl.new(noise.outputs["Color"], mix.inputs["B"])
-gl.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
-gl.new(noise.outputs["Fac"], bump.inputs["Height"])
-gl.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-bsdf.inputs["Roughness"].default_value = .8
-ground.data.materials.append(ground_mat)
+if studio:
+    studio_mat = material("Studio", list(studio), .9)
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
+    ground = bpy.context.object
+    ground.name = "Ground"
+    ground.data.materials.append(studio_mat)
+    # A card behind the figure fills the frame, so the floor's horizon does not cut across the torso.
+    backdrop_y = float(motion["root"][0][1])+.55
+    bpy.ops.mesh.primitive_plane_add(size=8, location=(0, backdrop_y, 1.35))
+    backdrop = bpy.context.object
+    backdrop.name = "Backdrop"
+    backdrop.rotation_euler = (math.radians(90), 0, 0)
+    backdrop.data.materials.append(studio_mat)
+else:
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
+    ground = bpy.context.object
+    ground_mat = bpy.data.materials.new("Paving")
+    ground_mat.use_nodes = True
+    gn, gl = ground_mat.node_tree.nodes, ground_mat.node_tree.links
+    bsdf = gn["Principled BSDF"]
+    coords = gn.new("ShaderNodeTexCoord")
+    bricks = gn.new("ShaderNodeTexBrick")
+    slab = float(recipe["scene"].get("slab_m", .6))
+    bricks.inputs["Scale"].default_value = 1/slab
+    bricks.inputs["Brick Width"].default_value = 1.
+    bricks.inputs["Row Height"].default_value = 1.
+    bricks.inputs["Mortar Size"].default_value = .006/slab
+    bricks.offset = 0.
+    base = light["ground_color"]
+    bricks.inputs["Color1"].default_value = (*base, 1)
+    bricks.inputs["Color2"].default_value = (*(c*.93 for c in base), 1)
+    bricks.inputs["Mortar"].default_value = (*(c*.7 for c in base), 1)
+    noise = gn.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 40.
+    mix = gn.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs["Factor"].default_value = .12
+    bump = gn.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = .15
+    gl.new(coords.outputs["Object"], bricks.inputs["Vector"])
+    gl.new(bricks.outputs["Color"], mix.inputs["A"])
+    gl.new(noise.outputs["Color"], mix.inputs["B"])
+    gl.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+    gl.new(noise.outputs["Fac"], bump.inputs["Height"])
+    gl.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    bsdf.inputs["Roughness"].default_value = .8
+    ground.data.materials.append(ground_mat)
 if layer:
     ground.is_shadow_catcher = True
 
@@ -213,6 +249,35 @@ def ball(name, mat):
     return body
 
 
+def ring(name, mat):
+    """Unit torus in the local XY plane. Scale X/Y sets the band size; scale Z sets its thickness."""
+    bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=.07, major_segments=32, minor_segments=8)
+    body = bpy.context.object
+    body.name = name
+    bpy.ops.object.shade_smooth()
+    body.data.materials.append(mat)
+    body.rotation_mode = "QUATERNION"
+    return body
+
+
+def sheer_material(name, rgb):
+    """Cloth opacity lives on Alpha, so the shell can step out of the way of the body behind it."""
+    mat = material(name, rgb, .58)
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Alpha"].default_value = 1.
+    specular = bsdf.inputs.get("Specular IOR Level")
+    if specular is not None:
+        specular.default_value = .18
+    sheen = bsdf.inputs.get("Sheen Weight")
+    if sheen is not None:
+        sheen.default_value = .45
+    sheen_rough = bsdf.inputs.get("Sheen Roughness")
+    if sheen_rough is not None:
+        sheen_rough.default_value = .35
+    mat.use_backface_culling = False
+    return mat, bsdf
+
+
 # (from, to, radius as a fraction of height, material)
 LIMBS = [(11, 13, .042, "top"), (12, 14, .042, "top"), (13, 15, .033, "skin"), (14, 16, .033, "skin"),
          (23, 25, .07, "bottom"), (24, 26, .07, "bottom"), (25, 27, .05, "bottom"), (26, 28, .05, "bottom"),
@@ -226,6 +291,30 @@ pelvis = ball("pelvis", mats["bottom"])
 head = ball("head", mats["skin"])
 hair = ball("hair", mats["hair"])
 hands = [ball("handL", mats["skin"]), ball("handR", mats["skin"])]
+shirt_spec = performer.get("shirt")
+shirt_body = sleeve_objects = neck_trim = hem_trim = cuff_objects = cloth_bsdf = shirt_mat = None
+if shirt_spec:
+    # The painted top becomes skin, and the cloth is its own shell. Trim stays opaque.
+    for obj, limb in zip(limb_objects, LIMBS):
+        if limb[3] == "top":
+            obj.data.materials[0] = mats["skin"]
+    for obj, joint in zip(joint_objects, JOINTS):
+        if joint[2] == "top":
+            obj.data.materials[0] = mats["skin"]
+    torso.data.materials[0] = mats["skin"]
+    pelvis.data.materials[0] = mats["skin"]
+    skin_bsdf = mats["skin"].node_tree.nodes["Principled BSDF"]
+    skin_bsdf.inputs["Roughness"].default_value = .32
+    if skin_bsdf.inputs.get("Specular IOR Level") is not None:
+        skin_bsdf.inputs["Specular IOR Level"].default_value = .42
+    cloth_rgb = shirt_spec.get("color", colors.get("top", [.9, .9, .9]))
+    trim_rgb = shirt_spec.get("trim", [.97, .97, .97])
+    shirt_mat, cloth_bsdf = sheer_material("ShirtCloth", cloth_rgb)
+    trim_mat = material("ShirtTrim", trim_rgb, .28)
+    shirt_body = ball("Shirt", shirt_mat)
+    sleeve_objects = [capsule("SleeveL", 1, shirt_mat), capsule("SleeveR", 1, shirt_mat)]
+    neck_trim, hem_trim = ring("NeckTrim", trim_mat), ring("HemTrim", trim_mat)
+    cuff_objects = [ring("CuffL", trim_mat), ring("CuffR", trim_mat)]
 
 
 def frame_points(index):
@@ -249,6 +338,12 @@ def frame_matrix(origin, z_axis, x_hint, size):
     return Matrix.LocRotScale(origin, rotation, Vector(size))
 
 
+def band_matrix(center, axis, radius):
+    """A torus band whose hole follows `axis`. `radius` is the band's centre-line radius, in metres."""
+    direction = axis if axis.length > 1e-6 else Vector((0, 0, 1))
+    return Matrix.LocRotScale(center, direction.normalized().to_track_quat("Z", "Y"), Vector((radius, radius, radius)))
+
+
 def place(obj, matrix, frame_number):
     location, rotation, size = matrix.decompose()
     obj.location, obj.rotation_quaternion, obj.scale = location, rotation, size
@@ -268,7 +363,10 @@ for k in range(count):
     across = P[11]-P[12]
     up = shoulders-hips
     chest = hips+up*.58
-    place(torso, frame_matrix(chest, up, across, (across.length*.62, .075*H, up.length*.62)), n)
+    # A shirt study uses a rounder torso so the shell has a body to reveal. Other shots keep the original depth.
+    body_depth = .095*H if shirt_spec else .075*H
+    body_width = across.length*(.52 if shirt_spec else .62)
+    place(torso, frame_matrix(chest, up, across, (body_width, body_depth, up.length*.62)), n)
     hip_across = P[23]-P[24]
     place(pelvis, frame_matrix(hips+up*.04, up, hip_across, (hip_across.length*.85, .08*H, .085*H)), n)
     ears = (P[7]+P[8])/2
@@ -279,17 +377,47 @@ for k in range(count):
                              (.061*H, .066*H, .072*H)), n)
     for obj, (wrist, index) in zip(hands, ((15, 19), (16, 20))):
         place(obj, frame_matrix((P[wrist]+P[index])/2, P[index]-P[wrist], P[0]-P[wrist], (.028*H, .016*H, .05*H)), n)
+    if shirt_spec:
+        gap = float(shirt_spec.get("clearance_m", .008))
+        shirt_radius = across.length*.56+gap
+        place(shirt_body, frame_matrix(hips+up*.62, up, across,
+                                       (shirt_radius, body_depth+gap, up.length*.40)), n)
+        cloth_bsdf.inputs["Alpha"].default_value = frame_opacity(shirt_spec, k, settings.get("shirt_opacity"))
+        cloth_bsdf.inputs["Alpha"].keyframe_insert(data_path="default_value", frame=n)
+        for obj, (sh, el) in zip(sleeve_objects, ((11, 13), (12, 14))):
+            a, b = P[sh], P[el]
+            place(obj, segment_matrix(a+(b-a)*.08, a+(b-a)*.42, .048*H), n)
+        # Bands are ovals on the torso, not circles: the body is much wider than it is deep.
+        # Torus major radius is 1 and minor radius is .07, so scale is the centre-line, and Z keeps the tape thin.
+        tape = .008/.07
+        place(neck_trim, frame_matrix(hips+up*.78, up, across,
+                                      (across.length*.24, (body_depth+gap)*.55, tape)), n)
+        place(hem_trim, frame_matrix(hips+up*.42, up, across,
+                                     (shirt_radius*.78, (body_depth+gap)*.78, tape)), n)
+        for obj, (sh, el) in zip(cuff_objects, ((11, 13), (12, 14))):
+            a, b = P[sh], P[el]
+            place(obj, band_matrix(a+(b-a)*.42, b-a, .052*H), n)
+
+
+def action_curves(action):
+    curves = getattr(action, "fcurves", None)
+    if curves is None:   # layered actions (Blender 4.4+)
+        curves = [c for action_layer in action.layers for strip in action_layer.strips
+                  for bag in strip.channelbags for c in bag.fcurves]
+    return curves
+
 
 for obj in scene.objects:
     if obj.animation_data and obj.animation_data.action:
-        action = obj.animation_data.action
-        curves = getattr(action, "fcurves", None)
-        if curves is None:   # layered actions (Blender 4.4+)
-            curves = [c for action_layer in action.layers for strip in action_layer.strips
-                      for bag in strip.channelbags for c in bag.fcurves]
-        for curve in curves:
+        for curve in action_curves(obj.animation_data.action):
             for point in curve.keyframe_points:
                 point.interpolation = "LINEAR"
+if shirt_mat is not None and shirt_mat.node_tree.animation_data:
+    cloth_action = shirt_mat.node_tree.animation_data.action
+    if cloth_action:
+        for curve in action_curves(cloth_action):
+            for point in curve.keyframe_points:
+                point.interpolation = "CONSTANT"
 
 # ------------------------------------------------------------------ camera
 cam_data = bpy.data.cameras.new("Camera")
@@ -333,6 +461,17 @@ if track:
         cam.matrix_world = Matrix.LocRotScale(Vector(pose["C"]), basis.to_quaternion(), None)
         cam.keyframe_insert("location", frame=k+1)
         cam.keyframe_insert("rotation_quaternion", frame=k+1)
+
+export_path = settings.get("export_glb")
+if export_path:
+    # The review model is the performer only. The cyclorama and paving stay in the render.
+    Path(export_path).parent.mkdir(parents=True, exist_ok=True)
+    for obj in scene.objects:
+        obj.select_set(obj.type == "MESH" and obj.name not in {ground.name, "Ground", "Backdrop"})
+    bpy.context.view_layer.objects.active = shirt_body or torso
+    # Cloth opacity is the rendered frame sequence. The review GLB is the posed shell, not a material clip.
+    bpy.ops.export_scene.gltf(filepath=str(export_path), export_format="GLB", use_selection=True,
+                              export_animations=False)
 
 import time
 started = time.time()

@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 19321,
-      "sha256": "ba1e8de07eb7760572f37699cb542bee65e122c6e0fca601823147142648eb4e",
+      "bytes": 21243,
+      "sha256": "825c32af9270fe919782058cc1def38221a682713b1ebfd060177388c8e48661",
       "executable": false
     },
     "assets": {
@@ -19,8 +19,8 @@
     },
     "constraints.txt": {
       "type": "file",
-      "bytes": 125,
-      "sha256": "fc37f656a79ed8a7b6acac279695ab2eea646f1587c701145aa029f8c3ffe61f",
+      "bytes": 183,
+      "sha256": "29aa688d849a47b55e892681a1cf263d00bc9057772b4de10f44289312792bb7",
       "executable": false
     },
     "references": {
@@ -68,6 +68,12 @@
       "sha256": "cdb5061e21fb10d8d4bcab5347d178563c6537125c174d88222923be55e24ee7",
       "executable": false
     },
+    "references/infill-pattern-study.md": {
+      "type": "file",
+      "bytes": 4323,
+      "sha256": "9ae2531b105d951288313a6e335b3ace1a78a62db6745f294647c5d884c4de85",
+      "executable": false
+    },
     "references/shared-workstation-job-discipline.md": {
       "type": "file",
       "bytes": 4996,
@@ -80,6 +86,12 @@
       "sha256": "0a686f9a95182b69847f7700d17957fa32a56d04edf0edf99c50be0d5279b28a",
       "executable": false
     },
+    "references/stringing-and-overhang-diagnosis.md": {
+      "type": "file",
+      "bytes": 5627,
+      "sha256": "d82b98a6f89f9a9ad41efd01f9523184d1db24da0ebdefa28eb9a3ad952b3e68",
+      "executable": false
+    },
     "requirements-tools.txt": {
       "type": "file",
       "bytes": 1153,
@@ -88,8 +100,8 @@
     },
     "requirements.txt": {
       "type": "file",
-      "bytes": 368,
-      "sha256": "17d9dd1dc6fda99dc3ac4223dda437523eda1d76d9c6402d22b9c4fac4d46f71",
+      "bytes": 440,
+      "sha256": "ee8091b6a759de9978efa65b340b25d5210fa2a40883249ca5252afed2155201",
       "executable": false
     },
     "scripts": {
@@ -113,6 +125,18 @@
       "sha256": "4a2ffe553cd619c03679efa90ed94c98dffd6e8382d68effaf9371bea359f019",
       "executable": false
     },
+    "scripts/check_stringing.py": {
+      "type": "file",
+      "bytes": 7274,
+      "sha256": "c3cbacc67bd3d33048fad5b18ae4c9f7be9ab881fb475834b8aa33d370342920",
+      "executable": false
+    },
+    "scripts/infill_study.py": {
+      "type": "file",
+      "bytes": 6860,
+      "sha256": "abd3d1e4977404e515122a3cc71706b0feb2895c8903db35f8b501620c020211",
+      "executable": false
+    },
     "scripts/printer_serial.py": {
       "type": "file",
       "bytes": 3471,
@@ -133,6 +157,18 @@
     },
     "tests": {
       "type": "directory"
+    },
+    "tests/test_check_stringing.py": {
+      "type": "file",
+      "bytes": 4248,
+      "sha256": "c3884957d23454cbf701572ae10af5b77fd43431fd892f4f382bd3ebf3928107",
+      "executable": false
+    },
+    "tests/test_infill_study.py": {
+      "type": "file",
+      "bytes": 4026,
+      "sha256": "bde980e3b9b10ecb907382e71314e590176590bf970459b3cfa0ea057f3e7f2f",
+      "executable": false
     },
     "tests/test_print_window_tools.py": {
       "type": "file",
