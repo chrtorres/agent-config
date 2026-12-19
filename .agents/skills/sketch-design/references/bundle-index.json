@@ -1,0 +1,171 @@
+{
+  "format_version": 1,
+  "scope": "Resource identity snapshot, not semantic or security validation",
+  "ignored_entry_names": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "node_modules"
+  ],
+  "entries": {
+    "SKILL.md": {
+      "type": "file",
+      "bytes": 7998,
+      "sha256": "e4d3a2498722a5084f6f9e3427955bd74fb196d28786e243bcf04c1828b21fc6",
+      "executable": false
+    },
+    "assets": {
+      "type": "directory"
+    },
+    "assets/example": {
+      "type": "directory"
+    },
+    "assets/example/make_sketch.py": {
+      "type": "file",
+      "bytes": 4543,
+      "sha256": "6027458d5ee6f74bb4d27e35a83a0f02447cd83ed11ed136671683939730ddd8",
+      "executable": false
+    },
+    "references": {
+      "type": "directory"
+    },
+    "references/flat-relief-two-colour.md": {
+      "type": "file",
+      "bytes": 5281,
+      "sha256": "78b25b26011309ae67ef0875dd9ce5711c5f06af247b0e91192a5c3f8098be93",
+      "executable": false
+    },
+    "references/lessons.md": {
+      "type": "file",
+      "bytes": 5008,
+      "sha256": "3682d24c360eb7bbce837d62795979e12fa9c255b4679820fb8db71d16600e17",
+      "executable": false
+    },
+    "references/marked-up-revisions.md": {
+      "type": "file",
+      "bytes": 2369,
+      "sha256": "753bad00038d69daa3663234bb0a30e2b500fdfce89aa36cbddc5bd1a97d951d",
+      "executable": false
+    },
+    "references/provenance.md": {
+      "type": "file",
+      "bytes": 3911,
+      "sha256": "fd077386c50579208bee6dacc542ffeba5967249374bef525c6d7721a28cf329",
+      "executable": false
+    },
+    "references/test-print.md": {
+      "type": "file",
+      "bytes": 3136,
+      "sha256": "6826b3a835d69d4e99927910c28750f2405da90b552b70c4bba60e3c811d5529",
+      "executable": false
+    },
+    "references/unseen-cases.json": {
+      "type": "file",
+      "bytes": 6278,
+      "sha256": "960f07e38bc54f0bb6d24b647eb8b768827d3cac9468080f9447af436d56420c",
+      "executable": false
+    },
+    "requirements.txt": {
+      "type": "file",
+      "bytes": 71,
+      "sha256": "fd82bbcfb66b7e8ab39114e30ab492b347e35cf9250c17e0f281424485550d40",
+      "executable": false
+    },
+    "scripts": {
+      "type": "directory"
+    },
+    "scripts/build_relief.py": {
+      "type": "file",
+      "bytes": 2825,
+      "sha256": "04660f6de4909fcb0a9680bd2c14ded8c2d6ebcbc436532afc791447b4824d68",
+      "executable": false
+    },
+    "scripts/compare_model.py": {
+      "type": "file",
+      "bytes": 4800,
+      "sha256": "d8caf0d06d8155efbad239ccc6a33175c01008bd99b9015ca3094045a813632c",
+      "executable": false
+    },
+    "scripts/pencil.py": {
+      "type": "file",
+      "bytes": 6793,
+      "sha256": "31cb8db30c590fb4be3c3a4b3584366be1accc1e5b5dd6b1d76c0a8fee2e47a3",
+      "executable": false
+    },
+    "scripts/plot_toolpath.py": {
+      "type": "file",
+      "bytes": 4252,
+      "sha256": "160131cc333e7324d9785d1446e9e563e34a552c09c92f8145cbb57ae980291c",
+      "executable": false
+    },
+    "scripts/region.py": {
+      "type": "file",
+      "bytes": 6296,
+      "sha256": "e9a5dbe48638ede504820bfd0eb661defef4c6d6a05eb768ed2624368fe4f831",
+      "executable": false
+    },
+    "scripts/relief_shapes.py": {
+      "type": "file",
+      "bytes": 1975,
+      "sha256": "26237cb6e461ecb8df492e03fba2650224a8235352695017ed29c1ec3415af25",
+      "executable": false
+    },
+    "scripts/see_through.py": {
+      "type": "file",
+      "bytes": 2456,
+      "sha256": "cd4e1f1c8855cd5fc090da9690089ea8114d6b6ca384968573073aa47c6434b8",
+      "executable": false
+    },
+    "scripts/split_colours.py": {
+      "type": "file",
+      "bytes": 5344,
+      "sha256": "56a1df45ea90778f6f125582595b6ea8ec01dc58ef12e278485fd6d114a9f2d8",
+      "executable": false
+    },
+    "scripts/support_3mf.py": {
+      "type": "file",
+      "bytes": 4364,
+      "sha256": "4c50828669406972a32ef3af4c3e76b204d9da5deb6baaf6c70d3e0ce3b5e0c9",
+      "executable": false
+    },
+    "scripts/trace_reference.py": {
+      "type": "file",
+      "bytes": 2491,
+      "sha256": "c49774d64e58a3839e8664d8c3f094913bc6d9625e061f2036b13789fd4df9dd",
+      "executable": false
+    },
+    "scripts/view3d.py": {
+      "type": "file",
+      "bytes": 3951,
+      "sha256": "748906ef8b551df59837738db49acb023e99f07eb360ca66dbf9838f55c3a0cb",
+      "executable": false
+    },
+    "tests": {
+      "type": "directory"
+    },
+    "tests/test_after_approval.py": {
+      "type": "file",
+      "bytes": 7040,
+      "sha256": "c2285844b4703f41c5fe80a1615d9d05be12318c4ac71a6662b674048d0824be",
+      "executable": false
+    },
+    "tests/test_flat_relief.py": {
+      "type": "file",
+      "bytes": 5428,
+      "sha256": "864ee1cebeb290fbfc76f1fc04716ee16446a8bdd1e322fc491764531f9b531e",
+      "executable": false
+    },
+    "tests/test_see_through.py": {
+      "type": "file",
+      "bytes": 1917,
+      "sha256": "2c1be2d5adcb9c69e521c67797bef35cac1c2681700e4c3c37049f3224bfb378",
+      "executable": false
+    },
+    "tests/test_sketch_design.py": {
+      "type": "file",
+      "bytes": 3576,
+      "sha256": "2a742cc4ff1d2b3c95fdca22257d6487db2781edcccfa0c9848e9fb7a2ebe8a0",
+      "executable": false
+    }
+  }
+}

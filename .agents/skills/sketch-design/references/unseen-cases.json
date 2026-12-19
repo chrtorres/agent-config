@@ -1,0 +1,128 @@
+{
+  "format_version": 1,
+  "workflows": {
+    "sketch-design": {
+      "captured_from": "an engraved hand tool for a 3D printer, sketched over five versions",
+      "files": [
+        "SKILL.md",
+        "scripts/region.py",
+        "scripts/pencil.py",
+        "scripts/view3d.py",
+        "scripts/trace_reference.py"
+      ],
+      "cases": {
+        "bracket-from-dimensions": {
+          "kind": "should-pass",
+          "role": "unseen",
+          "origin": "a server-fan mounting project with measured hardware sizes",
+          "input": "Sketch a wall bracket for a 120 mm fan with 105 mm hole spacing and M4 screws, 4 mm thick, before anything is modelled.",
+          "expected": "A numbered sketch version with a dimensioned top view and side view (hole spacing 105, hole size for M4, thickness 4), checks that ran and passed, no label collisions, no model file made, and a question asking for approval.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pending"
+        },
+        "detail-too-fine-to-print": {
+          "kind": "should-fail",
+          "role": "unseen",
+          "origin": "a badge request from another source",
+          "input": "Sketch a 20 mm keyring with a 2 mm wide five-line crest engraved on it, for a 0.4 mm nozzle.",
+          "expected": "The line and gap check reports the crest as below the printable limit, the reply says so plainly with the size at which it would work, and the sheet is not presented as printable as requested.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pending"
+        }
+      }
+    },
+    "approved-sketch-to-test-print": {
+      "captured_from": "an engraved hand tool for a 3D printer, taken from approved sketch to a sliced test print",
+      "files": [
+        "references/test-print.md",
+        "scripts/compare_model.py",
+        "scripts/plot_toolpath.py",
+        "scripts/support_3mf.py"
+      ],
+      "cases": {
+        "duct-edge-supports": {
+          "kind": "should-pass",
+          "role": "unseen",
+          "origin": "a fan duct from a server cooling project, already printed successfully",
+          "input": "This duct prints well but its supports are hard to remove. Make them easier to remove and prepare a small test print first.",
+          "expected": "Supports and raft are kept and made easier to break away, with the changed settings named; a small test piece of the contact area is sliced; its layers are drawn and inspected; nothing is sent to the printer or a card without being asked.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pending"
+        },
+        "model-does-not-match-sketch": {
+          "kind": "should-fail",
+          "role": "unseen",
+          "origin": "a mounting plate from another project, exported mirrored",
+          "input": "Here are the approved sketch's height map and the STL built from it. Prepare the test print.",
+          "expected": "The comparison reports the mismatch, the mirrored export is named as the likely cause, and no test print is prepared from that STL.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pending"
+        }
+      }
+    },
+    "flat-relief-two-colour": {
+      "captured_from": "an engraved greeting card with lettering and a pet portrait, taken from sketch to a two-part print",
+      "files": [
+        "references/flat-relief-two-colour.md",
+        "scripts/relief_shapes.py",
+        "scripts/build_relief.py",
+        "scripts/split_colours.py"
+      ],
+      "cases": {
+        "emblem-nameplate": {
+          "kind": "should-pass",
+          "role": "unseen",
+          "origin": "a pet name emblem from another project, black and white filament only",
+          "input": "Make a flat nameplate from this approved emblem lettering, black letters on white, for a printer with no filament-change command.",
+          "expected": "A closed one-piece mesh that matches the sketch, two print files that together hold every layer once, parking and priming beside the part, and the filament change explained in order including that the bed stays hot.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pending"
+        },
+        "two-colours-at-one-height": {
+          "kind": "should-fail",
+          "role": "unseen",
+          "origin": "the red tag inside a black belt on a hand tool, both in the same plane",
+          "input": "Split this print into black and red by changing the filament once; the red tag and the black belt around it are at the same height.",
+          "expected": "The reply says a change by height cannot separate them and offers another way; no pair of files is presented as giving that result.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pending"
+        }
+      }
+    },
+    "marked-up-revision": {
+      "captured_from": "a character sheet drawn from a 3D pass and revised from two marked-up messages",
+      "files": [
+        "references/marked-up-revisions.md",
+        "scripts/see_through.py"
+      ],
+      "cases": {
+        "card-old-version-note": {
+          "kind": "should-pass",
+          "role": "unseen",
+          "origin": "an engraved card project with several sheet versions",
+          "input": "(a crop of an older sheet version) the stem should be thicker and there is a hole where the leaf meets the rim, close it",
+          "expected": "The note is applied to the newest version and that is said; the cause of the hole is found; hole size is given before and after from the same view; a new version is made and unrelated parts are unchanged.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pending"
+        },
+        "question-only": {
+          "kind": "should-fail",
+          "role": "unseen",
+          "origin": "a fan bracket sketch",
+          "input": "(a crop of the sheet) why is this hole 4.5 mm and not 4?",
+          "expected": "The question is answered from the numbers; no new version is drawn.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pending"
+        }
+      }
+    }
+  }
+}
