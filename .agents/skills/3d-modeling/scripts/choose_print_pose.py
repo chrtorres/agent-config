@@ -18,7 +18,9 @@ out (typically a mirror applied without reversing the faces). Slicers often
 repair that silently, but every overhang/normal check on it is wrong.
 
 Usage:
-  choose_print_pose.py part.stl [more.stl ...] [--json] [--keep-flat GLOB ...]
+  choose_print_pose.py part.stl [more.stl ...] [--json] [--keep-flat GLOB ...] [--flat-report]
+--flat-report lists flat undersides above the bed in the chosen pose: bridges/cantilevers that a
+'every wall is <= 45 deg' argument misses (e.g. the bottom edge of a vane that starts above the bed).
 Prints one line per file with the slicer flags to apply (PrusaSlicer/Orca CLI:
 --rotate-x / --rotate-y). Exit 1 if any mesh is inside out.
 Pure numpy; binary and ASCII STL.
@@ -77,6 +79,49 @@ def overhang_mm2(tris: np.ndarray, pose=()) -> float:
     return float(area2[down].sum() / 2.0)
 
 
+FLAT_NZ = -0.97     # normal z below this = a flat (near-horizontal) underside
+
+
+def flat_undersides(tris: np.ndarray, pose=(), min_area: float = 1.0) -> list:
+    """Flat down-facing patches above the bed in this pose: the ones a wall-angle (<= 45 deg) argument misses,
+    such as the bottom edge of a vane, rib or fin that starts above the bed. Each patch: z, area, span (longest
+    in-plane extent) and width (shortest). Anchored at both ends it prints as a bridge of that span; anchored at one
+    end it is a cantilever. Connected triangles (shared vertices) form one patch."""
+    if signed_volume(tris) < 0:
+        tris = tris[:, ::-1]
+    t = tris @ rotation(pose).T
+    nrm = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); area2 = np.linalg.norm(nrm, axis=1)
+    nz = nrm[:, 2] / (area2 + 1e-12)
+    sel = np.where((nz < FLAT_NZ) & (t[:, :, 2].mean(1) > t[:, :, 2].min() + BED_TOL))[0]
+    if not len(sel):
+        return []
+    key = {}; parent = list(range(len(sel)))
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]; i = parent[i]
+        return i
+    for k, ti in enumerate(sel):
+        for v in t[ti]:
+            q = tuple(np.round(v, 3))
+            if q in key:
+                parent[find(k)] = find(key[q])
+            else:
+                key[q] = k
+    groups = {}
+    for k in range(len(sel)):
+        groups.setdefault(find(k), []).append(sel[k])
+    out = []
+    for idx in groups.values():
+        pts = np.unique(np.round(t[idx].reshape(-1, 3), 4), axis=0); xy = pts[:, :2] - pts[:, :2].mean(0)
+        _, sv, vt = np.linalg.svd(xy, full_matrices=False)
+        proj = xy @ vt.T; ext = np.ptp(proj, axis=0)
+        area = float(area2[idx].sum() / 2.0)
+        if area >= min_area:
+            out.append(dict(z=round(float(pts[:, 2].mean() - t[:, :, 2].min()), 2), area_mm2=round(area, 1),
+                            span_mm=round(float(ext.max()), 1), width_mm=round(float(ext.min()), 2)))
+    return sorted(out, key=lambda d: (-d['span_mm'], d['z']))
+
+
 def height(tris: np.ndarray, pose=()) -> float:
     return float(np.ptp((tris @ rotation(pose).T)[:, :, 2]))
 
@@ -115,6 +160,8 @@ def main(argv=None) -> int:
     ap.add_argument('--keep-flat', nargs='*', default=[],
                     help='filename globs that must stay as modelled (e.g. lapped tiles)')
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--flat-report', action='store_true',
+                    help='also list flat undersides above the bed in the chosen pose (bridges / cantilevers)')
     a = ap.parse_args(argv)
     results, inside_out = [], False
     for p in a.stl:
@@ -123,6 +170,8 @@ def main(argv=None) -> int:
         keep = any(fnmatch.fnmatch(p.name, g) for g in a.keep_flat)
         r = best_pose(tris, a.max_height, a.min_gain, keep)
         r.update(file=p.name, signed_volume=round(vol, 1), inside_out=vol < 0, kept_flat=keep)
+        if a.flat_report:
+            r['flat_undersides'] = flat_undersides(tris, tuple(r['pose']))
         inside_out |= vol < 0
         results.append(r)
         if not a.json:
@@ -130,6 +179,9 @@ def main(argv=None) -> int:
             warn = '  !! INSIDE OUT (negative volume) - reverse faces in the build' if vol < 0 else ''
             print(f"{p.name}: {flags}  overhang {r['overhang_before']:.0f} -> {r['overhang_after']:.0f} mm2, "
                   f"height {r['height_before']:.1f} -> {r['height_after']:.1f} mm{warn}")
+            for fl in r.get('flat_undersides', []):
+                print(f"    flat underside at z {fl['z']:.1f}: span {fl['span_mm']:.1f} x {fl['width_mm']:.1f} mm, {fl['area_mm2']:.0f} mm2"
+                      " -> bridge if held at both ends, cantilever if at one")
     if a.json:
         print(json.dumps(results, indent=1))
     return 1 if inside_out else 0

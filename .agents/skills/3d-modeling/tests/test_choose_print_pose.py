@@ -96,3 +96,31 @@ class PoseTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class FlatUndersides(unittest.TestCase):
+    """A thin vane that starts above the bed between two posts: walls are vertical, but its bottom is a bridge."""
+
+    def test_vane_bottom_reported_as_flat_span(self):
+        posts = np.concatenate([box(0, 0, 0, 5, 5, 30), box(33, 0, 0, 38, 5, 30)])
+        vane = box(5, 1.7, 8, 33, 3.3, 30)                 # 28 mm long, 1.6 mm thick, bottom at z = 8
+        flats = cpp.flat_undersides(np.concatenate([posts, vane]))
+        self.assertEqual(len(flats), 1)
+        self.assertAlmostEqual(flats[0]['z'], 8.0, places=3)
+        self.assertAlmostEqual(flats[0]['span_mm'], 28.0, places=3)
+        self.assertAlmostEqual(flats[0]['width_mm'], 1.6, places=3)
+
+    def test_parts_resting_on_the_bed_have_no_flat_undersides(self):
+        self.assertEqual(cpp.flat_undersides(box(0, 0, 0, 40, 20, 10)), [])
+
+    def test_cli_flat_report(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'vane.stl'
+            tris = np.concatenate([box(0, 0, 0, 5, 5, 30), box(33, 0, 0, 38, 5, 30), box(5, 1.7, 8, 33, 3.3, 30)])
+            with open(p, 'wb') as f:
+                f.write(b'\0' * 80 + struct.pack('<I', len(tris)))
+                for t in tris:
+                    f.write(struct.pack('<3f', 0, 0, 0) + struct.pack('<9f', *t.reshape(-1)) + b'\0\0')
+            out = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'choose_print_pose.py'), str(p), '--flat-report'],
+                                 capture_output=True, text=True)
+            self.assertIn('flat underside at z 8.0: span 28.0', out.stdout)

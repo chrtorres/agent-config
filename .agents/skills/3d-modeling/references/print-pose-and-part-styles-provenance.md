@@ -79,3 +79,15 @@ and the absolute temperatures.
 - Against the real project STLs (not bundled), the script reproduced the slicing script's choices:
   coupon `--rotate-y -90` 810 → 0, right guide `--rotate-y 90` 1589 → 33, handle `--rotate-x 180`
   3072 → 0, tile kept flat. It also flagged the pre-fix right guide as INSIDE OUT (exit 1).
+
+## Extension (2026-12-13): flat-underside report
+
+Captured from a printed duct adapter (fan flange, funnel, cone and stator vanes) checked for an upright print. The
+walls were all at or under 45°, and the assistant first told the user "no supports". Building the solid showed that each
+vane, starting 8 mm above the bed, had a flat bottom edge bridging ~27-28 mm from the cone to the wall. Response:
+`choose_print_pose.py --flat-report` (+ `flat_undersides()`), a "Flat undersides" section in the reference, and the
+rule to verify support claims on a built solid. Feedback pairing: user asked to "evaluate whether we need treebranch
+supports" → the bridge was reported with a chamfer alternative (design change left to the user) → verified on the
+real vane mesh (spans 30.7-31.8 mm including the parts buried in the cone and wall) → limit: span/width come from a
+principal-axis extent, not a true clear-span measurement; merged meshes give the clean figure.
+Tests: 3 added (vane bridge span 28.0 × 1.6 at z 8; bed-resting box reports none; CLI line). 9/9 OK.

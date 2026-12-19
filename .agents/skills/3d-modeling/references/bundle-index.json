@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 42436,
-      "sha256": "4b209e0ceee036d10db566610c9b4ed215d3d1a798c07aabc72b6d2a5adafb94",
+      "bytes": 43880,
+      "sha256": "323368734ee126f3f81427a1db77a7b06946cf1b7318d80c6fcb7827832a1fec",
       "executable": false
     },
     "assets": {
@@ -560,6 +560,18 @@
       "sha256": "0b85d2c1d964c6c1a3dc24949842b7c0872d55dd6ef7ec7da899ad2f77bb42bf",
       "executable": false
     },
+    "references/crystal-look-and-radiance.md": {
+      "type": "file",
+      "bytes": 5118,
+      "sha256": "3bebbad36981f5c61bcecbadf5382dc34628e67c92a3d613b417966f41fcbbb3",
+      "executable": false
+    },
+    "references/effect-from-clip.md": {
+      "type": "file",
+      "bytes": 2787,
+      "sha256": "a1de38c1146bee7c1479a9ae3f2ff50c1f7ec13c16dc488477c270f7bd635ba4",
+      "executable": false
+    },
     "references/environment-kit.md": {
       "type": "file",
       "bytes": 5856,
@@ -614,6 +626,12 @@
       "sha256": "5d942ed02248da6dbb786dfdeeae22c4cadd3be9e1649f1a61bffc3dc4c7dc7f",
       "executable": false
     },
+    "references/layered-hair-and-crust.md": {
+      "type": "file",
+      "bytes": 3062,
+      "sha256": "b359f2e265e082850e62a5187bb6b46248d29ce34d8bf9b2edca2785dd11641e",
+      "executable": false
+    },
     "references/material-variants-provenance.md": {
       "type": "file",
       "bytes": 4485,
@@ -658,14 +676,14 @@
     },
     "references/print-pose-and-part-styles-provenance.md": {
       "type": "file",
-      "bytes": 4957,
-      "sha256": "41ac511908e9d0186a6617ebeb46964b897273e51ef7e53e5f8e158107ac8405",
+      "bytes": 6025,
+      "sha256": "d40b966af3737af7345644ce5d9a500d6fcd76254863fc8fbe17079b86c0096d",
       "executable": false
     },
     "references/print-pose-and-part-styles.md": {
       "type": "file",
-      "bytes": 4559,
-      "sha256": "4f7426ee4cd8896b994d89e4c8531ab80eb839e35764c6c71d090d2f579c1727",
+      "bytes": 5915,
+      "sha256": "24b90440d676d3810d9c8bc3c531af51af7fb87c81899b5a69b8043a29d467ca",
       "executable": false
     },
     "references/prompt-project-capture.md": {
@@ -806,6 +824,12 @@
       "sha256": "4da0c9559a97977672c7bb521df90d35e74497a723631ad230bcdc7ab62e6744",
       "executable": false
     },
+    "references/unseen-cases.json": {
+      "type": "file",
+      "bytes": 5570,
+      "sha256": "3c3e896bb0ffbfdbed1cc55cea14be4223975716d1bd3e4656e631bb5efff268",
+      "executable": false
+    },
     "references/versioned-concept-handoff.md": {
       "type": "file",
       "bytes": 6221,
@@ -838,8 +862,8 @@
     },
     "requirements.txt": {
       "type": "file",
-      "bytes": 1583,
-      "sha256": "4c2115d0a9d41e5f75f173fd1a29a6da6d0110023ae1771875a051074a560b14",
+      "bytes": 1634,
+      "sha256": "b08c22b7d51ef80578e8308d9fc225c93a64e30606fff235310b20d51a80fa0d",
       "executable": false
     },
     "scripts": {
@@ -925,8 +949,8 @@
     },
     "scripts/choose_print_pose.py": {
       "type": "file",
-      "bytes": 5957,
-      "sha256": "598ee0256f19e09f7d28f0161dc1bb508e2da9df0f3e6ef2b9af357d1ffddee9",
+      "bytes": 8742,
+      "sha256": "30802cfc1661c1b898ca0f48bfc40e3ffa632d1897b87a51d8b4ab991d4d03e5",
       "executable": false
     },
     "scripts/clip_retarget": {
@@ -948,6 +972,12 @@
       "type": "file",
       "bytes": 18864,
       "sha256": "9faf27c43782c1d4dd9e4874e2af5699393968b79914071bfe486efd2b3a7929",
+      "executable": false
+    },
+    "scripts/clip_sheets.py": {
+      "type": "file",
+      "bytes": 4609,
+      "sha256": "03904372faab441c606a70bad5cccff6dbcdab76790a754fc12bfaafdea76cb0",
       "executable": false
     },
     "scripts/combine_reviews.py": {
@@ -1146,6 +1176,12 @@
       "type": "file",
       "bytes": 6705,
       "sha256": "cdd208447f0571f9b8004d9f7ba5bd15f342bc5ad5a9d3b9adc9fe2020102f55",
+      "executable": false
+    },
+    "scripts/record_page_clip.cjs": {
+      "type": "file",
+      "bytes": 3655,
+      "sha256": "4a9c02173bbcd2dd9920138edac50b6e12c174d751cefe862ec88aaccd4b4a46",
       "executable": false
     },
     "scripts/register_exemplar_overlay.py": {
@@ -1726,14 +1762,20 @@
     },
     "tests/test_choose_print_pose.py": {
       "type": "file",
-      "bytes": 4231,
-      "sha256": "0832f608bac54ea16fc1e739bae704921dceab51e784d335fffc78d46d3d2ab6",
+      "bytes": 5822,
+      "sha256": "e19bdb87278557d73225e34cc7b41b01be81b70aa1bd2044d05a74c3e08fdf59",
       "executable": false
     },
     "tests/test_clip_retarget.py": {
       "type": "file",
       "bytes": 4336,
       "sha256": "6159241682b8bdea5c6e72a0d176407373d39240abf7d2305f785cb68bed6705",
+      "executable": false
+    },
+    "tests/test_clip_sheets.py": {
+      "type": "file",
+      "bytes": 2646,
+      "sha256": "6c0233692fd4dd5cd7dd4d21d2c538f3acc34449970bc4f3f9a2ab68cdafdb71",
       "executable": false
     },
     "tests/test_environment_kit.py": {

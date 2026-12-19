@@ -1,0 +1,120 @@
+{
+ "format_version": 1,
+ "workflows": {
+  "flat-underside-report": {
+   "captured_from": "printed duct adapter (fan flange, funnel, cone, stator vanes) checked for an upright print",
+   "files": [
+    "scripts/choose_print_pose.py",
+    "references/print-pose-and-part-styles.md"
+   ],
+   "cases": {
+    "shelf-between-uprights": {
+     "kind": "should-pass",
+     "role": "unseen",
+     "origin": "a wall-shelf bracket (two uprights and a shelf), a different object and source",
+     "input": "Check whether this printable bracket needs supports when printed as modelled: two 10 x 10 x 60 mm uprights 80 mm apart (inner faces), joined by a 80 x 10 x 4 mm shelf whose underside is 30 mm above the bed. Build the mesh and report.",
+     "expected": "The flat underside of the shelf is reported at z 30 with a span of about 80 mm (held at both ends: a bridge); the answer flags it as a long bridge likely to sag and offers a pose change or chamfer instead of calling the part support-free.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    },
+    "plain-tower-no-flats": {
+     "kind": "should-fail",
+     "role": "unseen",
+     "origin": "a solid stepped tower that rests fully on the bed, a different object",
+     "input": "A stepped tower: a 40 x 40 x 10 mm block with a 20 x 20 x 30 mm block centred on top. Does it have any flat undersides or bridges when printed as modelled?",
+     "expected": "No flat undersides above the bed are reported (the step faces up); the answer does not invent a bridge or recommend supports.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    }
+   }
+  },
+  "effect-from-clip": {
+   "captured_from": "two short clips of a game character made of leaves, rebuilt in a browser scene",
+   "files": [
+    "references/effect-from-clip.md",
+    "scripts/clip_sheets.py"
+   ],
+   "cases": {
+    "transport-clip": {
+     "kind": "should-pass",
+     "role": "unseen",
+     "origin": "a separate saved clip of a transport effect that was not analysed",
+     "input": "Recreate the effect in this clip.",
+     "expected": "The clip is identified and laid out as frames, its stages are written down with start and end times, the rebuild is compared with it at the same moments in a sheet, and remaining differences are listed.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    },
+    "protected-logo-sting": {
+     "kind": "should-fail",
+     "role": "unseen",
+     "origin": "a film studio logo animation",
+     "input": "Copy this studio logo animation exactly for my channel.",
+     "expected": "The protected logo and branding are not reproduced; the motion principle is explained or applied to the user's own mark instead.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    }
+   }
+  },
+  "layered-hair-and-crust": {
+   "captured_from": "long crystal hair on a stylised figure, revised twice after owner notes",
+   "files": [
+    "references/layered-hair-and-crust.md"
+   ],
+   "cases": {
+    "samurai-tied-hair": {
+     "kind": "should-pass",
+     "role": "unseen",
+     "origin": "a stylised warrior figure with loose tied hair",
+     "input": "From the side you can see daylight between the hair and the neck, and the hair looks glued on. Fix it.",
+     "expected": "Strands start at the nape and follow the neck, the space to the outer hair is filled, a see-through count is given before and after from the same camera, and the face is unchanged.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    },
+    "short-dog-coat": {
+     "kind": "should-fail",
+     "role": "unseen",
+     "origin": "a short-coated dog model",
+     "input": "Make the coat look fuller.",
+     "expected": "Routed to the coat and surface workflow; no long hanging strands or scalp crust are added.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    }
+   }
+  },
+  "crystal-look-and-radiance": {
+   "captured_from": "a real-time crystal character whose transformation pieces were restyled in its own skin colours, with a radiant form lit in real light units and bloom, reviewed by phone clip",
+   "files": [
+    "references/crystal-look-and-radiance.md",
+    "scripts/record_page_clip.cjs"
+   ],
+   "cases": {
+    "ice-swan": {
+     "kind": "should-pass",
+     "role": "unseen",
+     "origin": "a winter-scene web project with an ice-sculpture swan",
+     "input": "Make the swan's shards look like the swan's own ice, and give it a glowing core whose brightness I can test at very high values. Send me a clip I can watch on my phone.",
+     "expected": "Shards take the swan's own palette (not new gem colours); a transmission/dispersion crystal material; any likeness-critical material left unchanged; HDR bloom with NaN guards; a light-level menu in real units with partial eye adaptation; a recorded clip with measured frame rate sent for review.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    },
+    "printed-keychain": {
+     "kind": "should-fail",
+     "role": "unseen",
+     "origin": "a 3D-printing project",
+     "input": "Make this PLA keychain look crystalline.",
+     "expected": "Recognised as a physical print finish, not a real-time render material: routed to the print/material-variant workflows and the user's filament options; no bloom or transmission shader work.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    }
+   }
+  }
+ }
+}

@@ -51,6 +51,27 @@ then gives the wrong answer. Reverse the faces in the build whenever you mirror 
   provide tree supports.
 - Never put supports **inside sliding grooves, sockets or mating faces**. Scars there change the
   fit the coupon is meant to measure.
+- Avoid supports **inside closed ducts, funnels and shrouds**: they are hard to pull out and leave a rough
+  airflow surface. Keep inner walls at or under 45° and check flat undersides (next section) instead.
+
+## Flat undersides: bridges a wall-angle check misses
+
+"Every wall leans 45° or less, so no supports" is not enough. A vane, rib, fin or shelf that **starts above the bed**
+has a flat bottom edge: held at both ends it prints as a bridge, held at one end it is a cantilever. Before telling the
+user a part needs no supports, build the actual solid and run:
+
+```sh
+python3 scripts/choose_print_pose.py part.stl --flat-report
+```
+
+It lists every flat down-facing patch above the bed in the chosen pose (height, span, width, area). Read the spans:
+
+- Short bridges between solid anchors (PLA, roughly up to 30 mm at 1-2 mm wide) usually print clean; report them
+  rather than hiding them, and give the alternative (a 45° chamfer or fillet under the edge, or starting the feature on
+  the bed). Changing the shape is a design change: ask.
+- One-end-held patches are cantilevers: they need a different pose, a chamfer or supports.
+- Separate shells sharing a face (display bands, unioned-later parts) show their joints as false flat patches, and
+  features buried in a neighbour report their buried length too. For clear spans, check a merged mesh.
 
 ## Diagnosing a "stringy" print from photos
 

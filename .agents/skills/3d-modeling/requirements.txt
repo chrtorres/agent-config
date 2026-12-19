@@ -9,7 +9,7 @@
 numpy>=1.26.4
 scipy>=1.15.3                    # for: scripts/score_appearance.py, scripts/sdf_coat_demo.py, scripts/video_mocap/*, tests/*
 scikit-image>=0.26.0             # import: skimage; for: scripts/sdf_coat_demo.py, tests/test_standard_and_coat_tools.py
-opencv-python-headless>=4.11.0   # import: cv2; for: scripts/video_mocap/*, tests/test_video_mocap.py
+opencv-python-headless>=4.11.0   # import: cv2; for: scripts/video_mocap/*, scripts/clip_sheets.py, tests/test_video_mocap.py, tests/test_clip_sheets.py
 av>=15.1.0                       # for: scripts/video_mocap/*, tests/test_video_mocap.py
 matplotlib>=3.10.9               # for: scripts/video_mocap/plot_retarget.py, tests/test_video_mocap.py
 pillow>=11.3.0                   # import: PIL; for: scripts/register_exemplar_overlay.py, scripts/score_appearance.py, scripts/build_print_previews.py, scripts/photo_measure_grid.py, tests/*
