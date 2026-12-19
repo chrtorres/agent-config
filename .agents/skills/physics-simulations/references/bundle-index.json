@@ -1,0 +1,153 @@
+{
+  "format_version": 1,
+  "scope": "Resource identity snapshot, not semantic or security validation",
+  "ignored_entry_names": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "node_modules"
+  ],
+  "entries": {
+    "SKILL.md": {
+      "type": "file",
+      "bytes": 6201,
+      "sha256": "150e5e44774e5393d103c7e4436198e02b6d95dae8d408deacfb03e27d7333f6",
+      "executable": false
+    },
+    "assets": {
+      "type": "directory"
+    },
+    "assets/examples": {
+      "type": "directory"
+    },
+    "assets/examples/fan-shroud-adapter": {
+      "type": "directory"
+    },
+    "assets/examples/fan-shroud-adapter/designs.json": {
+      "type": "file",
+      "bytes": 565,
+      "sha256": "53c998ce4e1fc3f1da60df8353897441302e5043b6c144fd9f55cfc25700f0e8",
+      "executable": false
+    },
+    "assets/examples/fan-shroud-adapter/fan_curve_linear_92mm_example.json": {
+      "type": "file",
+      "bytes": 47,
+      "sha256": "4a860bfc3a4d1ffb9d432d613787068027dfdbf1f83e5e9e0f77d7df382c4d8c",
+      "executable": false
+    },
+    "assets/examples/fan-shroud-adapter/make_geometry.py": {
+      "type": "file",
+      "bytes": 6504,
+      "sha256": "e7fa599770957d4b70d354b2afaa0ba1a50413d8ccb569aec3d91f9553204e02",
+      "executable": false
+    },
+    "assets/examples/fan-shroud-adapter/make_spec.py": {
+      "type": "file",
+      "bytes": 2788,
+      "sha256": "7dda47f56113741f998bf68f8899cf6a069c65ab0a4988e0a675421d1820bdcc",
+      "executable": false
+    },
+    "duct.stl": {
+      "type": "file",
+      "bytes": 392,
+      "sha256": "72342225d462b6794c3ee39e2d4a23d5a3f929b7e520baeacfa85dddec5a6ec9",
+      "executable": false
+    },
+    "plug.stl": {
+      "type": "file",
+      "bytes": 128,
+      "sha256": "b9cc0885529200d9bd95eee1dac6bd3cdf1d79ca7c842ad37ea78485efabeffd",
+      "executable": false
+    },
+    "references": {
+      "type": "directory"
+    },
+    "references/example-results.md": {
+      "type": "file",
+      "bytes": 2569,
+      "sha256": "939487cfdf667710cf831e49831f74fb9a00671fc6bb521c8add0751fad1502b",
+      "executable": false
+    },
+    "references/method.md": {
+      "type": "file",
+      "bytes": 4038,
+      "sha256": "09b2307e260f33af32455fdf7f84fe2e0ff98f4f22a27fe4879896c0e4fd02dc",
+      "executable": false
+    },
+    "references/provenance.md": {
+      "type": "file",
+      "bytes": 3367,
+      "sha256": "35f3fdac919e29e740bce9ac95ce71c9b80d167f564167f7a25f2ed62a550d5f",
+      "executable": false
+    },
+    "references/runtime.md": {
+      "type": "file",
+      "bytes": 1781,
+      "sha256": "233183b31364dc3440ed73dbdbfcfca1884610e3601348cb0c6014e163751dfd",
+      "executable": false
+    },
+    "references/spec-format.md": {
+      "type": "file",
+      "bytes": 2003,
+      "sha256": "14c44b8e77eb82816e73f1912376dbe2603eabf612cc48def56fd5b1ab0f51df",
+      "executable": false
+    },
+    "references/unseen-cases.json": {
+      "type": "file",
+      "bytes": 2953,
+      "sha256": "81d2cf93a2761d750646ce487dd00897582931dceb6db6cab79fa4a9c0070b3d",
+      "executable": false
+    },
+    "scripts": {
+      "type": "directory"
+    },
+    "scripts/analyse_case.py": {
+      "type": "file",
+      "bytes": 4361,
+      "sha256": "aa5121eaa684ed1166aa9a2f6bccaad8e8d240d90354a3bd322fba8976ecf5d9",
+      "executable": false
+    },
+    "scripts/foam.sh": {
+      "type": "file",
+      "bytes": 813,
+      "sha256": "c4f1a60ca7e24d141266504271ccc628b4a4177e0300976beae24c95c5608d8a",
+      "executable": true
+    },
+    "scripts/make_duct_case.py": {
+      "type": "file",
+      "bytes": 11815,
+      "sha256": "4746b150f474a5cf3d87979fbaad5d5c88c46eb31f7d76e32859cbd16d58d066",
+      "executable": false
+    },
+    "scripts/render_preview.py": {
+      "type": "file",
+      "bytes": 9296,
+      "sha256": "4c114c3dd69ef966266bdd3ef7be4bc2328956db3dc64531d1edc3c3852ca811",
+      "executable": false
+    },
+    "scripts/run_case.sh": {
+      "type": "file",
+      "bytes": 1303,
+      "sha256": "e78f4137c2896cb72d550e5fdf3dc3ac5ccaf5d58cba228f95a3a1b6ebd5c17b",
+      "executable": true
+    },
+    "scripts/set_inlet_velocity.py": {
+      "type": "file",
+      "bytes": 3619,
+      "sha256": "a46db3917819b64097c2fed61e0d78124ee38abeea02ec775d1cbe81a04f34f6",
+      "executable": false
+    },
+    "tests": {
+      "type": "directory"
+    },
+    "tests/fixtures": {
+      "type": "directory"
+    },
+    "tests/test_scripts.py": {
+      "type": "file",
+      "bytes": 8212,
+      "sha256": "f2d98f962eebdddcb81a5b996f47271ab69e9f455cc8fb70d19ef31279811bd0",
+      "executable": false
+    }
+  }
+}

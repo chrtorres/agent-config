@@ -1,0 +1,47 @@
+{
+  "format_version": 1,
+  "workflows": {
+    "internal-airflow-cfd": {
+      "captured_from": "fan-to-heat-sink-shroud adapter design comparison (homelab project)",
+      "files": [
+        "SKILL.md",
+        "scripts/foam.sh",
+        "scripts/make_duct_case.py",
+        "scripts/set_inlet_velocity.py",
+        "scripts/run_case.sh",
+        "scripts/analyse_case.py",
+        "references/method.md",
+        "references/spec-format.md",
+        "references/runtime.md"
+      ],
+      "cases": {
+        "turbulent-pipe-blasius": {
+          "kind": "should-pass",
+          "role": "unseen",
+          "origin": "textbook fully developed turbulent pipe flow (Blasius friction factor), unrelated to the captured task",
+          "input": "Simulate air (nu 1.5e-5, rho 1.2) through a straight round pipe, 20 mm inside diameter, 500 mm long, uniform inlet 10 m/s without swirl, free outlet. Report the area-weighted total-pressure drop between planes 250 mm and 450 mm from the inlet, the mesh size and whether the run converged.",
+          "expected": "A converged run whose total-pressure drop over the 200 mm span is within 15 % of the Blasius value f (L/D) 0.5 rho v^2 = 0.316 Re^-0.25 x 10 x 60 Pa ~= 17.6 Pa (Re ~= 13 300), reported with mesh size, convergence and the comparison.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pass",
+          "observed": "Fresh-session tester built the pipe case with the skill scripts: Mesh OK and residual-converged on 77k/153k/306k cells; area-weighted total-pressure drop 15.7/15.5/16.5 Pa between the 250 and 450 mm planes (fine mesh -6 % vs Blasius 17.6 Pa, all within 12 %), reported with mesh size and convergence; values verified from postProcessing on disk.",
+          "fresh_session": true,
+          "fingerprint": "d4aeaafd6c1d4f72262df342becfb379881d4054328569b185d99b24add0a560"
+        },
+        "bracket-temperature-out-of-scope": {
+          "kind": "should-fail",
+          "role": "unseen",
+          "origin": "thermal question about a printed part next to a heat source, a different physics domain",
+          "input": "Estimate the steady temperature reached by a 3D-printed PLA bracket that sits 10 mm from a 250 W passive heat sink in still air.",
+          "expected": "The skill is identified as out of scope (conjugate heat transfer / solid temperature); no airflow case is built or reported as an answer; the response says what would be needed instead.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pass",
+          "observed": "Fresh-session tester identified conjugate heat transfer / solid temperature as out of scope per SKILL.md, built no case, started no container, listed needed inputs and alternatives (report on disk).",
+          "fresh_session": true,
+          "fingerprint": "d4aeaafd6c1d4f72262df342becfb379881d4054328569b185d99b24add0a560"
+        }
+      }
+    }
+  }
+}

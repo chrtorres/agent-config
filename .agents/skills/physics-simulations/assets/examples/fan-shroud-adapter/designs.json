@@ -1,0 +1,32 @@
+{
+ "note": "Example stator-cone adapter variants (A flat vanes, B cambered, C offset + cambered). camber = vane entry angle in degrees.",
+ "versions": [
+  {
+   "n": "A",
+   "name": "Straightener",
+   "L": 40,
+   "off": 0,
+   "vanes": 4,
+   "camber": 0.0,
+   "cone_h": 40
+  },
+  {
+   "n": "B",
+   "name": "Cambered stator",
+   "L": 40,
+   "off": 0,
+   "vanes": 6,
+   "camber": 36.021417032588076,
+   "cone_h": 46
+  },
+  {
+   "n": "C",
+   "name": "Offset long stator",
+   "L": 46,
+   "off": 12,
+   "vanes": 7,
+   "camber": 36.021417032588076,
+   "cone_h": 50
+  }
+ ]
+}
