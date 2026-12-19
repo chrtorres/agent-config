@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 23688,
-      "sha256": "ac40073c63dfd5e41179a9153fecad3c20d118514c40dee5f1de939a5e8034db",
+      "bytes": 24775,
+      "sha256": "667131b6d3b51adae2f7e066c1df7fc8fae3e102ff74cd036983880545f3e855",
       "executable": false
     },
     "assets": {
@@ -1703,6 +1703,57 @@
       "sha256": "ce684a1394844d6b3fafb3990156c366f53d1ac6a5e14c6686a97389e7d76225",
       "executable": false
     },
+    "assets/rubble-shapeshift": {
+      "type": "directory"
+    },
+    "assets/rubble-shapeshift/README.md": {
+      "type": "file",
+      "bytes": 1629,
+      "sha256": "98f5c2bb00bd8f1ebdd3305c3f3d0b3dc43dd4d1db2e73e610c86be248e41d14",
+      "executable": false
+    },
+    "assets/rubble-shapeshift/app": {
+      "type": "directory"
+    },
+    "assets/rubble-shapeshift/app/glow.js": {
+      "type": "file",
+      "bytes": 4699,
+      "sha256": "3b5805b88fa6a11efb5b202693044afa95725c320c92d6f302c0519dccdbf034",
+      "executable": false
+    },
+    "assets/rubble-shapeshift/app/index.html": {
+      "type": "file",
+      "bytes": 17041,
+      "sha256": "c8e81227f483549dead0b4410f6b425a6b852e211ffe73f31261a5dba070e0dc",
+      "executable": false
+    },
+    "assets/rubble-shapeshift/app/rubble.js": {
+      "type": "file",
+      "bytes": 16190,
+      "sha256": "2b2f61c0de47408ed4c0d488ed6c449e333cdbf3f4dfc45ceb0cb87d29204232",
+      "executable": false
+    },
+    "assets/rubble-shapeshift/tests": {
+      "type": "directory"
+    },
+    "assets/rubble-shapeshift/tests/faults.test.mjs": {
+      "type": "file",
+      "bytes": 1764,
+      "sha256": "8a8b4358e261fa7167b8cd03afb22452eb0dad9639ce64898d99d6bcec3340fd",
+      "executable": false
+    },
+    "assets/rubble-shapeshift/tests/page.check.cjs": {
+      "type": "file",
+      "bytes": 2952,
+      "sha256": "f144f3a7771d4707628213c88dee0b11ab73630aa8bfc61bfd26377463d818ec",
+      "executable": false
+    },
+    "assets/rubble-shapeshift/tests/rubble.test.mjs": {
+      "type": "file",
+      "bytes": 7132,
+      "sha256": "f64f23611e7fcd1e355f80e4bd5c0b48e8f26c5d273ac37bdf61c73b04278614",
+      "executable": false
+    },
     "assets/storage-app": {
       "type": "directory"
     },
@@ -1863,6 +1914,51 @@
       "type": "file",
       "bytes": 4780,
       "sha256": "2c75a1d8337d2c05c00488d34def12a44ca59f15512de064265b26012c696b3f",
+      "executable": false
+    },
+    "assets/swarm-shapeshift": {
+      "type": "directory"
+    },
+    "assets/swarm-shapeshift/README.md": {
+      "type": "file",
+      "bytes": 739,
+      "sha256": "83bb2f871b08a841ea80c9d7d0dc6960b126664a3bcc911f343b1608d6a9cfeb",
+      "executable": false
+    },
+    "assets/swarm-shapeshift/app": {
+      "type": "directory"
+    },
+    "assets/swarm-shapeshift/app/index.html": {
+      "type": "file",
+      "bytes": 5736,
+      "sha256": "586402c14304df8968a091d7234f86a9a2b8c135f7c8ee3526891a171eda6095",
+      "executable": false
+    },
+    "assets/swarm-shapeshift/app/shapes.js": {
+      "type": "file",
+      "bytes": 6208,
+      "sha256": "c2da4aea945a49d7fad3e59394e759f033448020f1fc73976ede4a6756b374b7",
+      "executable": false
+    },
+    "assets/swarm-shapeshift/app/swarm.js": {
+      "type": "file",
+      "bytes": 6751,
+      "sha256": "eae38b09ad727ddaa954413fca91f9163dbe08f82a9cbc487749953e4a504496",
+      "executable": false
+    },
+    "assets/swarm-shapeshift/tests": {
+      "type": "directory"
+    },
+    "assets/swarm-shapeshift/tests/shapes.test.mjs": {
+      "type": "file",
+      "bytes": 4497,
+      "sha256": "fa2d05a2a287fb68000ca238893b3131658fb17f7ddb22c14b562a9ce66016a1",
+      "executable": false
+    },
+    "assets/swarm-shapeshift/tests/swarm.test.mjs": {
+      "type": "file",
+      "bytes": 3066,
+      "sha256": "8d101873e42e86a042ed3cdeccc4654cabf34a991aaee914227f416856c8a0db",
       "executable": false
     },
     "references": {
@@ -2110,8 +2206,14 @@
     },
     "references/resources.md": {
       "type": "file",
-      "bytes": 6977,
-      "sha256": "d60aeb139f59b4ec3679e93e6a6dbeb823a2ee2adca239cd5da0b09e6ada5ede",
+      "bytes": 7299,
+      "sha256": "32ecc2c7cee6aeb732fc9ba37a57e3a6e9c53a9aeeac106c8e6b090c961ddabe",
+      "executable": false
+    },
+    "references/rigid-rubble-shapeshift.md": {
+      "type": "file",
+      "bytes": 5383,
+      "sha256": "f0089a0f87a64b7f0e0abef4e2b20bd9f0adc0ca5907fa275c27fa153405566e",
       "executable": false
     },
     "references/robot-description-review.md": {
@@ -2163,6 +2265,18 @@
       "type": "file",
       "bytes": 92540,
       "sha256": "b04a77ee6240935712586a73b842645080cdcbc42df8d4ecc8ab0ec7f5c29475",
+      "executable": false
+    },
+    "references/swarm-shapeshift.md": {
+      "type": "file",
+      "bytes": 4720,
+      "sha256": "34ca21607dbc0a7df9598279e9fdd00d4bd9a56276531cfc913d1da4a853e107",
+      "executable": false
+    },
+    "references/unseen-cases.json": {
+      "type": "file",
+      "bytes": 3207,
+      "sha256": "04baf5ab1bde998ae969e74a02c32d7497f8f0a05a9ae74a5ad6e3ad03f95c10",
       "executable": false
     },
     "references/vegetation-capture-provenance.md": {
@@ -2271,6 +2385,12 @@
       "type": "file",
       "bytes": 1667,
       "sha256": "b5a1389057cf3fa6927becf58a880bc68a2e79711a790609f288bc96fe4976f9",
+      "executable": false
+    },
+    "tests/test_swarm_shapeshift.py": {
+      "type": "file",
+      "bytes": 2012,
+      "sha256": "f7f7f5d6993df3214b9fb98056dc8fa8bc402af189161deb94638b10b546f396",
       "executable": false
     }
   }

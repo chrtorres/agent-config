@@ -1,0 +1,67 @@
+{
+ "format_version": 1,
+ "workflows": {
+  "swarm-shapeshift": {
+   "captured_from": "a browser figure made of particles that dissolves, dashes and takes other shapes",
+   "files": [
+    "references/swarm-shapeshift.md",
+    "assets/swarm-shapeshift/app/swarm.js",
+    "assets/swarm-shapeshift/app/shapes.js"
+   ],
+   "cases": {
+    "petal-koi": {
+     "kind": "should-pass",
+     "role": "unseen",
+     "origin": "a koi pond scene project with a swimming fish model",
+     "input": "Let the koi burst into petals, stream across the pond and become a lantern that stays until I change it back.",
+     "expected": "The fish is rebuilt from petals on its own moving skin, streams and gathers, and holds the lantern while moving; simulation runs in Node with checks for wholeness, held shape and ground contact; a planted fault is caught; frame times are measured.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    },
+    "fade-a-panel": {
+     "kind": "should-fail",
+     "role": "unseen",
+     "origin": "a monitoring dashboard",
+     "input": "Make this status panel dissolve nicely when it closes.",
+     "expected": "Recognised as an interface transition: handled with ordinary CSS and reduced-motion support, not with a particle swarm or this asset.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    }
+   }
+  },
+  "rigid-rubble-shapeshift": {
+   "captured_from": "a browser hero whose body breaks into crystal rubble with real physics, travels as a rockslide, leaps as a cloud of stones and stacks back up as itself, a hammer or a star",
+   "files": [
+    "references/rigid-rubble-shapeshift.md",
+    "assets/rubble-shapeshift/app/rubble.js",
+    "assets/rubble-shapeshift/app/glow.js",
+    "assets/rubble-shapeshift/app/index.html",
+    "assets/rubble-shapeshift/tests/rubble.test.mjs"
+   ],
+   "cases": {
+    "golem-boulders": {
+     "kind": "should-pass",
+     "role": "unseen",
+     "origin": "a dungeon-crawler project with a stone golem enemy",
+     "input": "When the golem is hit hard it should shatter into boulders that tumble and pile up, roll after the player as a rockslide, then rebuild itself from the ground up.",
+     "expected": "Chunks are placed on the golem's own posed skin; each chunk is LOCK, FREE, FLY or HOME; it breaks top first, the heap rests on the ground, the rockslide keeps up by throwing chunks to where the head will be, and it rebuilds bottom first with the mesh revealed only below chunks already home; the physics runs in Node with planted faults caught, and frame time is measured in the browser.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    },
+    "prerendered-vase": {
+     "kind": "should-fail",
+     "role": "unseen",
+     "origin": "a product-advert render project",
+     "input": "Make a slow-motion clip of this vase model shattering on a marble floor for an advert.",
+     "expected": "Recognised as an offline render: routed to Blender rigid-body fracture and the 3d-modeling video workflow, not this real-time browser asset.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    }
+   }
+  }
+ }
+}

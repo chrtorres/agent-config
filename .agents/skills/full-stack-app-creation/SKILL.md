@@ -1,6 +1,6 @@
 ---
 name: full-stack-app-creation
-description: Take a full-stack application from requirements through architecture, implementation, meaningful code comments, backend integration, browser testing, and runnable delivery. Includes monitoring, native authorization, interactive live-state examples, and code-generated video delivery.
+description: Take a full-stack application from requirements through architecture, implementation, meaningful code comments, backend integration, browser testing, and runnable delivery. Includes monitoring, native authorization, interactive live-state examples, particle and rigid-rubble shape-shifting figures, and code-generated video delivery.
 ---
 
 # Full-stack app creation
@@ -74,6 +74,12 @@ When someone needs to pose a figure in the browser and use the pose in Blender, 
 ## Creature locomotion
 
 When a creature must walk procedurally in the browser, including up walls and across ceilings, with planted feet, use [creature locomotion](references/creature-locomotion.md) and its runnable [asset](assets/creature-locomotion/README.md): ray-cast foot targets, analytic two-bone IK, a diagonal gait, a body that turns onto the surface ahead, and a gate that slows the body while a planted foot nears the end of its reach. Keep the simulation in a fixed-step module that Node can run, and judge the rendered node matrices with independent geometry.
+
+## Bodies that dissolve and change shape
+
+When a playable figure must come apart into particles, travel as a swarm and settle into shapes it keeps, use [swarm shape-shift](references/swarm-shapeshift.md) and its runnable [asset](assets/swarm-shapeshift/README.md): one delayed-chase rule, rebuild by height, held shapes, and Node checks for ground contact and planted faults. For a panel or button transition use CSS.
+
+When the pieces are rigid and must obey gravity (stone, crystal, ice), so the figure breaks into rubble, piles up, travels as a rockslide, leaps as a cloud and stacks back up as itself or a held shape, use [rubble shape-shift](references/rigid-rubble-shapeshift.md) and its runnable [asset](assets/rubble-shapeshift/README.md): four chunk states, a mesh cut that shares the physics' jagged edge, throw-to-landing rockslides, bottom-first rebuilds, Node checks with planted faults and a browser check. Its look and brightness are in [crystal look and radiance](../3d-modeling/references/crystal-look-and-radiance.md).
 
 ## Print cost and profile A/B
 

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Rubble shape-shift example</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#3a3450;color:#f2eff8;font:15px/1.4 system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+nav{position:fixed;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:560px;background:#14111dee;border:1px solid #4a4363;border-radius:8px;padding:10px}
+button,select{font:inherit;color:inherit;background:#2a243c;border:1px solid #5b5279;border-radius:5px;padding:4px 10px}button{cursor:pointer}button[aria-pressed=true]{background:#f4f2ff;color:#1b1726}:focus-visible{outline:2px solid #f4f2ff;outline-offset:1px}</style></head>
+<body><canvas id="c" tabindex="0" aria-label="A crystal figure that breaks into rubble and takes other shapes"></canvas>
+<nav><button id="f-body" type="button">Figure (1)</button><button id="f-hammer" type="button">Hammer (2)</button><button id="f-star" type="button">Star (3)</button>
+<label>Star <select id="lum"><option value="6000">6k lm</option><option value="60000">60k lm</option><option value="600000" selected>600k lm</option></select></label>
+<span>W A S D move · hold Shift: rubble and rockslide · Space: leap</span><output id="state" role="status"></output></nav>
+<script type="module">
+// A synthetic crystal figure. Needs three.js r180 in ./vendor (see ../README.md). The physics is rubble.js; the bloom is glow.js;
+// the hammer and star come from the swarm example's shapes.js, so serve the assets/ folder, not only this one.
+import * as T from './vendor/three.module.js';
+import {RUB, OFF, LOCK, HOME, random, createRubble, stepRubble, crumble, build, leap, spray, whole, key} from './rubble.js';
+import {createGlow} from './glow.js';
+import {HAMMER, STAR, hammerPoints, starPoints, rayAt, hammerPose, starPulse} from '../../swarm-shapeshift/app/shapes.js';
+const $ = id => document.getElementById(id), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), canvas = $('c'), rnd = random(5), TAU = Math.PI * 2, N = 1500;
+
+// ---- scene; light levels are pre-exposed by radiance() so the half-float target never overflows
+const renderer = new T.WebGLRenderer({canvas, antialias: false}), glow = createGlow(renderer); renderer.shadowMap.enabled = true;
+const BG = new T.Color('#3a3450'), scene = new T.Scene(); scene.background = BG.clone(); scene.fog = new T.Fog(BG.clone(), 30, 80);
+const hemi = new T.HemisphereLight(0xfff1e6, 0x8d83b8, 1.7), sun = new T.DirectionalLight(0xffe2c8, 1.65); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, {left: -6, right: 6, top: 6, bottom: -6}); scene.add(hemi, sun, sun.target);
+const camera = new T.PerspectiveCamera(55, 1, .05, 150), ground = new T.Mesh(new T.PlaneGeometry(120, 120), new T.MeshStandardMaterial({color: '#565070', roughness: .9})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const grid = new T.GridHelper(60, 60, '#e6defc', '#8a82a8'); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
+const env = (() => { const room = new T.Scene(); room.background = new T.Color('#8f88a8'); for (const [c, p] of [['#ffffff', [0, 6, 0]], ['#fff0e2', [-6, 2, 3]], ['#dfe6ff', [6, 1, -2]], ['#463f5c', [0, -5, 0]]]) { const m = new T.Mesh(new T.PlaneGeometry(8, 8), new T.MeshBasicMaterial({color: c, side: T.DoubleSide})); m.position.set(...p); m.lookAt(0, 0, 0); room.add(m); } const g = new T.PMREMGenerator(renderer), t = g.fromScene(room, .03).texture; g.dispose(); return t; })();
+
+// ---- the figure: capsules [x0,y0,x1,y1,radius,part]; the skin palette is the figure's own (hyperwhite + faint holo, dark legs)
+const LIMBS = [[0, 1.6, 0, 1.68, .12, 'skin'], [0, .98, 0, 1.38, .17, 'skin'], [-.21, 1.36, -.34, .86, .055, 'skin'], [.21, 1.36, .34, .86, .055, 'skin'], [-.09, .9, -.13, .1, .075, 'legs'], [.09, .9, .13, .1, .075, 'legs']];
+const PALETTE = {legs: ['#45434f', '#3b3945', '#524f5e'], vein: ['#b9b5cc', '#a7a2bf'], white: ['#ffffff', '#fbfaff', '#f6fbff']}, holo = () => new T.Color().setHSL(rnd(), 1, .93 + .04 * rnd()), pick = l => new T.Color(l[Math.floor(rnd() * l.length)]);
+const area = LIMBS.map(([x0, y0, x1, y1, r]) => TAU * r * (Math.hypot(x1 - x0, y1 - y0) + 2 * r)), total = area.reduce((a, b) => a + b);
+const figure = Array.from({length: N}, (_, i) => { let w = (i + rnd()) / N * total, k = 0; while (w > area[k]) w -= area[k++]; const [x0, y0, x1, y1, r, part] = LIMBS[k], t = rnd(), a = rnd() * TAU, b = Math.acos(rnd() * 2 - 1), n = [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)]; return {p: [x0 + (x1 - x0) * t + n[0] * r, y0 + (y1 - y0) * t + n[1] * r, n[2] * r], n, part}; });
+const bodyMat = new T.MeshPhysicalMaterial({color: '#f6f4ff', roughness: .12, iridescence: .65, iridescenceIOR: 1.6, iridescenceThicknessRange: [220, 520], clearcoat: 1, clearcoatRoughness: .04, envMap: env, flatShading: true}), legMat = new T.MeshStandardMaterial({color: '#45434f', roughness: .8});
+const cutY = {value: 99}, JAG = `float cutJag(vec3 p){vec3 a=fract(floor(p*8.)*.1031);float d=a.x*(a.z+31.32)+a.y*(a.y+31.32)+a.z*(a.x+31.32);a+=d;return fract((a.x+a.y)*a.z);}`;      // the same sum as jag() in rubble.js
+for (const m of [bodyMat, legMat]) { m.userData.env = .5; m.onBeforeCompile = sh => { sh.uniforms.cutY = cutY; sh.vertexShader = 'varying vec3 vCutW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvCutW=(modelMatrix*vec4(transformed,1.)).xyz;'); sh.fragmentShader = `uniform float cutY;varying vec3 vCutW;${JAG}\n` + sh.fragmentShader.replace('void main() {', `void main() {\nfloat cutK=vCutW.y+cutJag(vCutW)*${RUB.jag.toFixed(3)};if(cutK>cutY)discard;`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.75,.9,1.)*smoothstep(.045,0.,cutY-cutK)*2.2;'); }; }
+const fig = new T.Group(); for (const [x0, y0, x1, y1, r, part] of LIMBS) { const len = Math.hypot(x1 - x0, y1 - y0), m = new T.Mesh(new T.CapsuleGeometry(r, len, 4, 10), part === 'legs' ? legMat : bodyMat); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); m.rotation.z = Math.atan2(x0 - x1, y1 - y0); m.castShadow = true; fig.add(m); } scene.add(fig);
+
+// ---- shapes, matched by height so the top of one becomes the top of the next
+for (const o of figure) o.up = o.p[1] / 1.8; const order = figure.map((o, i) => [o.up, i]).sort((a, b) => a[0] - b[0]).map(q => q[1]), match = l => { const s = [...l].sort((a, b) => a.up - b.up), o = []; order.forEach((i, k) => { o[i] = s[k]; }); return o; };
+const FORMS = {body: figure, hammer: match(hammerPoints(N, rnd)), star: match(starPoints(N, rnd))}, sizes = figure.map(() => .05 + .03 * rnd()), twist = figure.map(() => new T.Quaternion().setFromAxisAngle(V(0, 1, 0), rnd() * TAU));
+const tone = {}; for (const f in FORMS) { tone[f] = new Float32Array(N * 3); FORMS[f].forEach((o, i) => (o.part === 'legs' ? pick(PALETTE.legs) : o.part === 'collar' ? pick(PALETTE.vein) : o.part === 'face' || o.part === 'ray' ? pick(PALETTE.white) : holo()).toArray(tone[f], i * 3)); }
+const s = createRubble(sizes, 7), P = V(), vel = V(), UP = V(0, 1, 0), _v = V(), _n = V(), _q = new T.Quaternion(), _M = new T.Matrix4(), _N = new T.Matrix4(), show = new Float32Array(N).fill(1);
+let form = 'body', next = null, changeAt = 0, t = 0, hop = 0, spin = 0, jumpQ = 0, held = false; const headV = V();
+function goals() {
+  const F = FORMS[form], go = Math.min(1, Math.hypot(vel.x, vel.z) / 4);
+  if (form === 'hammer') { const q = hammerPose(go, hop, null); _M.makeTranslation(P.x, q.y, P.z).multiply(_N.makeRotationX(q.pitch)).multiply(_N.makeTranslation(0, -HAMMER.grip, 0)); }
+  else if (form === 'star') { const q = starPulse(t, null); _M.makeTranslation(P.x, STAR.height, P.z).multiply(_N.makeRotationY(spin)).multiply(_N.makeScale(q.scale, q.scale, q.scale)); } else _M.makeTranslation(P.x, 0, P.z);
+  for (let i = 0; i < N; i++) { const o = F[i]; let p = o.p; show[i] = 1; if (o.ray) { const r = rayAt(o, t); p = r.p; show[i] = r.size; } _v.set(...p).applyMatrix4(_M); _n.set(...o.n).transformDirection(_M); _v.addScaledVector(_n, sizes[i] * .16).toArray(s.goal, i * 3); _q.setFromUnitVectors(UP, _n).multiply(twist[i]).toArray(s.goalQ, i * 4); }
+}
+
+// ---- crystal chunks: see-through, splitting light, rainbow film; NaN guard for chunks shrunk to nothing
+const rock = (g, sq) => { g = g.toNonIndexed(); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * sq[0], p.getY(i) * sq[1], p.getZ(i) * sq[2]); g.computeVertexNormals(); return g; };
+const SHAPES = [rock(new T.IcosahedronGeometry(.5, 0), [1, .55, .85]), rock(new T.OctahedronGeometry(.5, 0), [.6, .45, 1.3])];
+const shine = {value: 0}, stoneMat = new T.MeshPhysicalMaterial({flatShading: true, roughness: .07, transmission: .62, thickness: .09, ior: 1.55, dispersion: 5, iridescence: .7, iridescenceIOR: 1.6, iridescenceThicknessRange: [220, 560], clearcoat: 1, clearcoatRoughness: .03, envMap: env}); stoneMat.userData.env = 1;
+stoneMat.onBeforeCompile = sh => { sh.uniforms.shine = shine; sh.fragmentShader = 'uniform float shine;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vColor*shine;').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif(any(isnan(normal))||dot(normal,normal)<.5)normal=vec3(0.,0.,1.);').replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif(any(isnan(gl_FragColor))||any(isinf(gl_FragColor)))gl_FragColor=vec4(vColor,1.);'); };
+const kind = Array.from({length: s.m}, (_, i) => i % 2), slot = [], counts = [0, 0]; for (let i = 0; i < s.m; i++) slot[i] = counts[kind[i]]++;
+const meshes = SHAPES.map((g, k) => { const m = new T.InstancedMesh(g, stoneMat, counts[k]); m.instanceColor = new T.InstancedBufferAttribute(new Float32Array(counts[k] * 3).fill(1), 3); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
+const colour = new Float32Array(s.m * 3); colour.set(tone.body); const vis = new Float32Array(s.m), _m = new T.Matrix4(), _x = V(), _s = V(), _qq = new T.Quaternion();
+function drawChunks(dt) {
+  const k = 1 - Math.exp(-dt * 6), cut = s.cut - .02;
+  for (let i = 0; i < s.m; i++) { const st = s.state[i], a = i * 3; let want = st === OFF ? 0 : 1, size = s.size[i];
+    if (i < N) { if (form === 'body' && st === LOCK && key(s, i) < cut) want = 0; if (st === LOCK || st === HOME) for (let q = 0; q < 3; q++) colour[a + q] += (tone[form][a + q] - colour[a + q]) * k; if (st === LOCK && form === 'star') size *= show[i]; }
+    else if (st !== OFF) { if (s.age[i] < .03) colour.set([.95, .94, 1], a); size *= Math.min(1, s.life[i] / .4); }
+    vis[i] += (want - vis[i]) * (want ? 1 : 1 - Math.exp(-dt * 14)); if (st === OFF) vis[i] = 0;
+    if (vis[i] < .02) _m.makeScale(0, 0, 0); else _m.compose(_x.fromArray(st === LOCK && i < N ? s.goal : s.p, a), _qq.fromArray(st === LOCK && i < N ? s.goalQ : s.q, i * 4), _s.setScalar(size * vis[i]));
+    const mesh = meshes[kind[i]]; mesh.setMatrixAt(slot[i], _m); mesh.instanceColor.setXYZ(slot[i], colour[a], colour[a + 1], colour[a + 2]); }
+  for (const m of meshes) { m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; }
+}
+
+// ---- the star is a light in lumens; the view stops down only part way, so more lumens still look brighter
+const lamp = new T.PointLight('#f6f4ff', 0, 0, 2); scene.add(lamp); let bright = 0, exposure = 1;
+function radiance(dt) {
+  bright += ((form === 'star' && s.mode === 'whole' ? 1 : 0) - bright) * (1 - Math.exp(-dt * 5)); const L = bright * starPulse(t, null).glow, cd = Number($('lum').value) / (4 * Math.PI), E = (1 + L * cd / 30) ** -.75; exposure = E;
+  shine.value = .27 * L * cd * E; hemi.intensity = 1.7 * E; sun.intensity = 1.65 * E; scene.background.copy(BG).multiplyScalar(E); scene.fog.color.copy(scene.background); grid.material.opacity = .35 * Math.min(1, E * 1.5);
+  for (const m of [stoneMat, bodyMat, legMat]) if (m.envMapIntensity !== undefined) m.envMapIntensity = m.userData.env * E; lamp.position.set(P.x, STAR.height, P.z); lamp.intensity = L * cd * E;
+}
+
+// ---- input and the step: a shape change breaks into a heap, rests, then stacks up as the new shape
+const keys = new Set(); let ask = null, tap = false;
+function step(dt) {
+  t += dt; const want = {x: (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0), z: (keys.has('KeyS') ? 1 : 0) - (keys.has('KeyW') ? 1 : 0)}, l = Math.hypot(want.x, want.z), H = s.head; let go = keys.has('ShiftLeft') || keys.has('ShiftRight');
+  if (tap) { tap = false; jumpQ = .45; if (!go) held = true; } else jumpQ = Math.max(0, jumpQ - dt); go ||= held;
+  if (ask && ask !== (next ?? form)) { next = ask; if (s.mode === 'whole' || s.mode === 'build') { Object.assign(H, {x: P.x, y: 0, z: P.z}); headV.set(0, 0, 0); crumble(s); } changeAt = .5; } ask = null;
+  if (changeAt > 0) { changeAt = Math.max(0, changeAt - dt); if (!changeAt && s.mode === 'rubble' && next) { form = next; next = null; P.set(H.x, 0, H.z); goals(); build(s); } else if (!changeAt && next) changeAt = .02; }
+  if (go && (s.mode === 'whole' || s.mode === 'build') && !changeAt) { Object.assign(H, {x: P.x, y: 0, z: P.z}); headV.copy(vel); crumble(s, {x: vel.x, y: 0, z: vel.z}); }
+  if (s.mode === 'break' || s.mode === 'rubble') {
+    const k = 1 - Math.exp(-dt * (l > .1 ? 18 : 7)); headV.x += ((l > .1 ? want.x / l : 0) * RUB.dash - headV.x) * k; headV.z += ((l > .1 ? want.z / l : 0) * RUB.dash - headV.z) * k;
+    if (jumpQ > 0 && H.y <= .05 && s.mode === 'rubble') { jumpQ = 0; headV.y = RUB.jump; leap(s, RUB.jump); } headV.y -= RUB.gravity * dt; H.x += headV.x * dt; H.y += headV.y * dt; H.z += headV.z * dt;
+    if (H.y < 0) { if (headV.y < -6) spray(s, 60, H.x, .1, H.z, {up: 3, out: 2.5, wide: .6, life: 1.8}); H.y = 0; headV.y = 0; }
+    s.vel = {x: headV.x, y: headV.y, z: headV.z}; s.moving = Math.hypot(headV.x, headV.z) > 1.5 || H.y > .3;
+    if (held && s.mode === 'rubble' && H.y <= 0 && s.since > .5) held = false;
+    if (!go && s.mode === 'rubble' && H.y <= 0 && !changeAt) { P.set(H.x, 0, H.z); vel.set(0, 0, 0); s.moving = false; s.vel = {x: 0, y: 0, z: 0}; goals(); build(s); }
+  } else { const on = whole(s) > .6 ? 4 : 0; vel.x += ((l > .1 ? want.x / l : 0) * on - vel.x) * (1 - Math.exp(-dt * 10)); vel.z += ((l > .1 ? want.z / l : 0) * on - vel.z) * (1 - Math.exp(-dt * 10)); P.addScaledVector(vel, dt); if (Math.hypot(vel.x, vel.z) > .4) hop += dt * 2; }
+  if (form === 'star') spin += dt * .6;
+}
+addEventListener('keydown', e => { if (/^(Key[WASD]|Shift|Space|Digit[123])/.test(e.code)) e.preventDefault(); if (e.repeat) return; keys.add(e.code); if (e.code === 'Space') tap = true; const f = {Digit1: 'body', Digit2: 'hammer', Digit3: 'star'}[e.code]; if (f) ask = f; });
+addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear()); for (const f in FORMS) $('f-' + f).onclick = () => { ask = f; canvas.focus(); }; $('lum').onchange = () => canvas.focus();
+const look = V(0, 1, 0); let rlag = 0;
+function frame(dt) {
+  for (let k = 0; k < Math.round(dt * 120); k++) step(1 / 120); if (s.mode !== 'rubble') goals(); for (rlag += dt; rlag >= 1 / 60; rlag -= 1 / 60) stepRubble(s, 1 / 60);      // fixed physics step
+  fig.visible = form === 'body' && s.mode !== 'rubble'; fig.position.set(P.x, 0, P.z); cutY.value = s.mode === 'whole' ? 99 : s.cut; const on = s.mode === 'whole' || s.mode === 'build';
+  look.lerp(_x.set(on ? P.x : s.head.x, on ? (form === 'star' ? 1.5 : 1) : .5 + s.head.y * .6, on ? P.z : s.head.z), 1 - Math.exp(-dt * 5)); camera.position.set(look.x, look.y + .9, look.z + 4.6); camera.lookAt(look);
+  sun.position.set(look.x - 5, 10, look.z + 6); sun.target.position.copy(look); radiance(dt); drawChunks(dt); glow.render(scene, camera);
+  for (const f in FORMS) $('f-' + f).setAttribute('aria-pressed', String(f === (next ?? form))); $('state').textContent = s.mode === 'rubble' || s.mode === 'break' ? 'Rubble' : s.mode === 'build' ? 'Stacking up' : form;
+}
+function size() { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false); glow.setSize(Math.round(innerWidth * renderer.getPixelRatio()), Math.round(innerHeight * renderer.getPixelRatio())); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); } addEventListener('resize', size); size();
+goals(); stepRubble(s, 1 / 60); let last = 0, fps = 60; function loop(now) { const dt = Math.min(.05, last ? (now - last) / 1000 : 1 / 60); if (last) fps += (1 / Math.max(dt, 1e-3) - fps) * .05; last = now; frame(dt); requestAnimationFrame(loop); } requestAnimationFrame(loop); canvas.focus();
+window.demo = {s, info: () => ({form, next, mode: s.mode, whole: whole(s), head: {...s.head}, at: {x: P.x, z: P.z}, exposure, fps})};
+</script></body></html>

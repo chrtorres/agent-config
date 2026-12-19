@@ -47,3 +47,7 @@ See [playable-3d.md](playable-3d.md) for the capture decision, controller and sa
 ## Versioned 3D review extension
 
 See [versioned-3d-review-app.md](versioned-3d-review-app.md) for complete-revision discovery, saved-selection fallback, uncertainty-aware metrics, exact GLB delivery, integrated and standalone browser checks, and preview lifecycle cleanup. It reuses the 3D skill's viewer resources. Task-specific model and planner source stays with the originating project.
+
+## Swarm shape-shift
+
+[swarm-shapeshift.md](swarm-shapeshift.md) and [assets/swarm-shapeshift](../assets/swarm-shapeshift/README.md): simulation and shapes generalized from a project page; the drawing, figure and demo page are synthetic. Excluded: reference clips, project scene, figure, fonts and the three.js renderer.
