@@ -1,0 +1,31 @@
+{
+ "format_version": 1,
+ "workflows": {
+  "hardware-geometry-from-docs-and-photos": {
+   "captured_from": "homelab sled: riser + expansion cards beside a server board",
+   "files": ["references/hardware-geometry-from-docs-and-photos.md", "scripts/level_photo_heights.py"],
+   "cases": {
+    "router-port-height": {
+     "kind": "should-pass",
+     "role": "unseen",
+     "origin": "a desk photo of a different device (home router) with a standing reference of known height",
+     "input": "From a level-phone photo of a router standing on a desk next to a 65 mm tall object, find how high the router's top Ethernet port row sits above the desk.",
+     "expected": "The answer asks for or uses a level photo with the reference standing on the same surface, derives the camera height from the reference, and reports the port-row height with a tolerance and the stated assumptions, not a single unqualified number.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    },
+    "tilted-photo-reject": {
+     "kind": "should-fail",
+     "role": "unseen",
+     "origin": "a hand-held photo looking down at about 40 degrees with no level reference",
+     "input": "Here is a hand-held photo taken from above at an angle. Use the level-photo method to give me the heights of everything in it to 0.5 mm.",
+     "expected": "The level-camera method is refused for this photo (the camera is not level, so the centre row is not the camera height); the answer explains what photo is needed instead or gives only bounded estimates.",
+     "used_while_writing": false,
+     "synthetic": false,
+     "result": "pending"
+    }
+   }
+  }
+ }
+}

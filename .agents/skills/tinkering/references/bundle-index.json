@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 21243,
-      "sha256": "825c32af9270fe919782058cc1def38221a682713b1ebfd060177388c8e48661",
+      "bytes": 21927,
+      "sha256": "cc88031727621f228d38487b7c314dcbe9a8af7a4ba7fd157d8908377e5f47b9",
       "executable": false
     },
     "assets": {
@@ -68,6 +68,18 @@
       "sha256": "cdb5061e21fb10d8d4bcab5347d178563c6537125c174d88222923be55e24ee7",
       "executable": false
     },
+    "references/hardware-geometry-from-docs-and-photos.md": {
+      "type": "file",
+      "bytes": 2762,
+      "sha256": "41cd5aa65b06aac6d29b116600b45d83765ab42d8893b90c1ec4f4da107ec95e",
+      "executable": false
+    },
+    "references/hardware-geometry-provenance.md": {
+      "type": "file",
+      "bytes": 1844,
+      "sha256": "60eeaceae789e703b5fbd907f4342fff474523aa2e003ca40dc7d7327423d7eb",
+      "executable": false
+    },
     "references/infill-pattern-study.md": {
       "type": "file",
       "bytes": 4323,
@@ -90,6 +102,12 @@
       "type": "file",
       "bytes": 5627,
       "sha256": "d82b98a6f89f9a9ad41efd01f9523184d1db24da0ebdefa28eb9a3ad952b3e68",
+      "executable": false
+    },
+    "references/unseen-cases.json": {
+      "type": "file",
+      "bytes": 1659,
+      "sha256": "d13cfa5b9c4d62e3f57e990b4dc7e3fa74c34ebe6d5f07085809328087170835",
       "executable": false
     },
     "requirements-tools.txt": {
@@ -137,6 +155,12 @@
       "sha256": "abd3d1e4977404e515122a3cc71706b0feb2895c8903db35f8b501620c020211",
       "executable": false
     },
+    "scripts/level_photo_heights.py": {
+      "type": "file",
+      "bytes": 4055,
+      "sha256": "96ec5b76ecc70f98fd45a4b20d5472de7e10e29e0b08aad2748b54506d661c7b",
+      "executable": true
+    },
     "scripts/printer_serial.py": {
       "type": "file",
       "bytes": 3471,
@@ -168,6 +192,12 @@
       "type": "file",
       "bytes": 4026,
       "sha256": "bde980e3b9b10ecb907382e71314e590176590bf970459b3cfa0ea057f3e7f2f",
+      "executable": false
+    },
+    "tests/test_level_photo_heights.py": {
+      "type": "file",
+      "bytes": 2491,
+      "sha256": "97fdab42f51895d0f0e9feb4eb2af3ff5869f7f8f7c4bc88eb055cdc9d7ce033",
       "executable": false
     },
     "tests/test_print_window_tools.py": {
