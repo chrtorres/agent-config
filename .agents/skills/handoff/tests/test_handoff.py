@@ -135,6 +135,112 @@ class CheckTests(Base):
         self.assertEqual(code, 0, out)
 
 
+REG = GOOD.replace('## Materials', """## Drive register
+
+| # | Item | Now | Planned | Status |
+|---|---|---|---|---|
+| 1 | Saw | shed | same | settled |
+| 2 | Drill | garage | shed | awaiting approval |
+
+## Materials""").replace('**Where we are:** walls up.', '**Where we are:** walls up. Tools: see the register.')
+
+
+class RegisterAndFreshnessTests(Base):
+    def test_register_passes_when_pointed_to(self):
+        self.write(live=REG)
+        code, out = run('check', str(self.d))
+        self.assertEqual(code, 0, out)
+        self.assertIn('register: yes', out)
+
+    def test_register_row_without_status_fails(self):
+        self.write(live=REG.replace('| shed | awaiting approval |', '| shed |  |'))
+        code, out = run('check', str(self.d))
+        self.assertEqual(code, 1)
+        self.assertIn('without a status: 2', out)
+
+    def test_register_needs_status_column_and_pointer(self):
+        self.write(live=REG.replace('| Status |', '| Note |').replace('Tools: see the register.', ''))
+        code, out = run('check', str(self.d))
+        self.assertEqual(code, 1)
+        self.assertIn('needs a "Status" column', out)
+        self.write(live=REG.replace('Tools: see the register.', ''))
+        code, out = run('check', str(self.d))
+        self.assertIn('START HERE must point to the register', out)
+
+    def test_require_register(self):
+        self.write()
+        self.assertEqual(run('check', str(self.d), '--require-register')[0], 1)
+
+    def test_newer_project_file_fails_unless_allowed(self):
+        import os, time
+        self.write()
+        work = self.d / 'version-2' / 'model.txt'
+        work.parent.mkdir()
+        work.write_text('new work')
+        later = time.time() + 60
+        os.utime(work, (later, later))
+        code, out = run('check', str(self.d))
+        self.assertEqual(code, 1)
+        self.assertIn('changed after HANDOFF.md', out)
+        self.assertIn('version-2/model.txt', out)
+        self.assertEqual(run('check', str(self.d), '--allow-newer')[0], 0)
+        cache = self.d / '.git' / 'x'
+        cache.parent.mkdir()
+        cache.write_text('ignored')
+        os.utime(cache, (later, later))
+        work.unlink()
+        self.assertEqual(run('check', str(self.d))[0], 0)
+
+
+class CoverageTests(Base):
+    OLD = """# Shed handoff
+
+## Tools
+
+| Tool | Where |
+|---|---|
+| Saw | shed |
+| Drill | garage |
+
+Rule: **never paint in rain**. Plans in `plans/roof.md`.
+
+## Old notes
+
+- Paid the **lumber invoice**.
+"""
+
+    def setUp(self):
+        super().setUp()
+        self.write(live=self.OLD, arch=ARCH)
+        run('archive', str(self.d), '--date', '2030-01-02')
+
+    def test_dropped_items_are_listed(self):
+        (self.d / 'HANDOFF.md').write_text(GOOD + '\nSaw in the shed; `plans/roof.md`.\n')
+        code, out = run('coverage', str(self.d))
+        self.assertEqual(code, 1)
+        for item in ('Drill', 'never paint in rain', 'lumber invoice'):
+            self.assertIn(item, out)
+        self.assertNotIn('- Saw', out)
+        self.assertNotIn('- plans/roof.md', out)
+
+    def test_declared_drops_pass(self):
+        (self.d / 'HANDOFF.md').write_text(GOOD + '\nSaw, Drill; never paint in rain; `plans/roof.md`.\n')
+        with open(self.d / 'HANDOFF-ARCHIVE.md', 'a') as f:
+            f.write('\n## Log · 2030-01-02 — reduced\n\n- Dropped section: Old notes — paid, history only\n')
+        code, out = run('coverage', str(self.d))
+        self.assertEqual(code, 0, out)
+
+    def test_item_drop_line(self):
+        (self.d / 'HANDOFF.md').write_text(GOOD + '\nSaw; never paint in rain; `plans/roof.md`.\n')
+        with open(self.d / 'HANDOFF-ARCHIVE.md', 'a') as f:
+            f.write('\n- Dropped: Drill; lumber invoice — sold, paid\n')
+        self.assertEqual(run('coverage', str(self.d))[0], 0)
+
+    def test_needs_a_snapshot(self):
+        self.write()
+        self.assertEqual(run('coverage', str(self.d))[0], 1)
+
+
 class ArchiveTests(Base):
     def test_snapshot_is_byte_exact_and_tamper_evident(self):
         original = 'line one\n## Prior · 2029-01-01 — x\ntrailing'      # no final newline on purpose

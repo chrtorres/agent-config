@@ -4,6 +4,8 @@ Live state only. Rewritten in place each session; history and reasons live in `H
 
 ## ▶ START HERE · {{DATE}} — <one line: what is being worked on>
 
+**Register:** <the register section, if any; recaps walk every row>
+
 **Where we are:** <what is physically or functionally done; one bullet per fact>
 
 **Active work:** <what is in progress and where its files are>
@@ -17,6 +19,12 @@ Live state only. Rewritten in place each session; history and reasons live in `H
 ## <Theme 1 · e.g. Hardware and build facts>
 
 <Current facts only, written as facts. Point to files instead of copying them.>
+
+## <Name> register (keep if the project tracks items: drives, parts, designs, approvals; else delete this section)
+
+| # | Item | Now | Planned | Status |
+|---|---|---|---|---|
+| 1 | <item> | <where/what now> | <where/what next, or same> | <settled / awaiting approval / open> |
 
 ## <Theme 2 · e.g. Design decisions in force>
 

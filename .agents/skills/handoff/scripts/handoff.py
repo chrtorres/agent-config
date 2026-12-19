@@ -4,7 +4,8 @@
 Subcommands (standard library only):
   init     create both files from the templates (refuses to overwrite)
   archive  copy the current HANDOFF.md, byte for byte, into a checksummed snapshot at the end of the archive
-  check    verify the format rules; exit 0 = PASS, 1 = FAIL
+  check    verify the format rules, the register and freshness; exit 0 = PASS, 1 = FAIL
+  coverage after a reduction or rewrite: list items of the last snapshot that the live file no longer names
   themes   TF-IDF + SVD ("PCA") over the handoff's sections, to find the themes for a reduction
 
 Run `handoff.py <subcommand> -h` for options. Nothing here edits HANDOFF.md except `init`;
@@ -15,6 +16,7 @@ import collections
 import datetime as dt
 import hashlib
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -30,6 +32,39 @@ SNAP_CLOSE = '<!-- end snapshot -->'
 # Labels the START HERE block must contain (case-insensitive substrings).
 START_LABELS = ('where we are', 'waiting on', 'next steps')
 REQUIRED = ('open decisions', 'maintaining this file')
+REGISTER = re.compile(r'^##\s+.*\bregister\b', re.I)
+# Folders never counted as project work when checking freshness.
+SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.venv', 'venv', '.runtime', '.pytest_cache', '.mypy_cache'}
+
+
+def table_rows(body):
+    """Return (header cells, data rows) of the first markdown table in a list of lines."""
+    rows = [l for l in body if l.strip().startswith('|')]
+    if len(rows) < 2:
+        return None, []
+    cells = lambda l: [c.strip() for c in l.strip().strip('|').split('|')]
+    head = [c.lower() for c in cells(rows[0])]
+    data = [cells(l) for l in rows[1:] if not re.fullmatch(r'[\s|:-]+', l)]
+    return head, data
+
+
+def newer_files(d, ref, limit=5):
+    """Files under d modified after ref (HANDOFF.md), skipping caches and the handoff pair."""
+    t = ref.stat().st_mtime + 1
+    found = []
+    for root, dirs, files in os.walk(d):
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not x.startswith('.')]
+        for f in files:
+            if f in (LIVE, ARCHIVE) or f.startswith('.'):
+                continue
+            p = Path(root) / f
+            try:
+                if p.stat().st_mtime > t:
+                    found.append(p)
+            except OSError:
+                pass
+    found.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return found
 
 
 def sections(text, level=2):
@@ -169,6 +204,32 @@ def cmd_check(a):
     for h in heads:
         if h.startswith('#') and not START.match(h) and DATE.search(h):
             errs.append(f'dated heading in the live file (a log entry? move it to {ARCHIVE}): {h.strip()[:80]}')
+    # Register: one row per tracked item (drive, part, design...), each with a status. Recaps walk every row.
+    regs = [i for i, h in enumerate(heads) if REGISTER.match(h)]
+    for i in regs:
+        h, body = secs[i]
+        head, data = table_rows(body)
+        if head is None:
+            errs.append(f'register section has no table: {h.strip()[:60]}')
+            continue
+        if 'status' not in head:
+            errs.append(f'register table needs a "Status" column: {h.strip()[:60]}')
+            continue
+        k = head.index('status')
+        empty = [r[0] or '?' for r in data if len(r) <= k or not r[k].strip()]
+        if empty:
+            errs.append(f'register rows without a status: {", ".join(empty[:8])}')
+    if regs and starts and 'register' not in '\n'.join(secs[starts[0]][1]).lower():
+        errs.append('START HERE must point to the register (recaps and plans walk every row)')
+    if a.require_register and not regs:
+        errs.append('no "## … register" section (required with --require-register)')
+    # Freshness: work on disk newer than the handoff means the last session was not recorded.
+    if not a.allow_newer:
+        newer = newer_files(d, live)
+        if newer:
+            names = ', '.join(str(p.relative_to(d)) for p in newer[:5])
+            errs.append(f'{len(newer)} file(s) changed after {LIVE} was last written (e.g. {names}): '
+                        f'record that work, or pass --allow-newer if it is unrelated')
     if not arc.exists():
         errs.append(f'no {ARCHIVE} (run: handoff.py archive {d} or init)')
     else:
@@ -181,12 +242,94 @@ def cmd_check(a):
             if not ok:
                 errs.append(f'archive snapshot sha256={sha[:12]}… ({n} bytes) no longer matches its content: the archive was edited')
     print('PASS' if not errs else 'FAIL')
-    print(f'  {LIVE}: {len(lines)} lines / budget {a.budget}; START HERE date: {date or "-"}; theme sections: {len(themes)}')
+    print(f'  {LIVE}: {len(lines)} lines / budget {a.budget}; START HERE date: {date or "-"}; theme sections: {len(themes)}'
+          f'; register: {"yes" if regs else "no"}')
     for e in errs:
         print('- ' + e)
     for w in warns:
         print('~ ' + w)
     return 0 if not errs else 1
+
+
+# ------------------------------------------------------------------ coverage (nothing dropped silently)
+ITEM_CODE = re.compile(r'`([^`\n]{2,80})`')
+ITEM_BOLD = re.compile(r'\*\*([^*\n]{2,60})\*\*')
+
+
+def _clean(i):
+    return re.sub(r'\s+', ' ', i.replace('**', '').replace('`', '')).strip(' .:;,')
+
+
+def items(text):
+    """Named things in a handoff, as {item: section heading}: `code` spans, **bold** terms and the first
+    cell of every table row (the second cell for numbered tables)."""
+    out = {}
+    for h, body in sections(text, level=4):
+        head = (h or '').lstrip('#').strip()
+        _, data = table_rows(body)
+        found = []
+        for r in data:
+            if r and r[0] and not re.fullmatch(r'[#\d.\s]*', r[0]):
+                found.append(r[0])
+            elif len(r) > 1 and r[1]:
+                found.append(r[1])
+        b = '\n'.join(body)
+        found += ITEM_CODE.findall(b) + ITEM_BOLD.findall(b)
+        for i in found:
+            c = _clean(i)
+            if len(c) > 2:
+                out.setdefault(c, head)
+    return out
+
+
+def last_snapshot(arc_text):
+    lines, last = arc_text.split('\n'), None
+    for i, l in enumerate(lines):
+        if SNAP_OPEN.match(l):
+            j = i + 1
+            while j < len(lines) and lines[j] != SNAP_CLOSE:
+                j += 1
+            last = ('\n'.join(lines[i + 1:j]), j)
+    return last
+
+
+def cmd_coverage(a):
+    d = Path(a.project)
+    live, arc = d / LIVE, d / ARCHIVE
+    if a.source:
+        old, after = Path(a.source).read_text(), ''
+    else:
+        if not arc.exists():
+            print(f'FAIL: no {ARCHIVE}'); return 1
+        at = arc.read_text()
+        snap = last_snapshot(at)
+        if not snap:
+            print('FAIL: no snapshot in the archive (run handoff.py archive first)'); return 1
+        old, end = snap
+        after = '\n'.join(at.split('\n')[end + 1:])
+    new = _clean(live.read_text()).lower()
+    # Items the archive explicitly lets go, after the snapshot: "Dropped: <item>; <item> — reason" names items,
+    # "Dropped section: <heading> — reason" lets go of everything that section named.
+    tag = lambda l: l.strip().lstrip('-* ').lower()
+    dropped = ' '.join(_clean(l).lower() for l in after.splitlines() if tag(l).startswith('dropped:'))
+    dsecs = [tag(l)[len('dropped section:'):].split(' — ')[0].strip(' "`') for l in after.splitlines()
+             if tag(l).startswith('dropped section:')]
+    old_items = items(old)
+    missing = sorted(i for i, h in old_items.items()
+                     if i.lower() not in new and i.lower() not in dropped
+                     and not any(ds and ds in h.lower() for ds in dsecs))
+    print('PASS' if not missing else 'FAIL')
+    print(f'  {len(old_items)} named items in the old file; {len(missing)} neither in {LIVE} nor declared dropped')
+    for m in missing[:a.limit]:
+        print('- ' + m)
+    if len(missing) > a.limit:
+        print(f'  … {len(missing) - a.limit} more')
+    if missing:
+        print(f'Keep each in {LIVE}, or declare it in the {ARCHIVE} log entry after the snapshot, with the reason:\n'
+              f'  "Dropped: <item>; <item> — <reason>" or "Dropped section: <heading> — <reason>".')
+        bysec = collections.Counter(old_items[m] for m in missing)
+        print('Missing items by section: ' + '; '.join(f'{h or "(top)"} {n}' for h, n in bysec.most_common(10)))
+    return 0 if not missing else 1
 
 
 # ------------------------------------------------------------------ themes (PCA over sections)
@@ -282,7 +425,13 @@ def main(argv=None):
     s.add_argument('project'); s.add_argument('--budget', type=int, default=150)
     s.add_argument('--start-budget', type=int, default=30); s.add_argument('--today')
     s.add_argument('--max-age', type=int, default=14, help='warn when START HERE is older than this many days (needs --today)')
+    s.add_argument('--allow-newer', action='store_true', help='do not fail when project files are newer than HANDOFF.md')
+    s.add_argument('--require-register', action='store_true', help='fail when there is no register section')
     s.set_defaults(f=cmd_check)
+    s = sub.add_parser('coverage', help='list items of the last archived snapshot that the live file no longer names')
+    s.add_argument('project'); s.add_argument('--source', help='compare against this file instead of the last snapshot')
+    s.add_argument('--limit', type=int, default=60)
+    s.set_defaults(f=cmd_coverage)
     s = sub.add_parser('themes', help='PCA over the sections of a (long) handoff to find its themes')
     s.add_argument('file'); s.add_argument('-k', type=int, default=5); s.add_argument('--level', type=int, default=3)
     s.set_defaults(f=cmd_themes)

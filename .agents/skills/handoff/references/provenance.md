@@ -31,6 +31,7 @@ its should-fail case tests that routing. Nothing in either existing skill was ch
 | Keep a short structure, retain the full picture, give the AI less to read | Two files: bounded live file rewritten in place + append-only archive with checksummed snapshots | Original 1,093 → 101 lines, `check` PASS, original bytes verifiable | `check` proves shape, not truth |
 | Make it a skill to apply to any project | `init` / `archive` / `check` / `themes`, templates, format and reduce references | Unseen cases on other projects (see unseen-cases.json) | — |
 | (standing preference) Anything saved to memory about a project must also be in its handoff | Record-progress step 5 | — | Relies on the agent following it |
+| (2026-12-18 incident) Two drives marked "stays" vanished from every recap of a drive-allocation plan; the user caught it. Audit found: delta-only recaps, a "fewest moves" rule anchoring on current placement, START HERE not updated after decisions, and a reduction that had silently dropped four open hardware questions | Register section with Status column (checked), full-state recap rule, same-turn updates, freshness check (files newer than HANDOFF.md fail), `coverage` command with explicit `Dropped:` declarations | First real `coverage` run on the reduced network handoff: 158 unnamed items, of which 4 open questions + 2 facts restored, rest declared dropped by section; then PASS. `check` across 18 projects flagged 4 with unrecorded work | Recap discipline (rule 2) is still agent behaviour; `check` cannot read a chat reply |
 
 ## Resource disposition
 

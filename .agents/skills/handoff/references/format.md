@@ -18,6 +18,9 @@ Fixed order. `handoff.py check` enforces the parts marked **(checked)**.
 3. Theme sections, `## <theme>` **(checked: at least one)**. Facts in force, grouped by subject: hardware and dimensions,
    rules the user set, tools and commands, design decisions. No dates in their headings **(checked)**: a dated heading is a
    log entry and belongs in the archive. A date inside the text is fine (e.g. "decided 2026-12-11").
+   **Register** (`## <Name> register`, required when the project tracks items) — one table row per item: #, item, Now,
+   Planned, **Status** **(checked: Status column, no empty status, START HERE mentions the register)**. Recaps and plans
+   walk every row; "stays" needs a reason.
 4. `## Open decisions` **(checked)** — a table: decision, what it blocks.
 5. `## Maintaining this file` **(checked)** — the routine, one short paragraph.
 
@@ -41,5 +44,6 @@ Writing rules:
 
 ## What `check` does not do
 
-It cannot tell whether START HERE is true, whether a theme dropped something important, or whether the log entry says
-anything useful. Those need a read against the files on disk. A PASS means the shape is right.
+It catches one kind of staleness: project files newer than HANDOFF.md **(checked)**. It cannot tell whether START HERE is true, whether a theme dropped something important, or whether the log entry says
+anything useful. Those need a read against the files on disk. A PASS means the shape is right. After a rewrite or reduction, `coverage`
+proves every named item of the previous version is kept or declared dropped.

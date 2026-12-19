@@ -38,6 +38,10 @@ Go through the original's newest sections and its open-question lists. Each open
 outstanding risk and path still in use must appear in the new file, or behind a pointer to the archive section.
 Watch for facts that read as settled but were only planned (for example "swap screws to X" versus "screws are X").
 
+Then run `handoff.py coverage <dir>`. Each item it lists is either restored to the live file or declared in the archive
+log below the snapshot (`Dropped: <item> — <reason>`, or `Dropped section: <heading> — <reason>` for a whole section).
+It reads the archive, so write the declarations there, not in the live file.
+
 ## 5. Verify and report
 
 Run `handoff.py check <dir> --today <date>`; fix every FAIL. Add a `## Log · <date> — handoff reduced` entry to the
