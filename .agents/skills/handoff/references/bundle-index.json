@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "scope": "Resource identity snapshot, not semantic or security validation",
+  "ignored_entry_names": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "node_modules"
+  ],
+  "entries": {
+    "SKILL.md": {
+      "type": "file",
+      "bytes": 5170,
+      "sha256": "85d825493951f6a3a416c23fa21a548e6ba978ce5a05e09f309a20fd1293734a",
+      "executable": false
+    },
+    "assets": {
+      "type": "directory"
+    },
+    "assets/HANDOFF-ARCHIVE.template.md": {
+      "type": "file",
+      "bytes": 389,
+      "sha256": "ac3d593251c36fbf93fc4e669361a445a4346a32c16168d23357a331c9fd7f61",
+      "executable": false
+    },
+    "assets/HANDOFF.template.md": {
+      "type": "file",
+      "bytes": 1066,
+      "sha256": "8bf1946f14de4747ebe59b35259c61e9baebdb1b1ea3a017a0b6634b904df949",
+      "executable": false
+    },
+    "references": {
+      "type": "directory"
+    },
+    "references/format.md": {
+      "type": "file",
+      "bytes": 2913,
+      "sha256": "c5d04ae3bd8493b112bbfa54b3f48a21583ab090dece74ecabc29eb36e0dd6b2",
+      "executable": false
+    },
+    "references/provenance.md": {
+      "type": "file",
+      "bytes": 3580,
+      "sha256": "d293f53bdfbe5100518c694ed4d627ff716256315eb061d2eb88e7f5eb34f0ea",
+      "executable": false
+    },
+    "references/reduce.md": {
+      "type": "file",
+      "bytes": 2617,
+      "sha256": "34d93a65c01069fc46d295c60932567236e34b5e4bef62f704206edf9af90927",
+      "executable": false
+    },
+    "references/unseen-cases.json": {
+      "type": "file",
+      "bytes": 3587,
+      "sha256": "fdcab79c1c059cff3696b1b05b79bea0dd9d78ee42fa699adc4888f63b0e4182",
+      "executable": false
+    },
+    "scripts": {
+      "type": "directory"
+    },
+    "scripts/handoff.py": {
+      "type": "file",
+      "bytes": 13411,
+      "sha256": "d976af54af61fb1e50c2c08770a140b95a009c945b5ad825901ce57c4f39b727",
+      "executable": false
+    },
+    "tests": {
+      "type": "directory"
+    },
+    "tests/test_handoff.py": {
+      "type": "file",
+      "bytes": 7430,
+      "sha256": "fa7268a9e2a9c5479d9725299d92b06abb9ea654c5cdee0c403ea6fa6ac05f82",
+      "executable": false
+    }
+  }
+}

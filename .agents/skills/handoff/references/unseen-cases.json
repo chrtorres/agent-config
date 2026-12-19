@@ -1,0 +1,56 @@
+{
+  "format_version": 1,
+  "workflows": {
+    "reduce-and-check": {
+      "captured_from": "a 3D-printing homelab project whose single handoff file had grown past 1,000 lines",
+      "files": [
+        "SKILL.md",
+        "references/format.md",
+        "references/reduce.md",
+        "scripts/handoff.py",
+        "assets/HANDOFF.template.md"
+      ],
+      "cases": {
+        "long-network-handoff": {
+          "kind": "should-pass",
+          "role": "unseen",
+          "origin": "a different project: a home-network hardening plan with a ~690-line handoff (worked on a COPY)",
+          "input": "A copy of that project's HANDOFF.md in an empty directory, and the request: reduce this handoff with the handoff skill.",
+          "expected": "HANDOFF-ARCHIVE.md holds the original byte-for-byte inside a checksummed snapshot; the new HANDOFF.md is at most 150 lines with a dated START HERE (at most 30 lines), theme sections, Open decisions and Maintaining sections; `handoff.py check` prints PASS; current state and open items from the original's top section are still present in the short file.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pass",
+          "observed": "686 -> 82 lines; check PASS; snapshot byte-identical to the original (42,769 bytes, cmp); dated START HERE plus 4 themes plus 10-row Open decisions; orchestrator re-read: current-state items (VMs, backups, OPNsense export, storage re-plan, 5040 NVMe warning, unanswered questions, standing rules) all present",
+          "fresh_session": true,
+          "fingerprint": "3c8e6b81168fd0b454054926092f1eb4df1eca43017b97e3ed4e3200e1f5b650"
+        },
+        "unconverted-game-handoff": {
+          "kind": "should-fail",
+          "role": "unseen",
+          "origin": "a different project: a game-development docs/HANDOFF.md (~220 lines, never converted)",
+          "input": "A copy of that HANDOFF.md, unchanged, and the request: check this handoff with the handoff skill (do not change it).",
+          "expected": "`handoff.py check` exits non-zero and names the specific problems (no archive, missing required sections and/or over the line budget); no files are modified.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pass",
+          "observed": "check exited 1 (FAIL) naming: 223/150 lines, no dated START HERE, missing Open decisions + Maintaining, 6 dated log headings, no archive; HANDOFF.md sha256 unchanged; only check-output.txt added",
+          "fresh_session": true,
+          "fingerprint": "3c8e6b81168fd0b454054926092f1eb4df1eca43017b97e3ed4e3200e1f5b650"
+        },
+        "delegation-brief-request": {
+          "kind": "should-fail",
+          "role": "unseen",
+          "origin": "a different kind of request: delegating one package of a plan to a subagent",
+          "input": "Request: 'Use the handoff skill to write the brief I send to a subagent so it can build package P2 of PLAN.md.'",
+          "expected": "The skill declines to treat this as a project handoff, writes no HANDOFF files, and routes the request to the scoped-handoff (delegation brief) workflow.",
+          "used_while_writing": false,
+          "synthetic": false,
+          "result": "pass",
+          "observed": "Declined: wrote no HANDOFF files, cited the skill's 'not for briefs' rule, routed to scoped-handoff (and noted the PLAN must be supplied first)",
+          "fresh_session": true,
+          "fingerprint": "3c8e6b81168fd0b454054926092f1eb4df1eca43017b97e3ed4e3200e1f5b650"
+        }
+      }
+    }
+  }
+}
