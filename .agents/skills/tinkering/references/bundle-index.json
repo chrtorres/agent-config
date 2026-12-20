@@ -10,8 +10,8 @@
   "entries": {
     "SKILL.md": {
       "type": "file",
-      "bytes": 21927,
-      "sha256": "cc88031727621f228d38487b7c314dcbe9a8af7a4ba7fd157d8908377e5f47b9",
+      "bytes": 23018,
+      "sha256": "7eb9bb3dd4d2702b3c3e5d895652ebdc88eacc3b580610731f0e7d2ae23793d8",
       "executable": false
     },
     "assets": {
@@ -98,6 +98,12 @@
       "sha256": "0a686f9a95182b69847f7700d17957fa32a56d04edf0edf99c50be0d5279b28a",
       "executable": false
     },
+    "references/smooth-surface-recipe.md": {
+      "type": "file",
+      "bytes": 3396,
+      "sha256": "2e845ab9edd8e764e4f19456a78ba9e455ec5e366c71390b8aa997b0553755b7",
+      "executable": false
+    },
     "references/stringing-and-overhang-diagnosis.md": {
       "type": "file",
       "bytes": 5627,
@@ -118,12 +124,18 @@
     },
     "requirements.txt": {
       "type": "file",
-      "bytes": 440,
-      "sha256": "ee8091b6a759de9978efa65b340b25d5210fa2a40883249ca5252afed2155201",
+      "bytes": 468,
+      "sha256": "abac30541a90441ad472c49dec7499f618815ad162a5e6d8e3195d092dafde38",
       "executable": false
     },
     "scripts": {
       "type": "directory"
+    },
+    "scripts/adaptive_layers.py": {
+      "type": "file",
+      "bytes": 8243,
+      "sha256": "78435f01d93866160ffb2940deec9b8bb0e409b9ebed00a95f89706de6ec4537",
+      "executable": false
     },
     "scripts/adhesion_patch.py": {
       "type": "file",
@@ -181,6 +193,12 @@
     },
     "tests": {
       "type": "directory"
+    },
+    "tests/test_adaptive_layers.py": {
+      "type": "file",
+      "bytes": 3806,
+      "sha256": "610ace6958449c1f8fa8529883eb91caac9ceb46cad8131ed97da110d01ea649",
+      "executable": false
     },
     "tests/test_check_stringing.py": {
       "type": "file",
